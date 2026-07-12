@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otopia 产品开发 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="main">
+  <section class="hero reveal">
+    <div class="hero-inner">
+      <div class="hero-label">项目 · 进行中</div>
+      <h1>Otopia 产品开发</h1>
+      <p class="hero-sub">一个 AI 对话驱动的创作助手。<br>把脑子里模糊的想法，变成结构化的草稿。</p>
+    </div>
+  </section>
+
+  <section class="content-section reveal"><div class="content-inner">
+    <h2>📚 核心设计档案</h2>
+    <p style="margin-bottom:16px;">7 篇设计笔记，记录了从 Feather 到 Otopia 的完整思考过程——有确定的结论，有被抛弃的方向，有演化中的决策。</p>
+    <div class="card-grid">
+      <a href="https://www.notion.so" class="card" style="cursor:default;opacity:.7;" onclick="return false;">
+        <div class="c-emoji">💡</div><h4>对话涌现 · Feather 本质探索</h4><p>11层螺旋对话：体感是第一语言→三读者模型→六层内核。产品最原始的哲学底座。</p><div class="c-meta"><span>2026-07-05</span><span class="c-badge badge-done">哲学基石</span></div>
+      </a>
+      <div class="card" style="cursor:default;opacity:.7;">
+        <div class="c-emoji">🔬</div><h4>Otopia 原型验证</h4><p>PvZ2 40分钟验证"对话→骨架→填充"。第一次原型跑偏→突破：Page 作为统一抽象。</p><div class="c-meta"><span>2026-07-07</span><span class="c-badge badge-done">验证通过</span></div>
+      </div>
+      <div class="card" style="cursor:default;opacity:.7;">
+        <div class="c-emoji">📐</div><h4>产品设计总结</h4><p>产品定义、AI 集成方案（otopia 代码块）、交互模型、技术栈。项目启动的基础文档。</p><div class="c-meta"><span>2026-07-08</span><span class="c-badge badge-done">定稿</span></div>
+      </div>
+      <div class="card" style="cursor:default;opacity:.7;">
+        <div class="c-emoji">🗂️</div><h4>数据层级设计</h4><p>四层模型（Notebook→Document→Paper→Card）。一切皆 Page——就一张表。</p><div class="c-meta"><span>2026-07-08</span><span class="c-badge badge-done">定稿</span></div>
+      </div>
+      <div class="card" style="cursor:default;opacity:.7;">
+        <div class="c-emoji">📄</div><h4>纸张设计</h4><p>H2=分纸信号。命名规范化。内容-结构光谱。同一数据、双视图切换。</p><div class="c-meta"><span>2026-07-10</span><span class="c-badge badge-progress">设计中</span></div>
+      </div>
+      <div class="card" style="cursor:default;opacity:.7;">
+        <div class="c-emoji">🎭</div><h4>AI 写作助手设计</h4><p>角色定义、六个介入时机、上下文注入、工具协议、修改确认流程。→ <a href="../knowledge/AI写作助手设计.html" style="color:var(--accent);">已录入知识库</a></p><div class="c-meta"><span>2026-07-10</span><span class="c-badge badge-done">已录入</span></div>
+      </div>
+      <div class="card" style="cursor:default;opacity:.7;">
+        <div class="c-emoji">📱</div><h4>iPad 写作工具参考</h4><p>Ulysses 竞品分析：流动vs排版、一次只展开一个侧边栏、键盘上方工具栏。</p><div class="c-meta"><span>2026-07-11</span><span class="c-badge badge-done">参考</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="content-section alt reveal"><div class="content-inner">
+    <h2>🧪 HTML 原型（设计探索实物）</h2>
+    <p style="margin-bottom:16px;">在正式写代码之前，用 HTML 快速验证了几个关键交互方向。有些被选中，有些被抛弃——但都是设计过程的一部分。</p>
+    <table class="tb">
+      <thead><tr><th>原型</th><th>探索内容</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>树形图原型</td><td>CSS 纯线树形图（L/T形连接线）</td><td>✅ 选中 — 成为核心视觉组件</td></tr>
+        <tr><td>故事探索</td><td>雪花图 + 活跃/核心/被动节点</td><td>✅ 概念验证通过</td></tr>
+        <tr><td>UI方案A-分栏</td><td>iPad 竖屏左侧固定 200px 侧边栏</td><td>❌ 太像桌面端，被否决</td></tr>
+        <tr><td>UI方案B-对话流</td><td>聊天为主、结构为辅</td><td>❌ 结构感不够</td></tr>
+        <tr><td>UI方案C-浮层融合</td><td>结构视图 + 毛玻璃对话浮层</td><td>✅ 选中 — 最终方案</td></tr>
+        <tr><td>线框图 + 线框对比</td><td>竖屏 vs 横屏自适应布局</td><td>✅ 确定了最终布局方向</td></tr>
+      </tbody>
+    </table>
+  </div></section>
+
+  <section class="content-section reveal"><div class="content-inner">
+    <h2>🖥️ 三版实现</h2>
+    <table class="tb">
+      <thead><tr><th></th><th>Swift (iOS)</th><th>React Native</th><th>Web (React+Vite)</th></tr></thead>
+      <tbody>
+        <tr><td>框架</td><td>SwiftUI</td><td>Expo RN 0.81</td><td>React 19 + Vite 8</td></tr>
+        <tr><td>AI协议</td><td>otopia 代码块</td><td>otopia 代码块</td><td>Function Calling</td></tr>
+        <tr><td>编辑器</td><td>原生 TextEditor</td><td>只读</td><td>Tiptap WYSIWYG</td></tr>
+        <tr><td>后端</td><td>本地</td><td>本地</td><td>Supabase</td></tr>
+        <tr><td>特色</td><td>语音识别+波形动画</td><td>交错淡入</td><td>插件商店+暗色模式</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:13px;color:var(--light-muted);">原始文件在 /Users/Admin/Desktop/Otopia/ 和 /Users/Admin/Desktop/Otopia Web/</p>
+  </div></section>
+
+  <section class="content-section dark reveal"><div class="content-inner">
+    <h2>核心决策时间线</h2>
+    <p><strong>7/5</strong> — 11层对话涌现 · 体感是第一语言 · 产品名从 Feather → Otopia</p>
+    <p><strong>7/7</strong> — PvZ2 验证通过 · 找到 Page 抽象 · UI方案C选中</p>
+    <p><strong>7/8</strong> — 数据层级定稿 · AI 代码块协议确定 · Swift 项目启动</p>
+    <p><strong>7/10</strong> — AI 写作助手完整设计 · H2=纸张边界 · 命名规范化</p>
+    <p><strong>7/11</strong> — Ulysses 竞品分析 · Web 版 Supabase 迁移</p>
+    <p><strong>7/12</strong> — 知识库系统搭建 · 内容归属模型确立</p>
+  </div></section>
+</div>
+
+<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.06});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});</script>
+<script src="../assets/sidebar.js" data-base="../" data-active="Otopia产品开发" data-emoji="🛠️"></script>
+</body>
+</html>

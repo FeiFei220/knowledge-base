@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零跳转配置原则 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="main">
+  <section class="hero reveal">
+    <div class="hero-inner">
+      <div class="hero-label">设计原则 · UX</div>
+      <h1>零跳转配置原则</h1>
+      <p class="hero-sub">配置在需要的地方出现，<br>不在设置页里等人发现。</p>
+    </div>
+  </section>
+
+  <section class="content-section reveal"><div class="content-inner">
+    <h2>一句话</h2>
+    <p class="lead">用户只想直接聊天，你却告诉他要跳出去——这本身就是问题。</p>
+  </div></section>
+
+  <section class="content-section alt reveal"><div class="content-inner">
+    <h2>反例：6 次跳转只为填一个 Key</h2>
+    <div class="svg-illustration">
+      <svg viewBox="0 0 600 80" width="600" height="80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="22" width="85" height="36" rx="6" fill="#fdf2f2"/><text x="47" y="45" text-anchor="middle" font-size="10" fill="#c44">打开AI浮层</text>
+        <text x="47" y="70" text-anchor="middle" font-size="8" fill="#c44">第1次</text>
+        <rect x="100" y="22" width="85" height="36" rx="6" fill="#fdf2f2"/><text x="142" y="45" text-anchor="middle" font-size="10" fill="#c44">发送消息</text>
+        <text x="142" y="70" text-anchor="middle" font-size="8" fill="#c44">第2次</text>
+        <rect x="195" y="22" width="85" height="36" rx="6" fill="#fdf2f2"/><text x="237" y="45" text-anchor="middle" font-size="10" fill="#c44">报错：请配Key</text>
+        <text x="237" y="70" text-anchor="middle" font-size="8" fill="#c44">第3次</text>
+        <rect x="290" y="22" width="85" height="36" rx="6" fill="#fdf2f2"/><text x="332" y="45" text-anchor="middle" font-size="10" fill="#c44">找设置页</text>
+        <text x="332" y="70" text-anchor="middle" font-size="8" fill="#c44">第4次</text>
+        <rect x="385" y="22" width="85" height="36" rx="6" fill="#fdf2f2"/><text x="427" y="45" text-anchor="middle" font-size="10" fill="#c44">找到Key配置</text>
+        <text x="427" y="70" text-anchor="middle" font-size="8" fill="#c44">第5次</text>
+        <rect x="480" y="22" width="85" height="36" rx="6" fill="#fdf2f2"/><text x="522" y="45" text-anchor="middle" font-size="10" fill="#c44">重新打开浮层</text>
+        <text x="522" y="70" text-anchor="middle" font-size="8" fill="#c44">第6次</text>
+      </svg>
+    </div>
+  </div></section>
+
+  <section class="content-section reveal"><div class="content-inner">
+    <h2>正例：零次跳转</h2>
+    <p>用户打开 AI 浮层 → 底部输入栏就是 Key 配置栏 → 粘贴 Key → 保存 → 底部自动切回聊天输入框 → 直接开始聊天。</p>
+    <h3 style="margin-top:28px;">适用场景</h3>
+    <p>API Key / Token、用户名/昵称（首次使用时引导）、偏好设置（首次引导式选择）。<strong>判断标准：</strong>用户是否"现在就需要"完成配置才能继续当前任务。如果是——放在当前页面。</p>
+    <h3>不适用</h3>
+    <p>可选个性化设置（主题/字体）、重复管理功能（账号/账单）、安全敏感操作（密码修改需独立确认流程）。</p>
+  </div></section>
+</div>
+
+<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.06});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});</script>
+<script src="../assets/sidebar.js" data-base="../" data-active="零跳转配置原则" data-emoji="⚡"></script>
+</body>
+</html>

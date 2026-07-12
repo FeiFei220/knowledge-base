@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="main">
+  <div class="dashboard">
+    <div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>
+
+    <div class="dash-group reveal"><div class="dash-group-title">💻 编程</div>
+      <div class="card-grid">
+        <a href="knowledge/火星人范式八步.html" class="card"><div class="c-emoji">🪐</div><h4>火星人范式八步</h4><p>AI 协作八步标准流程。前五步协同超级智慧，后三步驾驭超级能力。</p><div class="c-meta"><span>AI协作方法</span><span class="c-badge badge-done">已整理</span></div></a>
+        <a href="knowledge/AI协作三原则.html" class="card"><div class="c-emoji">🤝</div><h4>AI 协作三原则</h4><p>如实·具体·谦卑。Anthropic 协同哲学——人在交互中增长智慧。</p><div class="c-meta"><span>AI协作方法</span><span class="c-badge badge-done">已整理</span></div></a>
+        <a href="knowledge/React动画状态机.html" class="card"><div class="c-emoji">⚛️</div><h4>React 动画状态机冲突</h4><p>嵌套动画在同一个 DOM 上冲突的解决方案：instantBack + 状态机隔离。</p><div class="c-meta"><span>前端工程</span><span class="c-badge badge-done">已整理</span></div></a>
+      </div>
+    </div>
+
+    <div class="dash-group reveal"><div class="dash-group-title">🌱 生命教育</div>
+      <div class="card-grid">
+        <a href="knowledge/习惯的力量.html" class="card"><div class="c-emoji">🌻</div><h4>习惯的力量</h4><p>微习惯、福格行为模型 B=MAP、葵花宝典三层——从微观到宏观的习惯养成方法论。</p><div class="c-meta"><span>8 章节</span><span class="c-badge badge-done">已整理</span></div></a>
+        <a href="knowledge/AI写作助手设计.html" class="card"><div class="c-emoji">🎭</div><h4>AI 写作助手设计</h4><p>对话架构师的六个介入时机、修改确认流程、工具协议——不只适用于 Otopia。</p><div class="c-meta"><span>对话架构师</span><span class="c-badge badge-done">已整理</span></div></a>
+      </div>
+    </div>
+
+    <div class="dash-group reveal"><div class="dash-group-title">🏛️ 社会</div>
+      <div class="card-grid">
+        <a href="knowledge/制胜联盟-独裁者手册.html" class="card"><div class="c-emoji">👑</div><h4>制胜联盟 · 独裁者手册</h4><p>三层结构模型、内圈×外圈权力矩阵、贝尔市案例。决定体制性质的是制胜联盟的实际规模。</p><div class="c-meta"><span>政治学</span><span class="c-badge badge-done">已整理</span></div></a>
+      </div>
+    </div>
+
+    <div class="dash-group reveal"><div class="dash-group-title">🎨 设计</div>
+      <div class="card-grid">
+        <a href="knowledge/零跳转配置原则.html" class="card"><div class="c-emoji">⚡</div><h4>零跳转配置原则</h4><p>配置在需要的地方出现，不在设置页里等人发现。首次使用当场搞定。</p><div class="c-meta"><span>UX设计</span><span class="c-badge badge-done">已整理</span></div></a>
+        <a href="knowledge/Emoji盖章感理论.html" class="card"><div class="c-emoji">🏷️</div><h4>Emoji 盖章感理论</h4><p>什么时候 emoji 比矢量图标更高级？当它像一枚印章的时候。</p><div class="c-meta"><span>图标美学</span><span class="c-badge badge-done">已整理</span></div></a>
+        <a href="knowledge/笔记工具光谱.html" class="card"><div class="c-emoji">🌈</div><h4>笔记工具光谱</h4><p>从 txt 到 Figma——工具的选择反映了你到底"知不知道要写什么"。</p><div class="c-meta"><span>产品定位</span><span class="c-badge badge-done">已整理</span></div></a>
+      </div>
+    </div>
+
+    <div class="dash-group reveal"><div class="dash-group-title">🎯 项目</div>
+      <div class="card-grid">
+        <a href="projects/二级生命教练考核.html" class="card"><div class="c-emoji">📋</div><h4>二级生命教练考核</h4><p>23 项任务，7 大类。引用知识库中的通用方法论。</p><div class="c-meta"><span>9/23 · 39%</span><span class="c-badge badge-progress">进行中</span></div></a>
+        <a href="projects/Otopia产品开发.html" class="card"><div class="c-emoji">🛠️</div><h4>Otopia 产品开发</h4><p>设计档案：7篇设计笔记、6个HTML原型、三版实现对比。</p><div class="c-meta"><span>设计档案</span><span class="c-badge badge-progress">进行中</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.06});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
+<script src="assets/sidebar.js" data-base="" data-active="首页" data-emoji="🏠"></script>
+</body>
+</html>
