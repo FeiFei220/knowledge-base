@@ -20,7 +20,7 @@
   --red: #c44;
   --red-bg: #fdf2f2;
 
-  --sidebar-w: 240px;
+  --sidebar-w: 280px;
   --radius: 14px;
   --radius-sm: 8px;
   --shadow-sm: 0 1px 3px rgba(0,0,0,.04);
@@ -44,81 +44,162 @@ body {
 .sidebar {
   position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
   background:var(--card); border-right:1px solid var(--border);
-  padding:24px 14px; overflow-y:auto; z-index:50;
+  display:flex; flex-direction:column;
+  padding:52px 16px 0;
+  z-index:50;
+  -webkit-app-region:drag;
 }
+
+/* ── 侧边栏各区 ── */
+.sidebar .sb-top { flex-shrink:0; }
+
+.sidebar .sb-zone {
+  display:flex; flex-direction:column;
+  min-height:0;
+}
+/* 最近打开区：自适应高度，有上限 */
+.sidebar .sb-zone-recent { flex-shrink:0; }
+.sidebar .sb-zone-recent .sb-zone-body { max-height:180px; }
+
+/* 主区（我的文件 + 文件夹）：撑满剩余空间 */
+.sidebar .sb-zone-main { flex:1; }
+
+/* 项目区：自适应高度 */
+.sidebar .sb-zone-projects { flex-shrink:0; padding-bottom:16px; }
+.sidebar .sb-zone-projects .sb-zone-body { max-height:100px; }
+
+/* ── 可滚动内容区 ── */
+.sidebar .sb-zone-body {
+  overflow-y:auto;
+  /* 极窄顶部渐变裁切：8px，刚好遮住标签底部的重叠像素 */
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0px, black 8px);
+  mask-image:linear-gradient(to bottom, transparent 0px, black 8px);
+}
+
+/* ── 品牌 ── */
 .sidebar .sb-brand {
   font-family:var(--font-heading);
-  font-size:18px; font-weight:700; color:var(--ink);
-  text-decoration:none; display:block; padding:4px 10px 12px;
-  letter-spacing:.02em;
+  font-size:25px; font-weight:900; color:#b07418;
+  text-decoration:none; display:block; padding:4px 4px 16px;
+  letter-spacing:-.02em; user-select:none;
+  -webkit-text-stroke:.4px;
+  -webkit-app-region:drag;
 }
-.sidebar .sb-brand span { color:var(--accent); }
-.sidebar .sb-divider {
-  height:1px; background:var(--border); margin:6px 10px;
-}
-.sidebar .sb-label {
-  font-size:10px; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--light-muted); padding:10px 10px 4px; font-weight:600;
-}
-.sidebar a {
-  display:flex; align-items:center; gap:8px; padding:7px 10px;
-  border-radius:7px; font-size:13px; color:var(--muted);
-  text-decoration:none; transition:all .15s;
-}
-.sidebar a:hover { background:var(--accent-dim); color:var(--ink); }
+.sidebar .sb-brand .sb-dot { color:#d4952a; font-weight:900; }
 
-/* ── Sidebar sections & foldable groups ── */
-.sidebar .sb-section {
-  margin-bottom:2px;
+/* ── 标签 ── */
+.sidebar .sb-label {
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:700;
+  letter-spacing:.1em;
+  color:var(--light-muted);
+  padding:14px 4px 6px;
+  user-select:none;
+  flex-shrink:0;
 }
-.sidebar .sb-section-title {
-  font-size:10px; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--light-muted); padding:12px 2px 4px; font-weight:600;
+.sidebar .sb-label .sb-icon { display:inline-flex; align-items:center; }
+.sidebar .sb-label .sb-icon svg { width:12px; height:12px; }
+
+/* ── 文件夹 ── */
+.sidebar .sb-folder {
+  display:flex; align-items:center; gap:8px;
+  height:36px; padding:0 4px;
+  font-size:14px; color:var(--muted);
+  cursor:pointer; user-select:none;
+  transition:none;
+  -webkit-app-region:no-drag;
 }
-.sidebar .sb-group-toggle {
-  display:flex; align-items:center; gap:3px;
-  padding:5px 6px; border-radius:6px;
-  font-size:12px; font-weight:600; color:var(--muted);
-  cursor:pointer; user-select:none; transition:all .12s;
+.sidebar .sb-folder:hover { color:var(--ink); }
+.sidebar .sb-folder:hover .sb-icon { color:var(--ink); }
+.sidebar .sb-folder .sb-icon {
+  display:inline-flex; align-items:center; flex-shrink:0;
+  color:var(--muted);
 }
-.sidebar .sb-group-toggle:hover { background:var(--accent-dim); color:var(--ink); }
-.sidebar .sb-chevron {
-  font-size:9px; width:14px; text-align:center; flex-shrink:0;
-  color:var(--light-muted); transition:transform .15s;
-}
-.sidebar .sb-group-items {
-  display:flex; flex-direction:column;
-  padding-left:6px; border-left:1px solid var(--border);
-  margin-left:6px;
+.sidebar .sb-folder .sb-icon svg { width:15px; height:15px; }
+
+.sidebar .sb-folder-items {
   overflow:hidden;
-  max-height:500px; transition:max-height .25s ease, opacity .2s ease;
+  max-height:800px;
+  transition:max-height .15s ease;
 }
-.sidebar .sb-group-items.collapsed {
-  max-height:0; opacity:0;
+.sidebar .sb-folder-items.collapsed { max-height:0; }
+
+/* ── 主页行 ── */
+.sidebar .sb-row { display:flex; align-items:center; }
+.sidebar .sb-row .sb-item { flex:1; }
+
+/* ── 新建按钮 ── */
+.sidebar .sb-new-btn {
+  margin-left:auto;
+  display:inline-flex; align-items:center; gap:4px;
+  height:36px; padding:0 4px;
+  font-size:11px; font-weight:600;
+  color:var(--light-muted);
+  background:none; border:none; cursor:pointer;
+  font-family:var(--font-body);
+  transition:none;
+  -webkit-app-region:no-drag;
 }
-.sidebar .sb-group-items a {
-  font-size:12px; padding:4px 10px;
+.sidebar .sb-new-btn:hover { color:var(--accent); }
+.sidebar .sb-new-btn svg { width:13px; height:13px; }
+
+/* ── 文件条目 ── */
+.sidebar .sb-item,
+.sidebar .sb-folder {
+  -webkit-app-region:no-drag;
 }
-.sidebar .sb-suffix {
-  font-size:10px; color:var(--light-muted); margin-left:2px;
-  font-weight:400;
+.sidebar .sb-item {
+  display:flex; align-items:center; gap:6px;
+  height:36px; padding:0 4px;
+  font-size:14px; color:var(--muted);
+  text-decoration:none; cursor:pointer;
+  user-select:none;
+  transition:none;
+  border-radius:0;
 }
-.sidebar a.active { background:var(--accent-dim); color:var(--accent); font-weight:600; }
-.sidebar a .sb-icon { font-size:15px; width:20px; text-align:center; flex-shrink:0; }
-.sidebar a .sb-badge {
-  margin-left:auto; font-size:10px; background:var(--accent-dim);
-  color:var(--accent); padding:2px 8px; border-radius:10px;
+.sidebar .sb-item .sb-icon {
+  display:inline-flex; align-items:center; flex-shrink:0;
+  color:var(--muted);
+}
+.sidebar .sb-item .sb-icon svg { width:15px; height:15px; }
+.sidebar .sb-item:hover { color:var(--ink); }
+.sidebar .sb-item:hover .sb-icon { color:var(--ink); }
+.sidebar .sb-item.active { color:var(--accent); font-weight:600; }
+.sidebar .sb-item.active .sb-icon { color:var(--accent); }
+
+.sidebar .sb-item .sb-suffix {
+  font-size:10px; color:var(--light-muted);
+  font-weight:400; margin-left:2px;
+}
+.sidebar .sb-item .sb-badge {
+  margin-left:auto; font-size:10px;
+  background:var(--accent-dim); color:var(--accent);
+  padding:2px 8px; border-radius:10px;
   font-weight:600;
 }
-.sidebar .sb-pin {
-  margin-left:auto; font-size:12px; color:var(--light-muted);
-  cursor:pointer; opacity:0; transition:opacity .15s;
+
+/* ── 拖拽 ── */
+.sidebar .sb-item.sb-dragging {
+  transform:scale(1.15); color:var(--accent); z-index:10;
 }
-.sidebar a:hover .sb-pin { opacity:1; }
-.sidebar .sb-pin.pinned { opacity:1; color:var(--accent); }
+.sidebar .sb-item.sb-drag-over {
+  box-shadow:inset 0 2px 0 var(--accent);
+}
+
+/* ── 旧版兼容 ── */
+.sidebar .sb-section-title,
+.sidebar .sb-group-toggle,
+.sidebar .sb-group-items,
+.sidebar .sb-chevron { display:none; }
 
 /* ═══════════ MAIN CONTENT ═══════════ */
-.main { margin-left:var(--sidebar-w); flex:1; min-width:0; }
+.main { margin-left:var(--sidebar-w); flex:1; min-width:0; position:relative; }
+/* 顶部拖拽区：30px 不可见条，用于 macOS 三指拖拽窗口 */
+.main::before {
+  content:''; display:block; height:30px;
+  -webkit-app-region:drag; -webkit-user-select:none; user-select:none;
+  position:sticky; top:0; z-index:10;
+}
 
 /* ═══════════ HERO (content pages) ═══════════ */
 .hero {
@@ -294,7 +375,7 @@ blockquote strong { color:var(--ink); }
 
 /* ═══════════ SIDEBAR TOGGLE ═══════════ */
 .sidebar-toggle {
-  position:fixed; top:8px; left:8px; z-index:200;
+  position:fixed; top:20px; left:248px; z-index:200;
   width:29px; height:29px; border-radius:8px;
   background:rgba(255,255,255,.55); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border:1px solid rgba(0,0,0,.06);

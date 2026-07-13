@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术选择的隐藏逻辑 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="main">
+<div class="pure-text reveal" id="content">
+
+  <h1 class="pt-title">技术选择的<br>隐藏逻辑</h1>
+  <p class="pt-sub">从苹果策略、JVM 跨平台、Python 创伤聊到的技术哲学。<br>每一条安全策略都是防线的另一面，每一个自由都有未标出的代价。</p>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>一、苹果的"唯一通道"策略</h2>
+
+    <h3>现象</h3>
+    <p>苹果在很多地方都设了唯一通道：装 App 必须走 App Store、Safari 更新必须更新整个 iOS、写 iOS App 必须用 Xcode、浏览器引擎必须用 WebKit、AI 框架原生 Swift API。</p>
+
+    <h3>每条规则单独看都是"安全考虑"</h3>
+    <p>"代码签名确保安全"、"沙盒保护用户隐私"、"系统统一保证体验一致"——听起来都很合理。</p>
+
+    <h3>串起来看：安检门 + 30%</h3>
+    <p>苹果的服务收入每年超过 850 亿美元。App Store 抽成 30%，贡献了其中约 200-250 亿。</p>
+    <blockquote>所有进到你设备里的软件，苹果都要当安检员。你不可以绕过安检。你不可以自己开门。你不可以雇别人的安检员。</blockquote>
+    <p>如果 Safari 独立更新 → PWA（网页应用）体验越来越好 → 开发者不做原生 App → 苹果抽不到 30%。</p>
+    <p>苹果在欧盟被 DMA 强制开放了第三方浏览器引擎——但美国、中国、日本全部锁着。<strong>不是技术上做不到，是不想做。</strong></p>
+
+    <h3>与微软的对比</h3>
+    <p><strong>苹果：</strong>主要收入 = iPhone 硬件 + App Store 30%。PWA 变强 = 原生 App 被替代 = 30% 没了。策略：限制 Safari 更新 = 保护 App Store。</p>
+    <p><strong>微软：</strong>主要收入 = Azure 云 + Office 365。PWA 变强 = 更多 Web 工具 = Azure 生意更好。策略：Edge 追 Chrome 更新 = 保护云服务入口。</p>
+    <p>微软允许 Edge 独立更新，不是因为它比苹果更开放——而是因为它的钱不从 App Store 来。</p>
+
+    <h3>底层逻辑</h3>
+    <blockquote>技术选择 = 商业模式的外壳。苹果的每一条"安全策略"，换一个角度看，都是"保护 30% 的防线"。</blockquote>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>二、JVM 为什么能跨平台</h2>
+
+    <h3>核心原则：不对操作系统说话</h3>
+    <p>Java 程序从不对 Windows/Linux/macOS 说话——<strong>只对 JVM 说话</strong>：</p>
+    <blockquote>
+      Java 程序："JVM，帮我打开文件"<br>
+      → JVM（Windows 版）翻译 → 对 Windows 说：CreateFileW(...)<br>
+      → JVM（Mac 版）翻译 → 对 macOS 说：open(...)<br>
+      → JVM（Linux 版）翻译 → 对 Linux 说：open(...)
+    </blockquote>
+
+    <h3>为什么 Wine 搞了三十年还没完美</h3>
+    <p>JVM 翻译的是"自己预先定义的、有限的 API"——几千条指令，每一条 JVM 作者都知道语义，并且为每个操作系统提前写了对应翻译。</p>
+    <p>Wine（在 Linux/macOS 上跑 Windows 程序）翻译的是"别人写的、没有完整文档的、三十年的活系统"。每一个 Windows 程序都可能调了一个没有文档的内部函数——连微软自己都不知道那个函数的行为是什么。</p>
+
+    <blockquote>
+      JVM = 固定菜单的餐厅。"菜单上只有这些，你只能点这些。"<br>
+      Wine = 没有菜单。"顾客说：我要我奶奶做的那道菜——但我不知道菜谱。"
+    </blockquote>
+
+    <p><strong>核心洞察：</strong>Java 避开了翻译旧世界的难度——它不翻译已有的 Windows 软件，它要求你用 Java 重写。新建一个世界比翻译一个旧世界容易。</p>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>三、技术选择的隐藏代价</h2>
+
+    <h3>Python 2→3：十二年创伤</h3>
+    <p>看起来只是"版本号变了"。实际上变了几百个"看起来小但到处都在用"的语法细节——print、除法、字符串编码...你的项目引用的库 → 库引用的库 → 底层库不维护了 → 整个依赖链被截断。社区分裂成两半，花了十二年（2008-2020）才完成迁移。</p>
+    <p>Python 核心团队的结论：<strong>永远不会再有 Python 4。</strong>宁愿 Python 3 活五十年，也不再来一次断代。</p>
+
+    <h3>同一个版本号变动的两面</h3>
+    <p>好处：语法现代化、去掉历史包袱。代价：生态割裂、老代码不能跑。Swift 1→2→3 快速迭代让语言越来越好——代价是开发者每年重写一部分代码。</p>
+
+    <h3>看不到的约束</h3>
+    <p>每一个技术选择背后，都有看不见的约束：</p>
+    <p>• Carmack 的 20 年稳定 → 牺牲了开发速度和语法舒适度</p>
+    <p>• TypeScript 生态的快速迭代 → 两个月不更新 npm 就一堆警告</p>
+    <p>• 苹果的安全通道 → 保护了用户，也保护了 30%</p>
+    <p>• JVM 的跨平台 → 你不能直接调操作系统的高级功能</p>
+    <p>• Dreamweaver 的可视化编辑 → 生成的代码人没法维护</p>
+
+    <h3>核心心态</h3>
+    <blockquote>快≠好，慢≠好。舒服≠好。</blockquote>
+    <blockquote>能看到每一种技术选择背后的隐藏代价——比知道任何一个具体的技术答案都重要。</blockquote>
+    <blockquote>在借鉴别人的方法论之前，先问一句：这个人的尺子量的是什么？我量的又是什么？</blockquote>
+  </div>
+
+</div>
+</div>
+
+<script src="../assets/sidebar.js" data-base="../" data-active="技术选择的隐藏逻辑" data-emoji="⚖️"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
+</body>
+</html>

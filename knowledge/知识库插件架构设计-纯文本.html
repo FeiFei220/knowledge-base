@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库插件 架构设计 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="main">
+<div class="pure-text reveal" id="content">
+  <h1 class="pt-title">知识库插件 架构设计</h1>
+  <p class="pt-sub">VS Code 插件架构讨论：从 AI 即兴生成到三层分离。核心思路——把"更新知识库"从提示词里抽出来，变成独立的工具层。</p>
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>一、当前架构</h2>
+    <p>知识库目前是一堆静态 HTML/MD 文件，放在 <code>/Users/Admin/Desktop/知识库/</code> 下。更新知识库 = AI 手工写 HTML + 改 sidebar.js，完全依赖 SKILL.md 提示词指令。</p>
+    <blockquote>当前链路：用户 → Claude Code → SKILL.md（提示词）→ AI 即兴生成 HTML → Write 文件到磁盘</blockquote>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>二、两条可能的路径</h2>
+    <h3>🅰️ Electron 桌面客户端 + VS Code 插件外挂</h3>
+    <p>独立 UI，浏览体验好，可做拖拽上传、富文本编辑。但两套代码维护负担大，需要开本地端口或 IPC，VS Code 集成体验割裂。</p>
+    <h3>🅱️ VS Code 原生 + AI 聊天</h3>
+    <p>用户不离开编辑器，一套代码纯 VS Code 插件。但 AI 依赖（离线不可用），Webview 浏览体验不如独立 App。</p>
+    <blockquote>结论：不要二选一，分层。两条路共享同一个底层操作库。</blockquote>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>三、推荐架构：三层分离</h2>
+    <p>把"更新知识库"这个能力从"AI 提示词"里抽出来，变成一个独立的工具层（TypeScript 函数）。多个入口都可以调用它：</p>
+    <blockquote>VS Code Chat（AI 触发）→ 命令面板（手动触发）→ Electron App（独立 UI）
+                               ↘          ↓                   ↙
+                          知识库操作层 (TypeScript Lib)
+                                      ↓
+                    /Users/.../知识库/ (静态文件)
+                                      ↓
+                    外部浏览器 (完整美观展示)</blockquote>
+    <h3>Lib 层函数（示意）</h3>
+    <p><code>generatePlainTextHTML(note)</code> — 生成纯文本页 HTML</p>
+    <p><code>generateRefinedPage(note)</code> — 生成提炼页 HTML（Hero + SVG + 章节）</p>
+    <p><code>updateSidebar(note)</code> — 修改 sidebar.js 追加条目</p>
+    <p><code>checkConflict(title)</code> — 检查文件是否已存在</p>
+    <h3>Skill 层简化</h3>
+    <p>SKILL.md 不再写"生成以下 HTML 结构：div class=..."——改为"调用 add_note 工具，传入 title/subtitle/group/sections/quotes"。AI 负责提取参数，代码负责生成正确 HTML。各司其职。</p>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>四、迁移路径（三步）</h2>
+    <h3>Phase 1：抽 Lib</h3>
+    <p>把 HTML 模板和 sidebar 操作用 TypeScript 重写，在 skill 外面验证能跑通。收益：稳定生成，不再靠 AI 即兴发挥。</p>
+    <h3>Phase 2：改 Skill</h3>
+    <p>SKILL.md 改为调用 Lib 函数，AI 只负责提取结构化参数。收益：可靠性质变——每次生成的 HTML 完全一致。</p>
+    <h3>Phase 3：加 UI</h3>
+    <p>注册 TreeView + Webview 预览 + 命令面板。收益：VS Code 原生体验，不依赖聊天也能加笔记。</p>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>五、VS Code UI 规划</h2>
+    <h3>TreeView 侧边栏</h3>
+    <p>在 VS Code 左侧显示知识库目录树，按分组折叠，点击条目在 Webview 预览。</p>
+    <h3>简易预览 Webview</h3>
+    <p>一个小面板，显示"即将添加的内容摘要"，下方有「在浏览器中打开」按钮。不追求在 VS Code 里完整渲染——外部浏览器才是主展示渠道。</p>
+    <h3>状态栏提示</h3>
+    <p>添加成功后右下角弹出 "✅ 已添加到知识库"，点击可在浏览器中打开。</p>
+    <h3>设置页</h3>
+    <p>知识库路径配置——换电脑不用改 SKILL.md。</p>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>六、关于 Electron App</h2>
+    <p>在"聊天为主、外部浏览器展示为主"的定位下，Electron App 投入产出比不高：</p>
+    <blockquote>外部浏览器已经是完美的"美观展示"工具——你的 HTML 已经有 style.css、动画、侧边栏折叠。
+      Electron 打包一个浏览器内核（~200MB）就为了展示 HTML，太重了。
+      如果将来需要离线编辑、富文本拖拽、本地文件管理等浏览器做不到的事，再考虑 Electron。</blockquote>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-section">
+    <h2>核心洞察</h2>
+    <blockquote>目前全靠 AI 即兴发挥生成 HTML——质量不稳定。</blockquote>
+    <blockquote>把"更新知识库"能力从"AI 提示词"里抽出来，变成一个独立的工具层。多个入口都可以调用它。</blockquote>
+    <blockquote>AI 负责理解意图、提取参数。代码负责生成正确 HTML。各司其职。</blockquote>
+    <blockquote>当前阶段，VS Code 插件 + 外部浏览器是最佳组合。</blockquote>
+  </div>
+
+</div>
+</div>
+
+<script src="../assets/sidebar.js" data-base="../" data-active="知识库插件 架构设计" data-emoji="📄"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
+</body>
+</html>
