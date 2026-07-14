@@ -3,321 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>源·架·肤 · 知识库</title>
+<title>Untitled · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "Untitled",
+  "category": "其他",
+  "tags": [],
+  "emoji": "📄",
+  "date": "",
+  "description": ""
+}
+</script>
 </head>
 <body>
 
 <div class="main">
+<div class="content reveal" id="content">
+  <h1 class="pt-title">源·架·肤：创作工具的底层原理</h1>
 
-  <!-- Hero -->
-  <section class="hero reveal">
-    <div class="hero-inner">
-      <div class="hero-label">创作工具 · 底层原理</div>
-      <h1>源 · 架 · 肤</h1>
-      <p class="hero-sub">三层转化，源不丢。<br>AI 在转化点介入，但最终编辑权始终在你手里。</p>
-      <p class="hero-meta">2026-07-12 · 从八条线分析中提炼的核心框架</p>
-    </div>
-  </section>
+  <hr class="pt-divider">
 
-  <!-- 第一章：三个概念 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>一、三个概念</h2>
-      <p class="lead">所有创作工具，拆开来看都是同一张图。</p>
+  <div class="pt-block">
+    <blockquote>2026-07-12 · 从八条线分析中提炼的核心框架</blockquote>
+    <h2>一、概念定义</h2>
+    <h3>源（Source）</h3>
+    <p><strong>原始信息，零依赖。</strong> 纯文本编辑器就能完整阅读和理解。十年后换任何工具都能打开。</p>
+    <p>例子：<code>xxx.md</code>、ProseMirror JSON、纯文本对话记录。</p>
+    <h3>架（Structure）</h3>
+    <p><strong>组织、分类、关系、命名规则。</strong> 看不见但一直存在。换 AI 也能通过它理解内容的组织方式。</p>
+    <p>例子：sidebar.js 的分组体系、Forge 的原型字段定义、文件命名约定、notebook &gt; paper 层级、Otopia 树形图的节点关系。</p>
+    <h3>肤（Surface）</h3>
+    <p><strong>视觉展示层。</strong> 看得见的一切。可以换肤而不伤源。</p>
+    <p>例子：纯文本 HTML（日常肤）、提炼页 HTML（盛装肤）、树形图渲染、卡片视图、编辑器 UI。</p>
+  </div>
 
-      <!-- SVG: 三层模型 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 700 280" width="700" height="280" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="ss">
-              <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#3d2e1a" flood-opacity="0.08"/>
-            </filter>
-          </defs>
+  <hr class="pt-divider">
 
-          <!-- 源 -->
-          <rect x="50" y="30" width="600" height="52" rx="12" fill="#faf5eb" stroke="#e8a840" stroke-width="2" filter="url(#ss)"/>
-          <text x="90" y="62" font-size="17" font-weight="700" fill="#e8a840">源</text>
-          <text x="130" y="62" font-size="14" fill="#8b7355">原始信息，零依赖。纯文本编辑器就能完整阅读。十年后换任何工具都能打开。</text>
+  <div class="pt-block">
+    <h2>二、核心原则</h2>
+    <blockquote><strong>三层转化，源不丢。</strong>
 
-          <!-- 箭头 源→架 -->
-          <line x1="350" y1="82" x2="350" y2="105" stroke="#c4b8a7" stroke-width="1.5"/>
-          <polygon points="344,103 350,113 356,103" fill="#c4b8a7"/>
+AI 在"源→架"和"架→肤"的转化点介入。但源的最终编辑权始终在人手里。AI 只转化，不替代。</blockquote>
+  </div>
 
-          <!-- 架 -->
-          <rect x="50" y="114" width="600" height="52" rx="12" fill="#fff" stroke="#4a90d9" stroke-width="2" filter="url(#ss)"/>
-          <text x="90" y="146" font-size="17" font-weight="700" fill="#4a90d9">架</text>
-          <text x="130" y="146" font-size="14" fill="#5a6a7a">组织、分类、关系、命名规则。看不见但一直存在。换 AI 也能通过它理解内容的组织方式。</text>
+  <hr class="pt-divider">
 
-          <!-- 箭头 架→肤 -->
-          <line x1="350" y1="166" x2="350" y2="189" stroke="#c4b8a7" stroke-width="1.5"/>
-          <polygon points="344,187 350,197 356,187" fill="#c4b8a7"/>
+  <div class="pt-block">
+    <h2>三、跨领域验证</h2>
+    <p>同一个模式在不同领域以不同名字出现：</p>
+    <table class="tb">
+      <thead><tr><th>领域</th><th>源</th><th>架</th><th>肤</th></tr></thead>
+      <tbody>
+        <tr><td>软件开发（传统）</td><td>产品经理的需求文档</td><td>架构师的系统设计</td><td>程序员的界面实现</td></tr>
+        <tr><td>装修</td><td>业主的生活需求</td><td>设计师的平面图/水电图</td><td>施工队的瓷砖/墙漆</td></tr>
+        <tr><td>出版</td><td>作者的手稿</td><td>编辑的章节重排</td><td>排版师的封面/字体</td></tr>
+        <tr><td>电影</td><td>原著/剧本初稿</td><td>分镜脚本/场景调度</td><td>拍摄+剪辑+特效</td></tr>
+        <tr><td>餐饮</td><td>食材/配方笔记</td><td>厨房动线/备料流程</td><td>摆盘上桌</td></tr>
+        <tr><td>火星人范式</td><td>学员的"想做页面"</td><td>AI 引导选题+搭骨架</td><td>生成单页 HTML</td></tr>
+        <tr><td>知识库</td><td>xxx.md</td><td>sidebar.js + 命名约定</td><td>纯文本HTML + 提炼页</td></tr>
+        <tr><td>Forge</td><td>ProseMirror JSON</td><td>原型字段定义 + notebook层级</td><td>块编辑器UI + 卡片视图</td></tr>
+        <tr><td>Otopia</td><td>Markdown</td><td>树形图节点关系</td><td>树形图渲染</td></tr>
+      </tbody>
+    </table>
+    <p><strong>规律：传统时代这三个角色是不同的人——产品经理/架构师/程序员，业主/设计师/施工队。AI 时代，AI 可以同时扮演"架"和"肤"两个角色。但"源"——那个想说东西的人——仍然是你。</strong></p>
+  </div>
 
-          <!-- 肤 -->
-          <rect x="50" y="198" width="600" height="52" rx="12" fill="#f0f4f0" stroke="#5a9e6f" stroke-width="2" filter="url(#ss)"/>
-          <text x="90" y="230" font-size="17" font-weight="700" fill="#5a9e6f">肤</text>
-          <text x="130" y="230" font-size="14" fill="#4a6a4a">视觉展示层。看得见的一切。可以换肤而不伤源。</text>
+  <hr class="pt-divider">
 
-          <!-- 左侧例子 -->
-          <text x="30" y="270" font-size="11" fill="#c4b8a7">xxx.md / 纯文本</text>
-          <text x="30" y="285" font-size="11" fill="#c4b8a7">ProseMirror JSON</text>
-        </svg>
-      </div>
+  <div class="pt-block">
+    <h2>四、递归细化：架的生长方式</h2>
+    <h3>核心概念</h3>
+    <p>"架"不是一口气建完的。是在人和 AI 的对话中一轮一轮长出来的。</p>
+    <blockquote>第一轮：AI 问 → 你选出 3 个大方向<br>              ┌─────────┼─────────┐<br>            方向1      方向2      方向3<br><br>第二轮：每个方向再拆 3 个点<br>第三轮：每个点再拆 3 个...<br>...<br>直到"这个粒度够用了，开始填内容"</blockquote>
+    <h3>交互节奏</h3>
+    <blockquote>AI 提议 → 你决定 → AI 执行 → 你看结果 → 再提议 → 再决定...</blockquote>
+    <p><strong>提议权在 AI</strong> — 因为它读过的结构比你多，知道"做故事一般需要哪些支柱"</p>
+    <p><strong>决定权在你</strong> — 因为你知道你想要什么，AI 不知道你的故事想往哪走</p>
+    <p><strong>执行权在 AI</strong> — 把你说的话实时转成结构化节点，保持自洽</p>
+    <h3>与你老师框架的对应</h3>
+    <table class="tb">
+      <thead><tr><th>老师</th><th>递归细化中的体现</th></tr></thead>
+      <tbody>
+        <tr><td>超级智慧</td><td>AI 提议"这里可以拆成角色、世界观、剧情"——来自它读过的大量结构</td></tr>
+        <tr><td>超级能力</td><td>AI 把你说的话实时转成树形节点，维护结构自洽</td></tr>
+        <tr><td>协同</td><td>你决定往哪走、停在哪。AI 有模式，你有意图</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-      <p><strong>源（Source）：</strong>xxx.md、ProseMirror JSON、纯文本对话记录——信息密度最高，不依赖任何框架。</p>
-      <p><strong>架（Structure）：</strong>sidebar.js 的分组体系、Forge 的原型字段定义、文件命名约定、Otopia 树形图的节点关系。</p>
-      <p><strong>肤（Surface）：</strong>纯文本 HTML（日常肤）、提炼页 HTML（盛装肤）、树形图渲染、卡片视图、编辑器 UI。</p>
-    </div>
-  </section>
+  <hr class="pt-divider">
 
-  <!-- 第二章：核心原则 -->
-  <section class="content-section alt reveal">
-    <div class="content-inner">
-      <h2>二、核心原则</h2>
-      <blockquote>
-        三层转化，源不丢。<br><br>
-        AI 在"源→架"和"架→肤"的转化点介入。<br>
-        但源的最终编辑权始终在人手里。<br>
-        AI 只转化，不替代。
-      </blockquote>
-    </div>
-  </section>
+  <div class="pt-block">
+    <h2>五、从八条线到四个核心概念</h2>
+    <p>2026-07-12 的对话梳理出四个相互关联的核心概念：</p>
+    <p><strong>源·架·肤</strong> — 底层原理，所有项目的共同 DNA</p>
+    <p><strong>递归细化</strong> — 交互模式，"架"通过对话一层层长出来</p>
+    <p><strong>AI-First</strong> — 代码/内容要让下一个 AI 在 3 秒内理解</p>
+    <p><strong>信息对称</strong> — 每次达成的共识存成记忆，不让下一个 AI 从零开始</p>
+  </div>
 
-  <!-- 第三章：跨领域验证 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>三、跨领域验证</h2>
-      <p class="lead">同一个模式，在不同领域以不同名字出现。</p>
+  <hr class="pt-divider">
 
-      <div class="card-grid">
-        <div class="info-card">
-          <h3>🖥️ 软件开发</h3>
-          <p><strong>源：</strong>产品经理的需求文档</p>
-          <p><strong>架：</strong>架构师的系统设计</p>
-          <p><strong>肤：</strong>程序员的界面实现</p>
-        </div>
-        <div class="info-card">
-          <h3>🏠 装修</h3>
-          <p><strong>源：</strong>业主的生活需求</p>
-          <p><strong>架：</strong>设计师的平面图/水电图</p>
-          <p><strong>肤：</strong>施工队的瓷砖/墙漆</p>
-        </div>
-        <div class="info-card">
-          <h3>📚 出版</h3>
-          <p><strong>源：</strong>作者的手稿</p>
-          <p><strong>架：</strong>编辑的章节重排</p>
-          <p><strong>肤：</strong>排版师的封面/字体</p>
-        </div>
-        <div class="info-card">
-          <h3>🎬 电影</h3>
-          <p><strong>源：</strong>原著/剧本初稿</p>
-          <p><strong>架：</strong>分镜脚本/场景调度</p>
-          <p><strong>肤：</strong>拍摄+剪辑+特效</p>
-        </div>
-        <div class="info-card">
-          <h3>🍳 餐饮</h3>
-          <p><strong>源：</strong>食材/配方笔记</p>
-          <p><strong>架：</strong>厨房动线/备料流程</p>
-          <p><strong>肤：</strong>摆盘上桌</p>
-        </div>
-        <div class="info-card">
-          <h3>🪐 火星人范式</h3>
-          <p><strong>源：</strong>学员的"想做页面"</p>
-          <p><strong>架：</strong>AI 引导选题+搭骨架</p>
-          <p><strong>肤：</strong>生成单页 HTML</p>
-        </div>
-      </div>
-
-      <blockquote>
-        传统时代这三个角色是不同的人——产品经理/架构师/程序员，业主/设计师/施工队。<br>
-        AI 时代，AI 可以同时扮演"架"和"肤"两个角色。<br>
-        但"源"——那个想说东西的人——仍然是你。
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- 第四章：递归细化 -->
-  <section class="content-section alt reveal">
-    <div class="content-inner">
-      <h2>四、递归细化：架的生长方式</h2>
-      <p class="lead">"架"不是一口气建完的。是在人和 AI 的对话中一轮一轮长出来的。</p>
-
-      <!-- SVG: 递归细化树 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 700 320" width="700" height="320" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="ss2">
-              <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#3d2e1a" flood-opacity="0.06"/>
-            </filter>
-          </defs>
-
-          <!-- 第0层：主旨 -->
-          <rect x="275" y="10" width="150" height="36" rx="18" fill="#e8a840" filter="url(#ss2)"/>
-          <text x="350" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">主旨/核心想法</text>
-
-          <!-- 连线 -->
-          <line x1="350" y1="46" x2="350" y2="60" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="350" y1="60" x2="120" y2="60" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="350" y1="60" x2="350" y2="60" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="350" y1="60" x2="580" y2="60" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="120" y1="60" x2="120" y2="80" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="350" y1="60" x2="350" y2="80" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="580" y1="60" x2="580" y2="80" stroke="#c4b8a7" stroke-width="1"/>
-
-          <!-- 第1层：三个方向 -->
-          <rect x="55" y="82" width="130" height="34" rx="17" fill="#fff" stroke="#4a90d9" stroke-width="1.5" filter="url(#ss2)"/>
-          <text x="120" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="#4a90d9">方向 1</text>
-
-          <rect x="285" y="82" width="130" height="34" rx="17" fill="#fff" stroke="#4a90d9" stroke-width="1.5" filter="url(#ss2)"/>
-          <text x="350" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="#4a90d9">方向 2</text>
-
-          <rect x="515" y="82" width="130" height="34" rx="17" fill="#fff" stroke="#4a90d9" stroke-width="1.5" filter="url(#ss2)"/>
-          <text x="580" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="#4a90d9">方向 3</text>
-
-          <!-- 连线：方向1 → 3个子点 -->
-          <line x1="120" y1="116" x2="120" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="120" y1="135" x2="60" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="120" y1="135" x2="120" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="120" y1="135" x2="180" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="60" y1="135" x2="60" y2="150" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="120" y1="135" x2="120" y2="150" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="180" y1="135" x2="180" y2="150" stroke="#c4b8a7" stroke-width="1"/>
-
-          <!-- 第2层：子点 -->
-          <rect x="15" y="152" width="90" height="28" rx="14" fill="#f5f0e8" stroke="#d4c8b0" stroke-width="1" filter="url(#ss2)"/>
-          <text x="60" y="170" text-anchor="middle" font-size="11" fill="#8b7355">子点 1.1</text>
-
-          <rect x="75" y="152" width="90" height="28" rx="14" fill="#f5f0e8" stroke="#d4c8b0" stroke-width="1" filter="url(#ss2)"/>
-          <text x="120" y="170" text-anchor="middle" font-size="11" fill="#8b7355">子点 1.2</text>
-
-          <rect x="135" y="152" width="90" height="28" rx="14" fill="#f5f0e8" stroke="#d4c8b0" stroke-width="1" filter="url(#ss2)"/>
-          <text x="180" y="170" text-anchor="middle" font-size="11" fill="#8b7355">子点 1.3</text>
-
-          <!-- 省略号继续向下 -->
-          <text x="120" y="210" text-anchor="middle" font-size="11" fill="#c4b8a7">⋮</text>
-          <text x="350" y="210" text-anchor="middle" font-size="11" fill="#c4b8a7">⋮</text>
-          <text x="580" y="210" text-anchor="middle" font-size="11" fill="#c4b8a7">⋮</text>
-
-          <!-- 底部注释 -->
-          <text x="350" y="260" text-anchor="middle" font-size="13" fill="#e8a840" font-weight="600">直到"这个粒度够用了，开始填内容"</text>
-
-          <!-- AI 提议标签 -->
-          <rect x="560" y="255" width="120" height="24" rx="12" fill="rgba(232,168,64,.1)" stroke="#e8a840" stroke-width="0.5"/>
-          <text x="620" y="271" text-anchor="middle" font-size="10" fill="#e8a840">AI 提议分叉</text>
-
-          <!-- 你决定标签 -->
-          <rect x="20" y="255" width="100" height="24" rx="12" fill="rgba(74,144,217,.1)" stroke="#4a90d9" stroke-width="0.5"/>
-          <text x="70" y="271" text-anchor="middle" font-size="10" fill="#4a90d9">你决定方向</text>
-        </svg>
-      </div>
-
-      <h3>交互节奏</h3>
-      <p><strong>AI 提议 → 你决定 → AI 执行 → 你看结果 → 再提议 → 再决定…</strong></p>
-
-      <div class="card-grid">
-        <div class="info-card">
-          <h3>💡 提议权在 AI</h3>
-          <p>因为它读过的结构比你多，知道"做故事一般需要哪些支柱"</p>
-        </div>
-        <div class="info-card">
-          <h3>✅ 决定权在你</h3>
-          <p>因为你知道你想要什么，AI 不知道你的故事想往哪走</p>
-        </div>
-        <div class="info-card">
-          <h3>🔧 执行权在 AI</h3>
-          <p>把你说的话实时转成结构化节点，保持自洽</p>
-        </div>
-      </div>
-
-      <blockquote>AI 有模式，你有意图。架 = 模式 × 意图，在对话中一层一层长出来。</blockquote>
-
-      <h3>与你老师框架的对应</h3>
-      <p><strong>超级智慧：</strong>AI 提议"这里可以拆成角色、世界观、剧情"——来自它读过的大量结构。</p>
-      <p><strong>超级能力：</strong>AI 把你说的话实时转成树形节点，维护结构自洽。</p>
-      <p><strong>协同：</strong>你决定往哪走、停在哪。</p>
-    </div>
-  </section>
-
-  <!-- 第五章：四个核心概念 -->
-  <section class="content-section dark reveal">
-    <div class="content-inner">
-      <h2>五、从八条线到四个核心概念</h2>
-      <p class="lead" style="color:rgba(255,255,255,.7)">2026-07-12 的对话梳理出四个相互关联的核心概念。</p>
-
-      <div class="card-grid">
-        <div class="info-card" style="background:rgba(255,255,255,.06)">
-          <h3>🏛️ 源·架·肤</h3>
-          <p>底层原理，所有项目的共同 DNA。三层转化，源不丢。</p>
-        </div>
-        <div class="info-card" style="background:rgba(255,255,255,.06)">
-          <h3>🌳 递归细化</h3>
-          <p>交互模式。"架"通过对话一层层长出来。AI 提议，你决定。</p>
-        </div>
-        <div class="info-card" style="background:rgba(255,255,255,.06)">
-          <h3>🤖 AI-First</h3>
-          <p>代码/内容要让下一个 AI 在 3 秒内理解。文件边界清晰，结构自解释。</p>
-        </div>
-        <div class="info-card" style="background:rgba(255,255,255,.06)">
-          <h3>🔄 信息对称</h3>
-          <p>每次达成的共识存成记忆。不让下一个 AI 从零开始，不重复付代价。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 第六章：K 和 B -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>六、K 和 B 的重新定位</h2>
-      <p class="lead">基于源·架·肤框架，K 和 B 的关系变得清晰。</p>
-
-      <!-- SVG: K&B 双视图 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 700 250" width="700" height="250" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="ss3">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3d2e1a" flood-opacity="0.06"/>
-            </filter>
-          </defs>
-
-          <!-- 源 -->
-          <rect x="250" y="10" width="200" height="40" rx="10" fill="#faf5eb" stroke="#e8a840" stroke-width="2" filter="url(#ss3)"/>
-          <text x="350" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#e8a840">源：Markdown</text>
-
-          <!-- 箭头 -->
-          <line x1="350" y1="50" x2="350" y2="72" stroke="#c4b8a7" stroke-width="1.5"/>
-
-          <!-- 架 -->
-          <rect x="210" y="74" width="280" height="40" rx="10" fill="#fff" stroke="#4a90d9" stroke-width="2" filter="url(#ss3)"/>
-          <text x="350" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#4a90d9">架：原型字段 + 层级 + 引用</text>
-
-          <!-- 分叉 -->
-          <line x1="350" y1="114" x2="350" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="350" y1="135" x2="200" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="350" y1="135" x2="500" y2="135" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="200" y1="135" x2="200" y2="155" stroke="#c4b8a7" stroke-width="1"/>
-          <line x1="500" y1="135" x2="500" y2="155" stroke="#c4b8a7" stroke-width="1"/>
-
-          <!-- K -->
-          <rect x="100" y="157" width="200" height="60" rx="12" fill="#f0f4f0" stroke="#5a9e6f" stroke-width="2" filter="url(#ss3)"/>
-          <text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#5a9e6f">K 界面 "打字机"</text>
-          <text x="200" y="204" text-anchor="middle" font-size="11" fill="#4a6a4a">快捷字 · 标点 · 段落</text>
-
-          <!-- B -->
-          <rect x="400" y="157" width="200" height="60" rx="12" fill="#f0f4f0" stroke="#5a9e6f" stroke-width="2" filter="url(#ss3)"/>
-          <text x="500" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#5a9e6f">B 界面 "数据库"</text>
-          <text x="500" y="204" text-anchor="middle" font-size="11" fill="#4a6a4a">字段模板 · 卡片 · 对比</text>
-        </svg>
-      </div>
-
-      <blockquote>不是两个软件，也不是一个软件——是<strong>同一份源和架，配了两套不同的肤和工具栏</strong>。</blockquote>
-      <p>同根，不同枝。共享底层数据，但操作界面、工具栏、默认视图都不同——因为它们服务的是两种不同的创作状态。</p>
-    </div>
-  </section>
-
+  <div class="pt-block">
+    <h2>六、K 和 B 的重新定位</h2>
+    <p>基于源·架·肤框架，K 和 B 的关系是：</p>
+    <blockquote>             同一份"源"（Markdown）<br>                    │<br>             同一个"架"（原型字段 + 层级 + 引用关系）<br>                    │<br>        ┌───────────┴───────────┐<br>        │                       │<br>      K 界面                   B 界面<br>   "打字机"肤               "数据库"肤<br>   内容优先                   结构优先<br>   快捷字工具栏              字段模板工具栏</blockquote>
+    <p>不是两个软件，也不是一个软件——是<strong>同一份源和架，配了两套不同的肤和工具栏。</strong></p>
+  </div>
+</div>
 </div>
 
-<script src="../assets/sidebar.js" data-base="../" data-active="源·架·肤：底层原理" data-emoji="🏛️"></script>
+<script src="../assets/sidebar.js" data-base="../" data-active="Untitled" data-emoji="📄"></script>
 
 <script>
 var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});

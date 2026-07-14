@@ -5,51 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>笔记工具光谱 · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "笔记工具光谱",
+  "category": "设计",
+  "tags": [
+    "产品",
+    "工具"
+  ],
+  "emoji": "🌈",
+  "date": "2026-07-10",
+  "description": "从 txt 到 Figma——工具的选择反映了你到底知不知道要写什么。"
+}
+</script>
 </head>
 <body>
 
 <div class="main">
-  <section class="hero reveal">
-    <div class="hero-inner">
-      <div class="hero-label">设计思考 · 产品定位</div>
-      <h1>笔记工具光谱</h1>
-      <p class="hero-sub">从 txt 到 Figma——<br>工具的选择反映了你到底"知不知道要写什么"。</p>
-    </div>
-  </section>
+<div class="content reveal" id="content">
+  <p class="pt-sub">从 txt 到 Figma——
+工具的选择反映了你到底"知不知道要写什么"。</p>
 
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>内容-结构光谱</h2>
-    <div class="svg-illustration">
-      <svg viewBox="0 0 700 100" width="700" height="100" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="30" width="68" height="36" rx="8" fill="#bdbdbd"/><text x="39" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">txt</text>
-        <rect x="78" y="30" width="68" height="36" rx="8" fill="#b0b0b0"/><text x="112" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Word</text>
-        <rect x="151" y="30" width="84" height="36" rx="8" fill="#9e9e9e"/><text x="193" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">OneNote</text>
-        <rect x="240" y="30" width="84" height="36" rx="8" fill="#8a8a8a"/><text x="282" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Obsidian</text>
-        <rect x="329" y="30" width="80" height="36" rx="8" fill="#757575"/><text x="369" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Notion</text>
-        <rect x="414" y="30" width="90" height="36" rx="8" fill="#e8a840"/><text x="459" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Otopia</text>
-        <rect x="509" y="30" width="68" height="36" rx="8" fill="#4a4a4a"/><text x="543" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">XMind</text>
-        <rect x="582" y="30" width="68" height="36" rx="8" fill="#333"/><text x="616" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Figma</text>
-        <text x="39" y="85" text-anchor="middle" font-size="10" fill="#c4b8a7">纯文本</text>
-        <text x="459" y="85" text-anchor="middle" font-size="10" fill="#e8a840" font-weight="600">AI帮你从左到右</text>
-        <text x="616" y="85" text-anchor="middle" font-size="10" fill="#c4b8a7">视觉设计</text>
-      </svg>
-    </div>
-    <p>txt 是给"还不知道要写什么"的人用的——打开就是空白。XMind / Figma 是给"脑子里已经有骨架"的人用的——先建结构再填内容。<strong>信息复杂度是推着工具往右走的力量。</strong></p>
-  </div></section>
+  <hr class="pt-divider">
 
-  <section class="content-section alt reveal"><div class="content-inner">
-    <h2>Otopia 的独特位置</h2>
-    <p>AI 帮你从左边走到右边。用户从模糊想法开始（不知道要做什么）→ AI 对话梳理出框架 → 同一份数据可以在"纸张堆叠"和"树形图"之间自由切换。不是选边站——是可以来回走。</p>
-  </div></section>
-
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>"H2 就是一张纸"</h2>
-    <p>把 H2 变成"分纸信号"，而不是排版工具。一张纸只能有一个 H2（作为主标题）。当用户需要新的 H2 时，就是需要一张新纸——H2 的出现 = 新纸张的创建。</p>
-    <blockquote>这个约束本身就是对话架构师的"引导性问题"，用 UI 表达出来了。用户在写下 H2 之前必须想清楚：<strong>这真的是一个独立的话题吗？</strong></blockquote>
-  </div></section>
+  <div class="pt-block">
+  </div>
+</div>
 </div>
 
-<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.06});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});</script>
 <script src="../assets/sidebar.js" data-base="../" data-active="笔记工具光谱" data-emoji="🌈"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
 </body>
 </html>

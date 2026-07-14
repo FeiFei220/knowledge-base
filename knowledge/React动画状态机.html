@@ -3,62 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>React嵌套动画状态机冲突 · 知识库</title>
+<title>React动画状态机 · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "React动画状态机",
+  "category": "编程",
+  "tags": [
+    "前端",
+    "React",
+    "动画"
+  ],
+  "emoji": "⚛️",
+  "date": "2026-07-10",
+  "description": "嵌套动画在同一个 DOM 上冲突的解决方案：instantBack + 状态机隔离。"
+}
+</script>
 </head>
 <body>
 
 <div class="main">
-  <section class="hero reveal">
-    <div class="hero-inner">
-      <div class="hero-label">编程笔记 · React 工程</div>
-      <h1>React 嵌套动画<br>状态机冲突</h1>
-      <p class="hero-sub">子组件"返回"按钮同时触发父组件的退出动画<br>和子组件的切换动画——在同一个 DOM 上。</p>
-    </div>
-  </section>
+<div class="content reveal" id="content">
+  <p class="pt-sub">子组件"返回"按钮同时触发父组件的退出动画
+和子组件的切换动画——在同一个 DOM 上。</p>
 
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>问题</h2>
-    <p>Otopia Web 的 FullscreenOverlay 组件。用户点"返回"时，父组件（浮层）开始退出动画，同时子组件（内部 tab）切换到新内容。两个动画在同一个 DOM 节点上冲突——退出动画把整个浮层淡出，但子组件又在替换内部列表。</p>
-  </div></section>
+  <hr class="pt-divider">
 
-  <section class="content-section alt reveal"><div class="content-inner">
-    <h2>解决方案</h2>
-    <table class="tb">
-      <thead><tr><th>手段</th><th>具体做法</th></tr></thead>
-      <tbody>
-        <tr><td><strong>instantBack prop</strong></td><td>子组件不触发父组件的退出动画。通过 prop 通知父组件"这次返回我自己处理"</td></tr>
-        <tr><td><strong>自绘按钮</strong></td><td>子组件不依赖父组件提供的返回按钮。用自己的状态机控制关闭逻辑</td></tr>
-        <tr><td><strong>状态机隔离</strong></td><td>父子各维护独立的状态机（entering / idle / exiting）。子组件完成动画后通知父组件关闭</td></tr>
-      </tbody>
-    </table>
-  </div></section>
-
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>通用公式模板</h2>
-    <div style="background:#f4f3ef;border-radius:10px;padding:24px;font-size:13px;font-family:monospace;line-height:1.9;margin:16px 0;">
-{/* 父组件 */}<br>
-&lt;Overlay onClose={closeParent}&gt;<br>
-&nbsp;&nbsp;&lt;Child instantBack onDone={closeParent} /&gt;<br>
-&lt;/Overlay&gt;<br><br>
-{/* 子组件：instantBack=true 时，点返回执行自己的退出动画 */}<br>
-{/* 动画结束后调 onDone，父组件才真正关闭 */}<br>
-{/* 非 instantBack 时，正常触发父组件关闭 */}<br>
-    </div>
-    <blockquote>让子组件的动画跑完，再把控制权还给父组件。不要让父子同时操作同一个 DOM 节点。</blockquote>
-  </div></section>
-
-  <section class="content-section dark reveal"><div class="content-inner">
-    <h2>常见 React 动画陷阱</h2>
-    <p>1. 用 CSS transition 和 React 状态切换同时驱动同一个属性 → 冲突</p>
-    <p>2. 条件渲染（{show && <Comp/>}）没有给退出动画留时间 → 组件瞬间消失</p>
-    <p>3. 多个组件共用一个动画状态 → 互相覆盖</p>
-    <p>4. setTimeout 管理动画时间 → 嵌套回调地狱，且不准确</p>
-    <p>5. 忘记 cleanup → 组件卸载后动画还在跑，内存泄漏</p>
-  </div></section>
+  <div class="pt-block">
+  </div>
+</div>
 </div>
 
-<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.06});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});</script>
 <script src="../assets/sidebar.js" data-base="../" data-active="React动画状态机" data-emoji="⚛️"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
 </body>
 </html>

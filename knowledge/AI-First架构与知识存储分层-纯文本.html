@@ -3,165 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-First 架构与知识存储分层 · 知识库</title>
+<title>AI-First架构与知识存储分层 · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "AI-First架构与知识存储分层",
+  "category": "编程",
+  "tags": [
+    "架构",
+    "AI"
+  ],
+  "emoji": "📄",
+  "date": "2026-07-08",
+  "description": "代码不仅要给人读，还要给 AI 读。文件边界清晰、显式数据流、结构胜于注释。"
+}
+</script>
 </head>
 <body>
 
 <div class="main">
-<div class="pure-text reveal" id="content">
-
-  <h1 class="pt-title">AI-First 架构<br>与知识存储分层</h1>
-  <p class="pt-sub">从"AI 怎么读代码"出发，聊到注释哲学、知识存储三层体系、Claude Memory 工作原理，<br>以及程序员界的"乔布斯"们。一次关于 AI 协作方式的结构化梳理。</p>
+<div class="content reveal" id="content">
+  <h1 class="pt-title">AI-First 架构与知识存储分层</h1>
 
   <hr class="pt-divider">
 
-  <div class="pt-section">
-    <h2>一、AI-First Architecture</h2>
+  <div class="pt-block">
+    <h2>一、AI-First Architecture：代码不仅要给人读，还要给 AI 读</h2>
     <h3>核心理念</h3>
-    <blockquote>下一个读这段代码的可能不是人，而是一个上下文只有 200K tokens 的 AI。它看不到你的白板、看不到你的 Slack 讨论、看不到你脑子里"为什么当时这么写"的理由——它只能看到代码本身。</blockquote>
-
+    <blockquote>下一个读这段代码的可能不是人，而是一个上下文只有 200K tokens 的 AI。</blockquote>
+    <p>AI 看不到你的白板、看不到你的 Slack 讨论、看不到你脑子里"为什么当时这么写"的理由——它只能看到代码本身。</p>
     <h3>四个原则</h3>
-    <h3>1. 文件边界清晰</h3>
-    <p>每个领域独立一个文件。AI 一次读完这个文件就能理解这个模块。不要把 50 个函数塞进一个 <code>utils.ts</code>。</p>
-
-    <h3>2. 显式数据流</h3>
-    <p>状态变更路径可以顺着代码追到底。按键事件 → 光标判断 → 块操作 → Markdown 更新 → HTML 渲染——每一步都应该是可追踪的，而不是隐式传播的。</p>
-
-    <h3>3. 结构胜于注释</h3>
-    <p>三种边界情况 = 三个独立函数，函数名就是注释。AI 看到 <code>handleDeleteAtBlockStart()</code> 比看到 <code>// 这里处理删除</code> 有用得多。</p>
-
-    <h3>4. 单读完整性</h3>
-    <p>任何一个文件被 AI 单独读完，就应该能理解它负责什么。不依赖"你要先读过另一个文件才能懂我在干嘛"。</p>
-
-    <h3>乔布斯式类比</h3>
-    <blockquote>乔布斯对设计师说："设计不是看起来怎样，而是用起来怎样。"<br><br>AI-First 对程序员说："代码不是能不能跑，而是下一个 AI 代理能不能在 3 秒内理解你。"</blockquote>
+    <p><strong>文件边界清晰</strong> — 每个领域独立一个文件。AI 一次读完这个文件就能理解这个模块。不要把 50 个函数塞进一个 utils.ts。
+</p>
+    <p><strong>显式数据流</strong> — 状态变更路径可以顺着代码追到底。按键事件 → 光标判断 → 块操作 → Markdown 更新 → HTML 渲染，每一步都能 grep 到。
+</p>
+    <p><strong>结构胜于注释</strong> — 三种边界情况 = 三个独立函数，函数名就是注释。AI 看到 <code>handleDeleteAtBlockStart()</code> 比看到 <code>// 这里处理删除</code> 有用得多。
+</p>
+    <p><strong>单读完整性</strong> — 任何一个文件被 AI 单独读完，就应该能理解它负责什么。不依赖"你要先读过另一个文件才能懂我在干嘛"。</p>
+    <h3>乔布斯类比</h3>
+    <p>乔布斯对设计师说："设计不是看起来怎样，而是用起来怎样。"</p>
+    <p>AI-First 对程序员说："代码不是能不能跑，而是下一个 AI 代理能不能在 3 秒内理解你。"</p>
     <p>这个领域还没有"乔布斯级别"的代言人——也许你就是第一个。</p>
   </div>
 
   <hr class="pt-divider">
 
-  <div class="pt-section">
+  <div class="pt-block">
     <h2>二、代码注释：不是什么，是为什么</h2>
-
-    <h3>两个极端对比</h3>
-    <p><strong>❌ 写"是什么"——废话，代码自己就能告诉你</strong></p>
-    <blockquote>// 遍历所有块并渲染<br>for (let i = 0; i &lt; blocks.length; i++) {<br>&nbsp;&nbsp;blocks[i].render();<br>}</blockquote>
-
-    <p><strong>✅ 写"为什么"——代码告诉不了你的东西</strong></p>
-    <blockquote>// 这里必须同步遍历，不能并行渲染。<br>// 因为后面的块可能依赖前一个块的最终高度来计算自己的位置。<br>for (let i = 0; i &lt; blocks.length; i++) {<br>&nbsp;&nbsp;blocks[i].render();<br>}</blockquote>
-
+    <h3>两个极端</h3>
+    <blockquote>// ❌ 写"是什么"——废话，代码自己就能告诉你<br>for (let i = 0; i &lt; blocks.length; i++) {<br>  blocks[i].render();  // 遍历所有块并渲染<br>}<br><br>// ✅ 写"为什么"——代码告诉不了你的<br>// 这里必须同步遍历，不能并行渲染。<br>// 因为后面的块可能依赖前一个块的最终高度来计算自己的位置。<br>for (let i = 0; i &lt; blocks.length; i++) {<br>  blocks[i].render();<br>}</blockquote>
     <h3>为什么对 AI 特别重要</h3>
-    <p>人看到奇怪的代码，可以跑去问同事。AI 不行——AI 只能猜。猜错了就生成 bug。</p>
-    <blockquote>"为什么"注释本质上是给未来的 AI 留的便条——"亲爱的 AI，你读到这段的时候，不要自作聪明把它优化掉。"</blockquote>
-
+    <p>AI 看到一个奇怪的实现，没有人可问，只能猜。猜错了就生成 bug。</p>
+    <p>"为什么"注释本质上是<strong>给未来的 AI 留的便条</strong>：不要自作聪明把它优化掉，这个看起来多余的东西是在处理一个具体问题。</p>
     <h3>什么写进注释，什么写进文档</h3>
     <p><strong>写进代码注释：</strong></p>
-    <p>• 踩坑记录 — 不写下次还会踩</p>
-    <p>• 边界条件的存在理由 — "这个 <code>setTimeout(0)</code> 不是 hack，是在等浏览器重排"</p>
-    <p>• 为什么不这么做 — "故意不用 React.memo，因为..."</p>
-
+    <p>踩坑记录（不写下次还会踩）</p>
+    <p>边界条件的存在理由（"这个 setTimeout 不是 hack"）</p>
+    <p>为什么不这么做（"故意不用 React.memo，因为..."）</p>
     <p><strong>写进独立文档：</strong></p>
-    <p>• 跨越多文件的设计决策 — "为什么用 Markdown 不用 JSON"</p>
-    <p>• 还没写代码的规划</p>
-    <p>• 给别人看的需求和设计稿</p>
-
-    <blockquote>判断法：如果不写下来，下次改代码时，同一个坑会不会再踩一次？<br>会 → 写注释。<br>改隔壁文件也需要知道 → 写文档。</blockquote>
+    <p>跨越多文件的设计决策（"为什么用 Markdown 不用 JSON 存储"）</p>
+    <p>还没写代码的规划</p>
+    <p>给别人看的需求和设计稿</p>
+    <p><strong>判断法：</strong> 如果不写下来，下次改代码时，同一个坑会不会再踩一次？会 → 写注释。改隔壁文件也需要知道 → 写文档。</p>
   </div>
 
   <hr class="pt-divider">
 
-  <div class="pt-section">
+  <div class="pt-block">
     <h2>三、知识存储三层体系</h2>
-
-    <p>这是本次讨论中梳理出的最核心框架：</p>
-
-    <h3>项目级</h3>
-    <p>放在项目里的 <code>CLAUDE.md</code> 或 <code>docs/</code>。存这个项目的设计决策、需求文档。<br>例子："块编辑器为什么用 Markdown 不用 JSON"</p>
-
-    <h3>个人原则级</h3>
-    <p>放在 <code>~/.claude-memory/</code>。存跨项目通用的偏好和踩坑。<br>例子："不要过早抽象"、"偏好 AI-First 文件结构"</p>
-
-    <h3>知识级</h3>
-    <p>放在 <code>/Users/Admin/Desktop/知识库/</code>。存跟代码无关的系统性知识。<br>例子："生命体验与认知错配"、"Liquid Glass 设计规范"</p>
-
-    <blockquote>三者不互相替代：项目文档是给 AI 理解项目的，记忆是给 AI 理解你这个人的，知识库是给你自己的外脑。</blockquote>
-
+    <table class="tb">
+      <thead><tr><th>层</th><th>放哪里</th><th>存什么</th><th>例子</th></tr></thead>
+      <tbody>
+        <tr><td>项目级</td><td>项目里的 CLAUDE.md 或 docs/</td><td>这个项目的设计决策、需求文档</td><td>"块编辑器为什么用 Markdown 不用 JSON"</td></tr>
+        <tr><td>个人原则级</td><td>~/.claude-memory/</td><td>跨项目通用的偏好和踩坑</td><td>"不要过早抽象"、"偏好 AI-First 文件结构"</td></tr>
+        <tr><td>知识级</td><td>/Users/Admin/Desktop/知识库/</td><td>跟代码无关的系统性知识</td><td>"生命体验与认知错配"、"Liquid Glass 规范"</td></tr>
+      </tbody>
+    </table>
+    <h3>三者不互相替代</h3>
+    <p><strong>项目文档</strong> 是给 AI 理解这个项目的</p>
+    <p><strong>记忆</strong> 是给 AI 理解你这个人的——"这个人在做项目时偏好这样"</p>
+    <p><strong>知识库</strong> 是给你自己用的——一个可以浏览、可以提炼、可以回顾的外脑</p>
     <h3>关键洞察：信息不对称</h3>
     <p>你花了四个小时跟一个 AI 讨论出"用 Markdown 不用 JSON"的结论。下一个 AI 进来，它不知道这件事，张嘴就问"为什么不用 JSON？"</p>
-    <blockquote>你烦躁不是因为 AI 问了问题——而是因为你已经付过四个小时的代价了，却要重新付一次。<br><br>解法：每次你和 AI 达成重要共识，花 30 秒存成记忆。下次对话自动加载，不需要重新解释。</blockquote>
+    <p>你烦躁不是因为 AI 问了问题——而是因为你已经付过四个小时的代价了，却要重新付一次。</p>
+    <p><strong>做法：</strong> 每次你和 AI 达成重要共识，花 30 秒存成记忆。下次对话自动加载，不需要重新解释。</p>
   </div>
 
   <hr class="pt-divider">
 
-  <div class="pt-section">
-    <h2>四、Claude Memory 工作原理</h2>
-    <h3>常见误解</h3>
-    <p>很多人以为每次对话 AI 会把所有记忆文件全部读一遍——30 多个文件，包括 Swift 笔记、情感状态、编程偏好...连闲聊都读。</p>
-
-    <h3>实际机制</h3>
-    <p><strong>索引层：</strong>MEMORY.md 只有约 30 行（几百字），每次对话加载。它只是一份目录。</p>
-    <p><strong>召回层：</strong>单个记忆文件只在聊到相关内容时才被系统召回。系统根据 <code>description</code> 字段做相关性匹配。</p>
-    <p><strong>闲聊安全：</strong>闲聊不会读取编程笔记。不相关的记忆不会被加载。</p>
-
+  <div class="pt-block">
+    <h2>四、Claude Memory 工作原理（为什么不会"存太多拖慢对话"）</h2>
+    <h3>不是把所有记忆全读一遍</h3>
+    <p>MEMORY.md 是索引文件，只有约 30 行（几百字），每次对话加载</p>
+    <p>单个记忆文件只在聊到相关内容时才被系统召回</p>
+    <p>系统根据 description 字段做相关性匹配</p>
+    <p>闲聊不会读取编程笔记</p>
     <h3>关于 token 消耗</h3>
-    <p>• 存 200 字的记忆文件，token 量几乎可以忽略</p>
-    <p>• 索引固定 30 行，不随记忆数量线性增长</p>
-    <p>• 记忆的代价不在"存的时候"，而在"被召回的时候"——而召回是系统自动判断的</p>
-
-    <blockquote>心法：不要因为担心"存太多"而放弃记录。检索负担由系统承担，不由你承担。</blockquote>
+    <p>存 200 字的记忆文件，token 量几乎可以忽略</p>
+    <p>索引固定 30 行，不随记忆数量增长</p>
+    <p>记忆的代价不在"存的时候"，而在"被召回的时候"——而召回是系统自动判断相关性的</p>
   </div>
 
   <hr class="pt-divider">
 
-  <div class="pt-section">
+  <div class="pt-block">
     <h2>五、程序员界的"乔布斯"</h2>
-    <p>乔布斯是设计师视角"一说名字就自带哲学"的人物。程序员界也有对应：</p>
-
-    <h3>Linus Torvalds — 设计品味/直觉</h3>
-    <p>"Talk is cheap, show me the code." — 好代码不需要注释，它应该自解释。如果数据结构选对了，代码自己就写出来了。</p>
-
-    <h3>Uncle Bob (Robert C. Martin) — 代码可读性/命名</h3>
-    <p>SOLID 原则、Clean Code。代码是写给人看的。最适合审视可维护性问题。</p>
-
-    <h3>John Carmack — 是否过度设计</h3>
-    <p>"有时候最好的代码，是你删掉的那段代码。"极端务实主义——不追求漂亮，追求"能跑十年不出 bug"。</p>
-
-    <h3>Donald Knuth — 算法/数学之美</h3>
-    <p>"程序是文学作品。"代码应该读起来像散文。适合审视算法和数学层面的优雅性。</p>
-
-    <h3>实用提示词模板</h3>
-    <blockquote>"假如你是 Linus Torvalds，用你的'好品味'标准审视这段代码。你会皱眉吗？"</blockquote>
-    <blockquote>"假如你是 Uncle Bob，打开这个文件。不要客气，告诉我你第一个皱眉的地方在哪里。"</blockquote>
-    <blockquote>"假如你是 John Carmack，这段代码有没有可以在不损失功能的前提下删掉一半的地方？"</blockquote>
+    <p>如果把乔布斯当作设计师视角的"一说名字就自带哲学"的人，程序员界也有对应：</p>
+    <table class="tb">
+      <thead><tr><th>想审视什么</th><th>用谁</th><th>名言/哲学</th></tr></thead>
+      <tbody>
+        <tr><td>设计品味/直觉</td><td>Linus Torvalds</td><td>"Talk is cheap, show me the code." — 好代码不需要注释，它应该自解释</td></tr>
+        <tr><td>代码可读性/命名</td><td>Uncle Bob (Robert C. Martin)</td><td>SOLID 原则、Clean Code — 代码是写给人看的</td></tr>
+        <tr><td>是否过度设计</td><td>John Carmack</td><td>"有时候最好的代码，是你删掉的那段代码。"</td></tr>
+        <tr><td>算法/数学之美</td><td>Donald Knuth</td><td>"程序是文学作品" — Literate Programming</td></tr>
+      </tbody>
+    </table>
+    <h3>提示词模板</h3>
+    <p>"假如你是 Linus Torvalds，用你的'好品味'标准审视这段代码。"</p>
+    <p>"假如你是 Uncle Bob，打开这个文件，告诉我你第一个皱眉的地方在哪里。"</p>
+    <p>"假如你是 John Carmack，这段代码有没有可以在不损失功能的前提下删掉一半的地方？"</p>
   </div>
 
   <hr class="pt-divider">
 
-  <div class="pt-section">
+  <div class="pt-block">
     <h2>六、TODO：块编辑器的渔网问题</h2>
     <p>当前块编辑器的数据流是隐式耦合的：</p>
-    <blockquote>按键 → 光标位置 → 块边界判断 → 拆分/合并 → Markdown 更新 → HTML 重渲染</blockquote>
-    <p>每一步之间共享隐式假设。按删除键合并块、空块判断、首字删除——这些功能独立但共享同一套隐式状态。</p>
-    <p>需要：把数据流完整画出来，找出"渔网上的隐式线头"，重构数据模型使其能承载操作复杂度。</p>
+    <p>按键 → 光标位置 → 块边界判断 → 拆分/合并 → Markdown 更新 → HTML 重渲染</p>
+    <p>每一步之间共享隐式假设。按删除键合并块的逻辑、空块判断、首字删除——这些功能独立但共享同一套隐式状态。</p>
+    <p>需要做的是：把数据流完整画出来，找出"渔网上的隐式线头"，重构数据模型使其能承载操作复杂度。</p>
   </div>
-
-  <hr class="pt-divider">
-
-  <div class="pt-section">
-    <h2>金句汇总</h2>
-    <blockquote>代码不是能不能跑，而是下一个 AI 代理能不能在 3 秒内理解你。</blockquote>
-    <blockquote>"为什么"注释本质上是给未来的 AI 留的便条。</blockquote>
-    <blockquote>你烦躁不是因为 AI 问了问题——而是因为你已经付过四个小时的代价了，却要重新付一次。</blockquote>
-    <blockquote>记忆的代价不在"存的时候"，而在"被召回的时候"。</blockquote>
-    <blockquote>不要因为担心"存太多"而放弃记录。检索负担由系统承担，不由你承担。</blockquote>
-    <blockquote>最好的代码，是你删掉的那段代码。—— John Carmack</blockquote>
-  </div>
-
 </div>
 </div>
 
-<script src="../assets/sidebar.js" data-base="../" data-active="AI-First架构与知识存储分层" data-emoji="🧠"></script>
+<script src="../assets/sidebar.js" data-base="../" data-active="AI-First架构与知识存储分层" data-emoji="📄"></script>
 
 <script>
 var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});

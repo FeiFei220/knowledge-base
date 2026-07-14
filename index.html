@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>知识库</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "知识库",
+  "category": "系统",
+  "tags": [],
+  "emoji": "🏠",
+  "date": "2026-07-14",
+  "description": "内容只有一个家。项目引用，不复制。"
+}
+</script>
 </head>
 <body>
 
@@ -55,5 +66,73 @@ var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersec
 document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
 </script>
 <script src="assets/sidebar.js" data-base="" data-active="主页" data-emoji="🏠"></script>
+
+<script>
+/* ── 动态卡片：从元数据生成首页卡片网格 ── */
+(function() {
+  var dashboard = document.querySelector('.dashboard');
+  if (!dashboard) return;
+
+  var CAT_EMOJI = { '编程':'💻', '生命教育':'🌱', '社会':'🏛️', '设计':'🎨', '其他':'📦' };
+
+  function buildCards(data) {
+    if (!data || !data.groups) return;
+    var html = '<div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>';
+    data.groups.forEach(function(group) {
+      if (!group.items || group.items.length === 0) return;
+      var emoji = CAT_EMOJI[group.id] || '📁';
+      html += '<div class="dash-group reveal"><div class="dash-group-title">' + emoji + ' ' + group.id + '</div>';
+      html += '<div class="card-grid">';
+      group.items.forEach(function(item) {
+        var meta = item._meta || {};
+        var badge = meta.description ? '<span class="c-badge badge-done">已整理</span>' : '';
+        html += '<a href="' + item.href + '" class="card">';
+        html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
+        html += '<h4>' + (meta.title || item.title) + '</h4>';
+        if (meta.description) html += '<p>' + meta.description + '</p>';
+        html += '<div class="c-meta"><span>' + group.id + '</span>' + badge + '</div>';
+        html += '</a>';
+      });
+      html += '</div></div>';
+    });
+
+    if (data.projects && data.projects.length > 0) {
+      html += '<div class="dash-group reveal"><div class="dash-group-title">🎯 项目</div><div class="card-grid">';
+      data.projects.forEach(function(item) {
+        var meta = item._meta || {};
+        html += '<a href="' + item.href + '" class="card">';
+        html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
+        html += '<h4>' + (meta.title || item.title) + '</h4>';
+        if (meta.description) html += '<p>' + meta.description + '</p>';
+        html += '<div class="c-meta"><span>项目</span><span class="c-badge badge-progress">进行中</span></div>';
+        html += '</a>';
+      });
+      html += '</div></div>';
+    }
+
+    dashboard.innerHTML = html;
+    var obs = new IntersectionObserver(function(e) {
+      e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
+    }, { threshold: .06 });
+    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+  }
+
+  var cached = window.__KB_SCANNER__ ? window.__KB_SCANNER__.getCache() : null;
+  if (cached && cached.groups && cached.groups.length > 0) {
+    buildCards(cached);
+  }
+
+  if (window.kbAPI && window.__KB_SCANNER__) {
+    setTimeout(function() {
+      window.__KB_SCANNER__.scanAll().then(function(result) {
+        if (result && result.groups) {
+          window.__KB_SCANNER__.saveCache(result);
+          buildCards(result);
+        }
+      }).catch(function(e) { console.warn('[index] 扫描失败:', e); });
+    }, 200);
+  }
+})();
+</script>
 </body>
 </html>

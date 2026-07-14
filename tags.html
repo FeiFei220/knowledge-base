@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标签 · 知识库</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "标签索引",
+  "category": "系统",
+  "tags": [],
+  "type": "mixed",
+  "emoji": "🏷️",
+  "date": "",
+  "description": "按标签浏览所有知识库内容"
+}
+</script>
+</head>
+<body>
+
+<div class="main">
+  <div class="dashboard" id="tags-dashboard">
+    <div class="dash-header reveal">
+      <h1>🏷️ 标签索引</h1>
+      <p>按标签浏览知识库中的所有内容</p>
+    </div>
+    <div id="tags-content">
+      <div class="dash-group reveal">
+        <div class="empty-hint">正在加载标签...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/sidebar.js" data-base="" data-active="标签索引" data-emoji="🏷️"></script>
+
+<script>
+(function() {
+  var container = document.getElementById('tags-content');
+
+  function renderTags(tagMap, allMeta) {
+    if (Object.keys(tagMap).length === 0) {
+      container.innerHTML = '<div class="dash-group reveal"><div class="empty-hint">暂无标签。在页面的 &lt;script id="kb-meta"&gt; 中添加 tags 字段即可。</div></div>';
+      return;
+    }
+
+    // 按标签名排序（中文友好）
+    var sortedTags = Object.keys(tagMap).sort(function(a, b) {
+      return a.localeCompare(b, 'zh-CN');
+    });
+
+    var html = '';
+    sortedTags.forEach(function(tag) {
+      var files = tagMap[tag];
+      html += '<div class="dash-group reveal">';
+      html += '<div class="dash-group-title">#' + tag + ' <span style="font-weight:400;color:var(--light-muted);">(' + files.length + ')</span></div>';
+      html += '<div class="card-grid">';
+      files.forEach(function(meta) {
+        var href = meta._href || (meta._dir + '/' + meta._filename);
+        var typeLabel = meta.type === 'text' ? '纯文本' : meta.type === 'rich' ? '提炼页' : '';
+        html += '<a href="' + href + '" class="card">';
+        html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
+        html += '<h4>' + (meta.title || '未命名') + '</h4>';
+        if (meta.description) {
+          html += '<p>' + meta.description + '</p>';
+        }
+        html += '<div class="c-meta">';
+        html += '<span>' + (meta.category || '') + '</span>';
+        if (typeLabel) html += '<span class="c-badge badge-done">' + typeLabel + '</span>';
+        html += '</div>';
+        html += '</a>';
+      });
+      html += '</div></div>';
+    });
+
+    container.innerHTML = html;
+    // 触发入场动画
+    var o = new IntersectionObserver(function(e) {
+      e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
+    }, { threshold: .06 });
+    document.querySelectorAll('.reveal').forEach(function(el) { o.observe(el); });
+  }
+
+  // 加载数据
+  async function load() {
+    // 优先从缓存读取
+    var cached = window.__KB_SCANNER__ ? window.__KB_SCANNER__.getCache() : null;
+    var allMeta = [];
+
+    if (cached && cached.groups) {
+      // 从缓存中提取元数据
+      cached.groups.forEach(function(g) {
+        (g.items || []).forEach(function(item) {
+          if (item._meta) {
+            var m = item._meta;
+            m._href = item.href;
+            allMeta.push(m);
+          }
+        });
+      });
+      (cached.projects || []).forEach(function(item) {
+        if (item._meta) {
+          var m = item._meta;
+          m._href = item.href;
+          allMeta.push(m);
+        }
+      });
+    }
+
+    // 如果有 kbAPI，异步刷新
+    if (window.kbAPI && window.__KB_SCANNER__) {
+      try {
+        var fresh = await window.__KB_SCANNER__.scanAll();
+        if (fresh) {
+          window.__KB_SCANNER__.saveCache(fresh);
+          allMeta = [];
+          fresh.groups.forEach(function(g) {
+            (g.items || []).forEach(function(item) {
+              if (item._meta) {
+                var m = item._meta;
+                m._href = item.href;
+                allMeta.push(m);
+              }
+            });
+          });
+          (fresh.projects || []).forEach(function(item) {
+            if (item._meta) {
+              var m = item._meta;
+              m._href = item.href;
+              allMeta.push(m);
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('[tags] 扫描失败，使用缓存:', e);
+      }
+    }
+
+    // 构建 tag → files 映射
+    var tagMap = {};
+    allMeta.forEach(function(meta) {
+      if (!meta.tags || meta.tags.length === 0) return;
+      meta.tags.forEach(function(tag) {
+        if (!tagMap[tag]) tagMap[tag] = [];
+        // 去重
+        var exists = tagMap[tag].some(function(m) { return m._filename === meta._filename; });
+        if (!exists) tagMap[tag].push(meta);
+      });
+    });
+
+    renderTags(tagMap, allMeta);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', load);
+  } else {
+    load();
+  }
+})();
+</script>
+
+</body>
+</html>

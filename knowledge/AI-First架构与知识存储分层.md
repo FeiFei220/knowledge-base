@@ -1,3 +1,12 @@
+---
+title: AI-First架构与知识存储分层
+category: 编程
+tags: ["架构","AI"]
+emoji: 📄
+date: 2026-07-08
+description: 代码不仅要给人读，还要给 AI 读。文件边界清晰、显式数据流、结构胜于注释。
+---
+
 # AI-First 架构与知识存储分层
 
 ## 一、AI-First Architecture：代码不仅要给人读，还要给 AI 读

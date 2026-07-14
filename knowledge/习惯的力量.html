@@ -5,439 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>习惯的力量 · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "习惯的力量",
+  "category": "生命教育",
+  "tags": [
+    "习惯",
+    "方法论",
+    "心理学"
+  ],
+  "emoji": "🌻",
+  "date": "2026-07-10",
+  "description": "微习惯、福格行为模型 B=MAP、葵花宝典三层——从微观到宏观的习惯养成方法论。"
+}
+</script>
 </head>
 <body>
 
-<!-- ═══════════ SIDEBAR ═══════════ -->
-
-<!-- ═══════════ MAIN ═══════════ -->
 <div class="main">
+<div class="content reveal" id="content">
+  <p class="pt-sub">微小的行动，伟大的使命。
+幸福的塑造，本质上就是习惯的塑造。</p>
 
-  <!-- Hero -->
-  <section class="hero reveal">
-    <div class="hero-inner">
-      <div class="hero-label">通用方法论 · 习惯养成</div>
-      <h1>习惯的力量</h1>
-      <p class="hero-sub">微小的行动，伟大的使命。<br>幸福的塑造，本质上就是习惯的塑造。</p>
-      <p class="hero-meta">来源：海宝老师微课 · 二级生命教练培训内容</p>
-    </div>
-  </section>
+  <hr class="pt-divider">
 
-  <!-- 第一章：什么是习惯 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>一、什么是习惯</h2>
-      <p class="lead">习惯是自动运行的条件反射式行为，不是偶尔为之。</p>
-      <p>习惯的核心特征是：<strong>自动化、重复、规律、习以为常</strong>。我们一天中，除非正在学新东西，绝大多数行为都是自动反应的。拿筷子的姿势是习惯，外界信息进来后条件反射式的思维过程是习惯，条件反射式的行为也是习惯。习惯贯穿生命的几乎所有方面。</p>
-      <p>这就解释了一个现象：一个人发展到某个阶段开始稳定之后，新东西进来很少，后面的生命基本是固化的、写定的。外界因素不同会产生不同的生命现象，但整体而言非常固化。</p>
-      <blockquote>
-        习惯是中性词，有好习惯也有坏习惯。现在所有看得见和看不见的言行，<strong>全部都是习惯</strong>。我们想走向幸福，就必须成为习惯的主人。幸福的塑造，本质上就是习惯的塑造。
-      </blockquote>
-    </div>
-  </section>
+  <div class="pt-block">
+  </div>
 
-  <!-- 第二章：习惯与抚仙湖模型 -->
-  <section class="content-section alt reveal">
-    <div class="content-inner">
-      <h2>二、习惯与抚仙湖模型的关系</h2>
-      <p>结合抚仙湖模型来看：在<strong>运转层</strong>里有思维模式和行为模式，这两者是被明确界定为习惯的。抚仙湖模型描述的是"心"，与它平行还有"身"，在身体层面也有大量不受我们控制、自动运行的习惯。</p>
-      <p>一些关键性的定义、创伤记忆等会成为思维模式的基础性数据，影响我们的习惯。所以整个运转层在大部分情况下，数据进来后全部是条件反射式运转，输出后形成表达层的感受、想法和行为。</p>
+  <hr class="pt-divider">
 
-      <!-- SVG 1: 习惯自动运行流程图 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 700 220" width="700" height="220" xmlns="http://www.w3.org/2000/svg">
-          <!-- 箭头定义 -->
-          <defs>
-            <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-              <polygon points="0 0, 10 3.5, 0 7" fill="#c4b8a7"/>
-            </marker>
-            <filter id="softShadow" x="-5%" y="-5%" width="110%" height="120%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3d2e1a" flood-opacity="0.08"/>
-            </filter>
-          </defs>
+  <div class="pt-block">
+  </div>
 
-          <!-- 刺激 -->
-          <rect x="20" y="72" width="90" height="40" rx="10" fill="#faf5eb" stroke="#e8a840" stroke-width="1.5" filter="url(#softShadow)"/>
-          <text x="65" y="97" text-anchor="middle" font-size="15" font-weight="600" fill="#3d2e1a">外界刺激</text>
+  <hr class="pt-divider">
 
-          <!-- 箭头1 -->
-          <line x1="110" y1="92" x2="165" y2="92" stroke="#c4b8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-          <!-- 运转层 大框 -->
-          <rect x="170" y="20" width="280" height="144" rx="14" fill="#fff" stroke="#e8a840" stroke-width="2" filter="url(#softShadow)"/>
-          <text x="310" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#e8a840">运转层（条件反射式）</text>
-
-          <!-- 思维模式 -->
-          <rect x="192" y="62" width="110" height="38" rx="8" fill="#faf5eb"/>
-          <text x="247" y="86" text-anchor="middle" font-size="13" fill="#3d2e1a">思维模式</text>
-
-          <!-- 行为模式 -->
-          <rect x="318" y="62" width="110" height="38" rx="8" fill="#faf5eb"/>
-          <text x="373" y="86" text-anchor="middle" font-size="13" fill="#3d2e1a">行为模式</text>
-
-          <!-- 基础数据 -->
-          <rect x="240" y="112" width="150" height="32" rx="8" fill="rgba(232,168,64,.06)"/>
-          <text x="315" y="133" text-anchor="middle" font-size="11" fill="#c4b8a7">创伤记忆 · 基础数据</text>
-          <line x1="315" y1="112" x2="315" y2="100" stroke="#c4b8a7" stroke-width="0.8" stroke-dasharray="3,3"/>
-
-          <!-- 箭头2 -->
-          <line x1="450" y1="92" x2="510" y2="92" stroke="#c4b8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-          <!-- 表达层 -->
-          <rect x="515" y="62" width="160" height="60" rx="10" fill="#f0f5eb" stroke="#7a9a5c" stroke-width="1.5" filter="url(#softShadow)"/>
-          <text x="595" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#3d2e1a">表达层</text>
-          <text x="595" y="105" text-anchor="middle" font-size="12" fill="#7a6e5d">感受 · 想法 · 行为</text>
-
-          <!-- 底部说明 -->
-          <text x="350" y="210" text-anchor="middle" font-size="12" fill="#c4b8a7">想改命，就必须改运转层——调校那些自动运转的东西</text>
-        </svg>
-      </div>
-
-      <blockquote>
-        想要新的生命，就必须去改运转层，去调校那些自动运转的东西。<strong>有新的模式产生才能迎来新的生命。</strong>想要幸福，必须构建新的模式。
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- 第三章：微习惯与福格行为模型 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>三、微习惯与福格行为模型</h2>
-      <p class="lead">解决手段是微习惯。发明微习惯的是斯坦福大学行为设计实验室的福格博士。</p>
-      <p>福格行为模型的公式是：<strong>B = MAP</strong></p>
-      <p><strong>B</strong> = Behavior（行为），<strong>M</strong> = Motivation（动机），<strong>A</strong> = Ability（能力），<strong>P</strong> = Prompt（提示）。</p>
-      <p>当动机、能力、提示三者同时起效，行为就会发生。其中任何一个条件不具备，行为就不会发生。</p>
-
-      <!-- SVG 2: B=MAP 坐标图 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 560 400" width="560" height="400" xmlns="http://www.w3.org/2000/svg">
-          <!-- 网格 -->
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e8e2d6" stroke-width="0.3"/>
-            </pattern>
-          </defs>
-          <rect x="60" y="20" width="400" height="300" fill="url(#grid)" rx="4"/>
-
-          <!-- Y轴（动机） -->
-          <line x1="60" y1="20" x2="60" y2="320" stroke="#3d2e1a" stroke-width="1.5"/>
-          <text x="48" y="200" text-anchor="middle" font-size="12" fill="#7a6e5d" transform="rotate(-90,48,200)">动机 ↑ 越往上越强</text>
-          <!-- Y轴箭头 -->
-          <polygon points="60,20 56,32 64,32" fill="#3d2e1a"/>
-
-          <!-- X轴（能力） -->
-          <line x1="60" y1="320" x2="480" y2="320" stroke="#3d2e1a" stroke-width="1.5"/>
-          <text x="270" y="350" text-anchor="middle" font-size="12" fill="#7a6e5d">能力 → 越往右越容易做到</text>
-          <!-- X轴箭头 -->
-          <polygon points="480,320 468,316 468,324" fill="#3d2e1a"/>
-
-          <!-- 原点标签 -->
-          <text x="52" y="340" font-size="11" fill="#c4b8a7">弱/难</text>
-
-          <!-- 行动分界线（弧线） -->
-          <path d="M 60 130 Q 220 180 460 310" fill="none" stroke="#e8a840" stroke-width="2.5" stroke-dasharray="8,3"/>
-          <!-- 分界线标签 -->
-          <text x="355" y="178" font-size="12" fill="#e8a840" font-weight="700">行动分界线</text>
-
-          <!-- 上方区域标签 -->
-          <text x="120" y="88" font-size="11" fill="#7a9a5c">✓ 行为发生区</text>
-          <!-- 下方区域标签 -->
-          <text x="380" y="300" font-size="11" fill="#c4b8a7">✗ 行为不发生区</text>
-
-          <!-- 鸡腿例子：高动机，低能力，在分界线下方 -->
-          <circle cx="140" cy="268" r="6" fill="#c44" opacity=".7"/>
-          <text x="152" y="272" font-size="12" fill="#c44">🍗 鸡腿：很想吃</text>
-          <text x="152" y="288" font-size="11" fill="#7a6e5d">但附近全是素食（能力极低）</text>
-
-          <!-- 蓝莓例子：高动机，高能力，在分界线上方 -->
-          <circle cx="370" cy="160" r="6" fill="#7a9a5c" opacity=".7"/>
-          <text x="382" y="156" font-size="12" fill="#7a9a5c">🫐 蓝莓：很喜欢</text>
-          <text x="382" y="172" font-size="11" fill="#7a6e5d">旁边农庄就有（能力高）→ 提示出现，行为发生</text>
-
-          <!-- 图例 -->
-          <rect x="60" y="362" width="8" height="8" rx="2" fill="#c44" opacity=".7"/>
-          <text x="74" y="371" font-size="11" fill="#7a6e5d">分界线下方（不发生）</text>
-          <rect x="200" y="362" width="8" height="8" rx="2" fill="#7a9a5c" opacity=".7"/>
-          <text x="214" y="371" font-size="11" fill="#7a6e5d">分界线上方（发生）</text>
-
-          <!-- 海宝注 -->
-          <text x="270" y="395" text-anchor="middle" font-size="11" fill="#c4b8a7">海宝老师："行动分界线"原名"行动线"，改名更准确——上可发生，下无法发生</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 第四章：行为设计三因子 -->
-  <section class="content-section alt reveal">
-    <div class="content-inner">
-      <h2>四、行为设计的三个关键起效因子</h2>
-
-      <h3>第一：相信微小的力量</h3>
-      <p>我们通常高估自己的能力，低估变化的可能性。"这有什么难的，我现在就能做到，还用微小化吗？"这就是高估了自己，低估了变化——你会感冒，会下雨，生活意外无处不在。福格博士极具洞见的发明就是<strong>微小化</strong>。他的书在美国叫《Tiny Habits》，"微"在他整个方法体系里是重中之重。</p>
-
-      <h3>第二：相信行为是会生长的</h3>
-      <p>微小化不是目的。比如建立跑步习惯，微小化的起步动作是"穿上跑鞋"，但目的不是穿鞋，而是建立跑步习惯。<strong>行为是会生长的</strong>——生长出来的习惯才牢靠，才能持续。</p>
-
-      <h3>第三：相信庆祝的力量</h3>
-      <p>福格博士说，如果这本书你只能记住一句话，就记住<strong>"庆祝"</strong>。动机被称为"动机猴子"，因为它是波动的、靠不住的。将行为微小化后容易做到，是在能力轴上向右迁移；庆祝则让我们感受到成就感，强化动机。</p>
-      <blockquote>
-        海宝老师的补充发明：<strong>觉察 + 庆祝。</strong>"我觉察到了端起一杯水"——觉察本身很平淡，但"觉察到了"这个动作，本身就是塑造长期幸福的一个重要成果，虽然微小，但值得庆祝。摔跤了，很疼——我们庆祝觉察到了疼，不是庆祝疼本身。
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- 第五章：承诺与互助 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>五、海宝的补充：承诺与互助</h2>
-
-      <h3>相信承诺的力量</h3>
-      <p>在福格博士体系基础上，加入<strong>承诺</strong>这一要素。有了承诺，行为设计成功的概率会显著提升。</p>
-
-      <h3>相信互助的力量</h3>
-      <p>如果你生活非常正常且自律，可以不需要互助。但实际上，这天下几乎没有真正自律的人，大家都会低估变化的可能性，所以互助起到决定性的影响力。</p>
-      <blockquote>
-        特别要注意：至少 30% 的人，状态好的时候愿意展现，状态不好的时候却躲起来。但这恰恰是错误的——<strong>状态不好的时候，才最需要人的支持和连接。</strong>好的时候像孔雀开屏不需要互助；不好的时候才需要互助伙伴。不好的时候，一定要去连接伙伴，不要悄悄躲起来。
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- 第六章：葵花宝典三层 -->
-  <section class="content-section alt reveal">
-    <div class="content-inner">
-      <h2>六、葵花宝典：微观、中观、宏观三层</h2>
-      <p class="lead">葵花宝典是为微习惯教练、生命教练准备的核心方法论，包含非常圆满的世界观。</p>
-
-      <!-- SVG 3: 向日葵三层示意图 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 500 500" width="500" height="500" xmlns="http://www.w3.org/2000/svg">
-          <!-- 最外层：葵花田（模糊金黄圆） -->
-          <defs>
-            <filter id="blurField">
-              <feGaussianBlur stdDeviation="4"/>
-            </filter>
-            <filter id="blurDisc">
-              <feGaussianBlur stdDeviation="1"/>
-            </filter>
-          </defs>
-
-          <!-- 葵花田 背景模糊光晕 -->
-          <ellipse cx="250" cy="250" rx="200" ry="190" fill="rgba(232,168,64,.06)" filter="url(#blurField)"/>
-          <!-- 葵花田小点（代表远处的花） -->
-          <g opacity="0.4">
-            <circle cx="100" cy="160" r="10" fill="#e8a840"/><circle cx="400" cy="160" r="10" fill="#e8a840"/>
-            <circle cx="80" cy="280" r="8" fill="#e8a840"/><circle cx="420" cy="280" r="8" fill="#e8a840"/>
-            <circle cx="130" cy="360" r="10" fill="#e8a840"/><circle cx="370" cy="360" r="10" fill="#e8a840"/>
-            <circle cx="250" cy="80" r="9" fill="#e8a840"/><circle cx="250" cy="430" r="9" fill="#e8a840"/>
-            <circle cx="70" cy="220" r="7" fill="#e8a840"/><circle cx="430" cy="220" r="7" fill="#e8a840"/>
-          </g>
-
-          <!-- 葵花田 标签 -->
-          <text x="250" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#c4b8a7">🌻 葵花田（宏观愿景）</text>
-          <text x="250" y="92" text-anchor="middle" font-size="11" fill="#c4b8a7">看不见每朵花，但金黄一大片</text>
-
-          <!-- 连接线：外层→中层 -->
-          <line x1="250" y1="98" x2="250" y2="130" stroke="#e8e2d6" stroke-width="1" stroke-dasharray="4,3"/>
-
-          <!-- 中间层：葵花盘（清晰圆） -->
-          <circle cx="250" cy="210" r="75" fill="#faf5eb" stroke="#e8a840" stroke-width="2.5"/>
-          <!-- 花盘纹理 -->
-          <g opacity="0.25">
-            <line x1="175" y1="210" x2="325" y2="210" stroke="#e8a840" stroke-width="1"/>
-            <line x1="250" y1="135" x2="250" y2="285" stroke="#e8a840" stroke-width="1"/>
-            <line x1="197" y1="157" x2="303" y2="263" stroke="#e8a840" stroke-width="1"/>
-            <line x1="303" y1="157" x2="197" y2="263" stroke="#e8a840" stroke-width="1"/>
-          </g>
-          <!-- 花盘中心网格 -->
-          <g opacity="0.15">
-            <circle cx="230" cy="200" r="18" fill="#e8a840"/><circle cx="270" cy="200" r="18" fill="#e8a840"/>
-            <circle cx="230" cy="225" r="18" fill="#e8a840"/><circle cx="270" cy="225" r="18" fill="#e8a840"/>
-          </g>
-
-          <!-- 葵花盘 标签 -->
-          <text x="250" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#e8a840">🌻 葵花盘（中观目标）</text>
-          <text x="250" y="137" text-anchor="middle" font-size="11" fill="#7a6e5d">支撑愿景的具体习惯成果</text>
-          <text x="250" y="153" text-anchor="middle" font-size="11" fill="#7a6e5d">以月/季度为单位</text>
-
-          <!-- 连接线：中层→内层 -->
-          <line x1="250" y1="288" x2="250" y2="318" stroke="#e8e2d6" stroke-width="1" stroke-dasharray="4,3"/>
-
-          <!-- 最内层：葵花籽（一颗种子） -->
-          <ellipse cx="250" cy="370" rx="28" ry="38" fill="#3d2e1a"/>
-          <!-- 种子高光 -->
-          <ellipse cx="242" cy="358" rx="8" ry="10" fill="rgba(255,255,255,.12)"/>
-          <!-- 种子壳纹理 -->
-          <line x1="250" y1="332" x2="250" y2="408" stroke="rgba(255,255,255,.06)" stroke-width="0.8"/>
-          <line x1="238" y1="340" x2="238" y2="400" stroke="rgba(255,255,255,.04)" stroke-width="0.5"/>
-
-          <!-- 葵花籽 标签 -->
-          <text x="250" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#3d2e1a">🌻 葵花籽（微观行动）</text>
-          <text x="250" y="447" text-anchor="middle" font-size="11" fill="#7a6e5d">微小到不可能失败的第一步</text>
-          <text x="250" y="463" text-anchor="middle" font-size="11" fill="#7a6e5d">不是目的，它必然会向葵花盘生长</text>
-
-          <!-- 底部金句 -->
-          <text x="250" y="495" text-anchor="middle" font-size="11" fill="#c4b8a7">微观、中观、宏观在当下圆满具足</text>
-        </svg>
-      </div>
-
-      <h3>三层定义</h3>
-      <table class="tb">
-        <thead><tr><th>层级</th><th>意象</th><th>定义</th><th>示例</th></tr></thead>
-        <tbody>
-          <tr><td>宏观</td><td>🌻 葵花田</td><td>远期愿景——你想成为什么样的人</td><td>"腹有诗书、内心丰盈、思维通透"</td></tr>
-          <tr><td>中观</td><td>🌻 葵花盘</td><td>支撑愿景的具体习惯成果</td><td>"每天阅读 30 分钟的稳定节奏"</td></tr>
-          <tr><td>微观</td><td>🌻 葵花籽</td><td>微小到不可能失败的第一步</td><td>"每天只读 1 页书（读完即庆祝）"</td></tr>
-        </tbody>
-      </table>
-
-      <blockquote>
-        在做微习惯设计时，要同时对微观、中观、宏观保持一样的观照。我们每天在做重复的、微小的事情时，<strong>知道我们在为一个伟大的使命服务</strong>。将伟大使命和重复细碎关联——当这成为一种素养，是能量的源泉。
-      </blockquote>
-
-      <p>如果连想要什么习惯都不知道，就先想：<strong>未来 10 年你想要什么生活？死之前那一刻你会对自己说什么？</strong>先把葵花田具体化，再从葵花田逆推葵花盘，再微小化为葵花籽。</p>
-    </div>
-  </section>
-
-  <!-- 第七章：四种错误模式 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <h2>七、四种常见错误模式</h2>
-
-      <!-- SVG 4: 2×2 四象限图 -->
-      <div class="svg-illustration">
-        <svg viewBox="0 0 520 400" width="520" height="400" xmlns="http://www.w3.org/2000/svg">
-          <!-- 四象限 -->
-          <rect x="10" y="10" width="245" height="145" rx="12" fill="#fdf2f2"/>
-          <rect x="265" y="10" width="245" height="145" rx="12" fill="#faf5eb"/>
-          <rect x="10" y="165" width="245" height="145" rx="12" fill="#f5f0eb"/>
-          <rect x="265" y="165" width="245" height="145" rx="12" fill="#f0f5eb"/>
-
-          <!-- 中心十字标签 -->
-          <text x="260" y="160" text-anchor="end" font-size="10" fill="#c4b8a7">有愿景 →</text>
-          <text x="258" y="172" font-size="10" fill="#7a9a5c" font-weight="700">⭐ 科学生长</text>
-
-          <!-- Q1: 好高骛远（高愿景，低行动） -->
-          <text x="132" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#c44">🪁 好高骛远型</text>
-          <text x="132" y="72" text-anchor="middle" font-size="11" fill="#7a6e5d">天天筹划拯救全世界</text>
-          <text x="132" y="90" text-anchor="middle" font-size="11" fill="#7a6e5d">完全忽略葵花盘和葵花籽</text>
-          <text x="132" y="108" text-anchor="middle" font-size="10" fill="#c4b8a7">嘲笑马云梦想太小，自己却什么都没做</text>
-          <text x="132" y="130" text-anchor="middle" font-size="12" fill="#c44" font-weight="600">缺：中观 + 微观</text>
-
-          <!-- Q2: 虎头蛇尾（有行动冲动，但缺系统） -->
-          <text x="387" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#d4952a">🔥 虎头蛇尾型</text>
-          <text x="387" y="72" text-anchor="middle" font-size="11" fill="#7a6e5d">快速起步，也快速坠落</text>
-          <text x="387" y="90" text-anchor="middle" font-size="11" fill="#7a6e5d">动机不持续，没为意外做准备</text>
-          <text x="387" y="108" text-anchor="middle" font-size="10" fill="#c4b8a7">生活中意外无处不在</text>
-          <text x="387" y="130" text-anchor="middle" font-size="12" fill="#d4952a" font-weight="600">缺：对意外的预案</text>
-
-          <!-- Q3: 裹足不前（过度关注细节和风险） -->
-          <text x="132" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#7a6e5d">🐢 裹足不前型</text>
-          <text x="132" y="232" text-anchor="middle" font-size="11" fill="#7a6e5d">过度关注细节和过去的失败</text>
-          <text x="132" y="250" text-anchor="middle" font-size="11" fill="#7a6e5d">满脑子风险，满脑子做不到</text>
-          <text x="132" y="268" text-anchor="middle" font-size="10" fill="#c4b8a7">结果是什么都不敢迈步</text>
-          <text x="132" y="290" text-anchor="middle" font-size="12" fill="#7a6e5d" font-weight="600">缺：向前迈一步的勇气</text>
-
-          <!-- Q4: 科学生长型（正确路径） -->
-          <text x="387" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#7a9a5c">⭐ 科学生长型</text>
-          <text x="387" y="232" text-anchor="middle" font-size="11" fill="#3d2e1a">同时关注宏观、中观、微观</text>
-          <text x="387" y="250" text-anchor="middle" font-size="11" fill="#3d2e1a">同时关注过去、现在、未来</text>
-          <text x="387" y="268" text-anchor="middle" font-size="10" fill="#7a6e5d">不陷在任何一个点上</text>
-          <text x="387" y="290" text-anchor="middle" font-size="12" fill="#7a9a5c" font-weight="600">✓ 三层圆满具足</text>
-        </svg>
-      </div>
-
-      <p>正确路径只有一条：<strong>同时关注宏观葵花田、中观葵花盘、微观葵花籽</strong>，同时关注过去、现在、未来，不陷在任何一个点上。</p>
-    </div>
-  </section>
-
-  <!-- 第八章：底层哲学 -->
-  <section class="content-section dark reveal">
-    <div class="content-inner">
-      <h2>八、底层哲学观</h2>
-      <p>微观、中观、宏观在当下圆满具足；过去、现在、未来在当下圆满具足。</p>
-      <p>这不是通过思维建立起来的，是需要通过觉醒建立的，因觉醒而达成证悟后直接见证的。不需要过度思维，只需要相信。</p>
-
-      <h3>五个相信</h3>
-      <p>我们相信微小的力量 · 我们相信行为是会生长的 · 我们相信庆祝的力量 · 我们相信承诺的力量 · 我们相信互助的力量。</p>
-
-      <blockquote>
-        先装作相信，这就是站在未来的方法。<strong>"我相信"比"我请你相信"更有力量</strong>——因为是自己说出来的。你相信它，就基于这五个相信，在习惯养成这件事上就领先了很多很多倍。
-      </blockquote>
-
-      <p style="margin-top:24px;text-align:center;font-size:18px;color:#e8dcc8;">
-        如何一周优化一个小习惯，一个月建立一个想要的习惯——<br>
-        一年下来生命会有怎样的改变，三年、五年呢。
-      </p>
-    </div>
-  </section>
-
-  <!-- 引用信息 -->
-  <section class="content-section reveal">
-    <div class="content-inner">
-      <div class="ref-footer">
-        <p>被以下项目引用：<a href="../projects/二级生命教练考核.html">📋 二级生命教练考核</a></p>
-        <p style="margin-top:4px;">来源：海宝老师微课 · 二级生命教练培训 · 2026年7月</p>
-      </div>
-    </div>
-  </section>
-
+  <div class="pt-block">
+    <p>来源：海宝老师微课 · 二级生命教练培训内容</p>
+  </div>
+</div>
 </div>
 
-<script>
-/* ═══════════ 最近打开 · localStorage ═══════════ */
-(function() {
-  var MAX_RECENT = 5;
-  var STORAGE_KEY = 'kb_recent';
-  var PAGE_TITLE = '习惯的力量';
-  var PAGE_EMOJI = '🌻';
-  var PAGE_HREF = 'knowledge/习惯的力量.html';
-
-  /* 记录本次访问 */
-  function recordVisit() {
-    var recent = [];
-    try { recent = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) {}
-    /* 移除重复 */
-    recent = recent.filter(function(item) { return item.href !== PAGE_HREF; });
-    /* 插到最前面 */
-    recent.unshift({ title: PAGE_TITLE, emoji: PAGE_EMOJI, href: PAGE_HREF });
-    /* 截断 */
-    if (recent.length > MAX_RECENT) recent = recent.slice(0, MAX_RECENT);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(recent));
-  }
-
-  function renderRecent() {
-    var recent = [];
-    try { recent = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) {}
-    var label = document.getElementById('recent-label');
-    var list = document.getElementById('recent-list');
-
-    if (recent.length === 0) {
-      label.style.display = 'none';
-      list.innerHTML = '';
-      return;
-    }
-
-    label.style.display = '';
-    list.innerHTML = recent.map(function(item) {
-      return '<a href="../' + item.href + '">' +
-        '<span class="sb-icon">' + (item.emoji || '📄') + '</span> ' +
-        item.title + '</a>';
-    }).join('');
-  }
-
-  recordVisit();
-  renderRecent();
-})();
-</script>
-
-<script>
-/* Reveal */
-var observer = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold:.06 });
-document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
-</script>
-
 <script src="../assets/sidebar.js" data-base="../" data-active="习惯的力量" data-emoji="🌻"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
 </body>
 </html>

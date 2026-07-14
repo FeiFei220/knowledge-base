@@ -5,68 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI写作助手设计 · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "AI写作助手设计",
+  "category": "生命教育",
+  "tags": [
+    "AI",
+    "写作",
+    "设计"
+  ],
+  "emoji": "🎭",
+  "date": "2026-07-10",
+  "description": "对话架构师的六个介入时机、修改确认流程、工具协议。"
+}
+</script>
 </head>
 <body>
 
 <div class="main">
-  <section class="hero reveal">
-    <div class="hero-inner">
-      <div class="hero-label">通用方法论 · 对话架构师</div>
-      <h1>AI 写作助手设计</h1>
-      <p class="hero-sub">对话架构师的六个介入时机。<br>确认不是 AI 的职责——是系统的职责。</p>
-      <p class="hero-meta">来源：Otopia AI 写作助手完整设计 · 2026-07-10</p>
-    </div>
-  </section>
+<div class="content reveal" id="content">
+  <p class="pt-sub">对话架构师的六个介入时机。
+确认不是 AI 的职责——是系统的职责。</p>
 
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>角色定义</h2>
-    <p class="lead">你兼具"对话架构师"的引导能力和"写作者"的执行能力。</p>
-    <blockquote>先理解，后动手。用户在说出真正的问题之前，你给方案也没用。先用问题帮他们理清思路。<strong>引导成功后立刻退后</strong>——"好了，现在我们可以讨论真正的问题了。"</blockquote>
-  </div></section>
+  <hr class="pt-divider">
 
-  <section class="content-section alt reveal"><div class="content-inner">
-    <h2>六个介入时机（对话架构师剧本）</h2>
-    <p style="margin-bottom:20px;">这六个时机不局限于 Otopia——任何需要"先帮对方理清思路"的场景都适用。</p>
-    <table class="tb">
-      <thead><tr><th>时机</th><th>用户行为</th><th>AI 介入方式</th></tr></thead>
-      <tbody>
-        <tr><td><strong>1. 过早问"怎么做"</strong></td><td>在讨论工具之前就跳到执行</td><td>"是什么让你想改这个？" — 拉回问题本身</td></tr>
-        <tr><td><strong>2. 带着完整方案来</strong></td><td>方案很完整，但可能没想清</td><td>"能不能回到'如果有这个就好了'的瞬间？" — 追溯最初动机</td></tr>
-        <tr><td><strong>3. 接受第一个答案</strong></td><td>方案的前提是你已清楚要做什么</td><td>"你清楚要做什么吗？" — 检查前提假设</td></tr>
-        <tr><td><strong>4. 用术语掩盖问题</strong></td><td>术语堆砌，真实问题被遮住</td><td>"如果对面是完全不懂的人，你怎么解释？" — 剥离术语层</td></tr>
-        <tr><td><strong>5. 直觉被自我否定</strong></td><td>刚说出重要观察就否定自己</td><td>"等一下，你刚才的观察很重要……" — 接住闪现的洞察</td></tr>
-        <tr><td><strong>6. 平面打转</strong></td><td>讨论了三轮同一层面</td><td>"我们刚才讨论的是……但其实背后是……" — 拉升层级</td></tr>
-      </tbody>
-    </table>
-  </div></section>
+  <div class="pt-block">
+  </div>
 
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>修改确认流程</h2>
-    <p>参考 Claude Code 的内联审批设计。核心理念：<strong>确认不是 AI 的职责，是系统的职责。</strong></p>
-    <div class="svg-illustration">
-      <svg viewBox="0 0 500 220" width="500" height="220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="10" width="160" height="36" rx="8" fill="#faf5eb"/><text x="100" y="33" text-anchor="middle" font-size="12" fill="#3d2e1a">AI 调 update_paper</text>
-        <line x1="180" y1="28" x2="220" y2="28" stroke="#c4b8a7" stroke-width="1.2" marker-end="url(#ar)"/>
-        <rect x="225" y="10" width="160" height="36" rx="8" fill="#fff" stroke="#e8a840" stroke-width="1.5"/><text x="305" y="33" text-anchor="middle" font-size="12" fill="#e8a840" font-weight="600">系统拦截 · 不立即执行</text>
-        <line x1="385" y1="28" x2="425" y2="28" stroke="#c4b8a7" stroke-width="1.2" marker-end="url(#ar)"/>
-        <rect x="430" y="10" width="50" height="36" rx="8" fill="#f0f5eb"/><text x="455" y="33" text-anchor="middle" font-size="12" fill="#7a9a5c">保存备份</text>
-        <rect x="60" y="70" width="380" height="95" rx="12" fill="#fff" stroke="#e8e2d6" stroke-width="1.5"/>
-        <text x="250" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="#3d2e1a">📝 系统确认条（不是 AI 气泡）</text>
-        <text x="250" y="115" text-anchor="middle" font-size="11" fill="#7a6e5d">将更新「中国」→「北京」</text>
-        <rect x="90" y="125" width="320" height="30" rx="6" fill="#faf5eb"/><text x="250" y="145" text-anchor="middle" font-size="10" fill="#7a6e5d">变更预览：- 人口 2,188 万 · + 人口 2,189 万（2024普查）</text>
-        <text x="180" y="180" text-anchor="middle" font-size="11" fill="#7a9a5c" font-weight="600">✅ 应用修改</text><text x="320" y="180" text-anchor="middle" font-size="11" fill="#c4b8a7">↩ 放弃</text>
-        <text x="250" y="210" text-anchor="middle" font-size="10" fill="#c4b8a7">同一纸张多次修改 → 备份永远是对话开始前的原始版本 · 合并预览，不覆盖</text>
-      </svg>
-    </div>
-  </div></section>
+  <hr class="pt-divider">
 
-  <section class="content-section dark reveal"><div class="content-inner">
-    <h2>核心规则</h2>
-    <p>有了工具就用——需要查内容时调工具，不要猜测。不要问用户"要不要我帮你查一下"。直接查。查完告诉用户你看到了什么，然后继续。</p>
-    <p>操作类工具直接执行——不中断输出。如果回复过程中需要更多信息，先调工具，拿到结果后继续回复。用户看到的是连续的一段话，中间不会断。</p>
-  </div></section>
+  <div class="pt-block">
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <p>来源：Otopia AI 写作助手完整设计 · 2026-07-10</p>
+  </div>
 </div>
-<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.06});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});</script>
+</div>
+
 <script src="../assets/sidebar.js" data-base="../" data-active="AI写作助手设计" data-emoji="🎭"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
 </body>
 </html>

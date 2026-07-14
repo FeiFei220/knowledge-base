@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shader 弥散渐变背景探索 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "Shader 弥散渐变背景探索",
+  "category": "编程",
+  "tags": [
+    "shader",
+    "WebGL",
+    "GLSL",
+    "Ketter",
+    "设计"
+  ],
+  "emoji": "🎨",
+  "date": "2026-07-14",
+  "description": "为 Ketter 写作编辑器探索 Shader 背景：从水墨到晶体到沙流到弥散渐变的四次路线切换，以及'画面不动'问题的技术排查全过程。"
+}
+</script>
+</head>
+<body>
+
+<div class="main">
+<div class="content reveal" id="content">
+  <h1 class="pt-title">Shader 弥散渐变 背景探索</h1>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <p>为 Ketter（Electron 写作编辑器）探索 Shader 背景效果。从水墨到晶体到沙流到弥散渐变，四次路线切换 + 多次"画面不动"的技术排查。</p>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <h2>四次路线切换</h2>
+    <blockquote>路线选择比参数调优重要。每个 Shader 技术有各自的"视觉天花板"——fBM 天然就是软的、Voronoi 天然就是多边形的。如果方向不对，调参数永远到不了目标。</blockquote>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <h2>技术问题排查全过程</h2>
+    <h3>问题 1：画面"不动"（反复出现 4 次）</h3>
+    <p><strong>现象</strong>：shader 渲染正常但画面完全静止。</p>
+    <p><strong>根因</strong>：时间因子被层层乘法缩到 <code>0.0009/秒</code>，需要 2 分钟以上才有可见变化。每次写新版本时，时间系数（如 <code>t <em> 0.03</code>、<code>t </em> 0.005</code>）被习惯性地写太小。</p>
+    <p><strong>诊断方法</strong>：写了一个极简诊断 shader——全屏在红绿蓝之间振荡 + 数字计时器跳动。这证明了 WebGL 正常、u_time 正常、渲染循环正常，确认是参数问题而非代码 bug。</p>
+    <blockquote>核心教训：先让画面明显在动（参数拉满、对比度 100%），确认动起来之后再往回调到目标强度。不要一开始就写"淡雅"参数。</blockquote>
+    <h3>问题 2：光斑互相覆盖成纯色</h3>
+    <p><strong>现象</strong>：弥散渐变版 5 个光斑全部覆盖整个画面，叠加变成均匀纯色。</p>
+    <p><strong>根因</strong>：高斯衰减参数 <code>soft = 2 + blobSize × 6 = 5</code>，衰减太慢，每个光斑的半径都覆盖了全屏。</p>
+    <p><strong>解决</strong>：<code>soft = 10 + blobSize × 30 = 25</code>，衰减快 5 倍，光斑清晰独立。</p>
+    <h3>问题 3：颗粒漂移出屏幕</h3>
+    <p><strong>现象</strong>：沙流版的颗粒几秒后全部消失。</p>
+    <p><strong>根因</strong>：时间 <code>t</code> 不停增长，漂移 <code>t × sm × 3.0</code> 无限累积，所有颗粒漂出屏幕。</p>
+    <p><strong>解决</strong>：用 <code>fract()</code> 将漂移 wrap 回单元格内；或改为移动采样原点而非推颗粒。</p>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <h2>各种 Shader 技术的设计对应关系</h2>
+    <blockquote>fBM + Domain Warping = 水墨感。Voronoi = 晶体切面。粒子场 + curl = 微生物。高斯光斑 = 现代弥散渐变。</blockquote>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <h2>当前成果</h2>
+  </div>
+
+  <hr class="pt-divider">
+
+  <div class="pt-block">
+    <h2>核心教训</h2>
+  </div>
+</div>
+</div>
+
+<script src="../assets/sidebar.js" data-base="../" data-active="Shader 弥散渐变背景探索" data-emoji="🎨"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
+</body>
+</html>

@@ -3,47 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emoji 盖章感理论 · 知识库</title>
+<title>Emoji盖章感理论 · 知识库</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/kb-scanner.js"></script>
+<script type="application/json" id="kb-meta">
+{
+  "title": "Emoji盖章感理论",
+  "category": "设计",
+  "tags": [
+    "设计",
+    "图标"
+  ],
+  "emoji": "🏷️",
+  "date": "2026-07-10",
+  "description": "什么时候 emoji 比矢量图标更高级？当它像一枚印章的时候。"
+}
+</script>
 </head>
 <body>
 
 <div class="main">
-  <section class="hero reveal">
-    <div class="hero-inner">
-      <div class="hero-label">设计思考 · 图标美学</div>
-      <h1>Emoji 盖章感理论</h1>
-      <p class="hero-sub">什么时候 emoji 比矢量图标更高级？<br>答案是：当它像一枚印章的时候。</p>
-    </div>
-  </section>
+<div class="content reveal" id="content">
+  <p class="pt-sub">什么时候 emoji 比矢量图标更高级？
+答案是：当它像一枚印章的时候。</p>
 
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>核心洞察</h2>
-    <p class="lead">Emoji 跟深色极简的 UI 风格不搭，却反而有种说不清的高级感、工业感、蓝图感。</p>
-    <p>在做蓝图（Blueprint）编辑器时——🗑️ 删除、💾 保存、📒 本子、📝 纸张——按常规 UI 设计观念，这些迟早要换成统一风格的矢量图标（Luide 或自绘 SVG）。但用着用着，发现 emoji 反而更好。</p>
-  </div></section>
+  <hr class="pt-divider">
 
-  <section class="content-section alt reveal"><div class="content-inner">
-    <h2>为什么：盖章感</h2>
-    <p>矢量图标看起来像"印上去的"，完美统一但缺少个性。Emoji 像"盖上去的"——每一枚都有自己的纹理、自己的存在感。就像在蓝图图纸上盖印章：图纸是精密的东西，但印章是人盖的——有不完美，才有真实感。</p>
-    <blockquote>Emoji 适合"物件型"图标（🗑️ 💾 📒 📝 🔍 ⚙️），不适合"动作型"图标（← → ✓ ✗ 需要统一的方向系统）。</blockquote>
-  </div></section>
-
-  <section class="content-section reveal"><div class="content-inner">
-    <h2>使用法则</h2>
-    <table class="tb">
-      <thead><tr><th>场景</th><th>Emoji</th><th>矢量图标</th></tr></thead>
-      <tbody>
-        <tr><td>工具按钮（删除、保存）</td><td>✅ 有"盖章感"</td><td>可选但不如 emoji 有个性</td></tr>
-        <tr><td>导航箭头（← → ↑ ↓）</td><td>❌ 太花</td><td>✅ 需要统一方向系统</td></tr>
-        <tr><td>状态指示（✓ ✗ ⚠）</td><td>⚠️ 因平台而异</td><td>✅ 需要跨平台一致</td></tr>
-        <tr><td>文件夹/文档图标</td><td>📁📄 可以</td><td>取决于整体风格</td></tr>
-      </tbody>
-    </table>
-  </div></section>
+  <div class="pt-block">
+  </div>
+</div>
 </div>
 
-<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.06});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});</script>
 <script src="../assets/sidebar.js" data-base="../" data-active="Emoji盖章感理论" data-emoji="🏷️"></script>
+
+<script>
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.04});
+document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+</script>
 </body>
 </html>
