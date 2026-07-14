@@ -493,6 +493,7 @@ blockquote strong { color:var(--ink); }
 /* ── pt-block 块容器 ── */
 .pt-block {
   padding:0;
+  position:relative;
 }
 
 /* ═══════════ CONTENT TOOLBAR（右侧胶囊工具栏）═══════════ */
@@ -530,6 +531,95 @@ blockquote strong { color:var(--ink); }
   font-size:11px; font-weight:500;
   padding:4px 10px; border-radius:6px;
   white-space:nowrap; pointer-events:none;
+}
+
+/* ── 工具栏激活态 ── */
+.tb-btn.active {
+  color:var(--accent); border-color:var(--accent);
+  background:var(--accent-dim);
+}
+
+/* ── 插入指示线 + 加号按钮 ── */
+.insert-indicator {
+  display:flex; align-items:center; justify-content:center;
+  height:28px; margin:0; position:relative;
+  animation:insertFadeIn .2s ease;
+}
+.insert-indicator::before {
+  content:''; position:absolute; left:0; right:0; top:50%;
+  height:2px; background:var(--accent);
+  opacity:.35;
+}
+.insert-indicator.first { margin-bottom:0; }
+
+.insert-plus {
+  position:relative; z-index:1;
+  width:22px; height:22px; border-radius:11px;
+  border:2px solid var(--accent);
+  background:var(--card); color:var(--accent);
+  font-size:14px; font-weight:700; line-height:1;
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+  transition:all .15s;
+  box-shadow:0 0 0 4px var(--bg);
+}
+.insert-plus:hover {
+  background:var(--accent); color:#fff;
+  transform:scale(1.15);
+}
+
+@keyframes insertFadeIn {
+  from { opacity:0; transform:scaleY(.5); }
+  to { opacity:1; transform:scaleY(1); }
+}
+
+/* ── 删除覆盖层 ── */
+.delete-overlay {
+  position:absolute; inset:0; z-index:5;
+  background:rgba(220,68,68,.06);
+  border-radius:var(--radius);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  animation:deleteFadeIn .2s ease;
+  border:2px solid rgba(220,68,68,.15);
+}
+.delete-overlay:hover {
+  background:rgba(220,68,68,.12);
+  border-color:rgba(220,68,68,.3);
+}
+.delete-icon {
+  color:rgba(220,68,68,.5);
+  transition:all .15s;
+}
+.delete-overlay:hover .delete-icon {
+  color:rgba(220,68,68,.85);
+  transform:scale(1.1);
+}
+
+@keyframes deleteFadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+/* ── 图片占位框 ── */
+.figure-placeholder {
+  border:2px dashed var(--border) !important;
+  background:var(--bg) !important;
+  cursor:pointer;
+  min-height:160px;
+  display:flex; align-items:center; justify-content:center;
+  transition:border-color .2s;
+}
+.figure-placeholder:hover {
+  border-color:var(--accent) !important;
+}
+.ph-inner { text-align:center; }
+.ph-icon {
+  font-size:36px; color:var(--light-muted); margin-bottom:8px;
+  font-weight:300; line-height:1;
+}
+.ph-text {
+  font-size:13px; color:var(--light-muted);
+  margin:0;
 }
 
 @media (max-width:720px) {

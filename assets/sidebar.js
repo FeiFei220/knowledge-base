@@ -147,8 +147,9 @@
 
     /* ── 右侧内容工具栏 ── */
     html += '<nav class="content-toolbar" id="contentToolbar">';
-    html += '<button class="tb-btn" id="tb-add-text" data-tip="添加文字块" title="添加文字块">T</button>';
-    html += '<button class="tb-btn" id="tb-add-image" data-tip="添加图片块" title="添加图片块">' + ico('<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>', 18, 18) + '</button>';
+    html += '<button class="tb-btn" id="tb-add-text" data-tip="插入文字块" title="插入文字块">T</button>';
+    html += '<button class="tb-btn" id="tb-add-image" data-tip="插入图片块" title="插入图片块">' + ico('<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>', 18, 18) + '</button>';
+    html += '<button class="tb-btn" id="tb-delete" data-tip="删除块" title="删除块">' + ico('<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/>', 18, 18) + '</button>';
     html += '</nav>';
     return html;
   }
@@ -290,80 +291,213 @@
       });
     });
 
-    /* ── 右侧工具栏按钮 ── */
+    /* ── 右侧工具栏按钮（状态机）── */
     var toolbar = document.getElementById('contentToolbar');
     var content = document.querySelector('.content') || document.querySelector('.pure-text');
+    if (!toolbar || !content) return;
 
-    // 只在内容页显示工具栏
-    if (toolbar && content) {
-      setTimeout(function() { toolbar.classList.add('visible'); }, 300);
+    var currentMode = null; // 'insert-text' | 'insert-image' | 'delete' | null
+    var btnText = document.getElementById('tb-add-text');
+    var btnImg = document.getElementById('tb-add-image');
+    var btnDel = document.getElementById('tb-delete');
 
-      // 添加文字块
-      var tbText = document.getElementById('tb-add-text');
-      if (tbText) {
-        tbText.onclick = function() {
-          var div = document.createElement('div');
-          div.className = 'pt-block';
-          div.innerHTML = '<p>新段落...</p>';
-          var hr = document.createElement('hr');
-          hr.className = 'pt-divider';
-          content.appendChild(hr);
-          content.appendChild(div);
-          content.scrollTop = content.scrollHeight;
+    setTimeout(function() { toolbar.classList.add('visible'); }, 300);
+
+    /* ── 状态管理 ── */
+    function enterMode(mode) {
+      if (currentMode === mode) { exitMode(); return; }
+      exitMode();
+      currentMode = mode;
+      btnText.classList.toggle('active', mode === 'insert-text');
+      btnImg.classList.toggle('active', mode === 'insert-image');
+      btnDel.classList.toggle('active', mode === 'delete');
+
+      if (mode === 'insert-text') showInsertIndicators('text');
+      else if (mode === 'insert-image') showInsertIndicators('image');
+      else if (mode === 'delete') showDeleteOverlays();
+    }
+
+    function exitMode() {
+      currentMode = null;
+      btnText.classList.remove('active');
+      btnImg.classList.remove('active');
+      btnDel.classList.remove('active');
+      hideInsertIndicators();
+      hideDeleteOverlays();
+    }
+
+    // ESC 退出
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && currentMode) exitMode();
+    });
+
+    /* ── 按钮事件 ── */
+    btnText.onclick = function() { enterMode('insert-text'); };
+    btnImg.onclick = function() { enterMode('insert-image'); };
+    btnDel.onclick = function() { enterMode('delete'); };
+
+    /* ── 插入指示线 ── */
+    function showInsertIndicators(blockType) {
+      // 在每个 <hr> 之前放指示器。"在这个分割线之前插入"
+      var hrs = content.querySelectorAll('hr.pt-divider');
+      hrs.forEach(function(hr) {
+        var indicator = document.createElement('div');
+        indicator.className = 'insert-indicator';
+        indicator.innerHTML = '<button class="insert-plus">+</button>';
+        indicator.setAttribute('data-block-type', blockType);
+        indicator.onclick = function(e) {
+          e.stopPropagation();
+          insertBlockBeforeHr(hr, blockType);
+          exitMode();
         };
+        hr.parentNode.insertBefore(indicator, hr);
+      });
+      // 尾部：最后一个块之后
+      var endIndicator = document.createElement('div');
+      endIndicator.className = 'insert-indicator last';
+      endIndicator.innerHTML = '<button class="insert-plus">+</button>';
+      endIndicator.setAttribute('data-block-type', blockType);
+      endIndicator.onclick = function(e) {
+        e.stopPropagation();
+        insertBlockAtEnd(blockType);
+        exitMode();
+      };
+      content.appendChild(endIndicator);
+    }
+
+    function hideInsertIndicators() {
+      content.querySelectorAll('.insert-indicator').forEach(function(el) { el.remove(); });
+    }
+
+    /* ── 在指定 <hr> 之前插入新块 ── */
+    function insertBlockBeforeHr(hr, blockType) {
+      var div = document.createElement('div');
+      div.className = 'pt-block';
+      if (blockType === 'image') {
+        div.innerHTML = figurePlaceholderHTML();
+      } else {
+        div.innerHTML = '<p>新段落...</p>';
       }
+      var newHr = document.createElement('hr');
+      newHr.className = 'pt-divider';
 
-      // 添加图片块
-      var tbImg = document.getElementById('tb-add-image');
-      if (tbImg) {
-        tbImg.onclick = function() {
-          var div = document.createElement('div');
-          div.className = 'pt-block';
-          div.innerHTML = '<figure class="figure-single" style="border:2px dashed var(--border);border-radius:var(--radius);padding:48px 24px;text-align:center;cursor:pointer;background:var(--bg);"><div style="font-size:32px;color:var(--light-muted);margin-bottom:8px;">+</div><p style="font-size:13px;color:var(--light-muted);">点击选择图片</p></figure>';
-          var hr = document.createElement('hr');
-          hr.className = 'pt-divider';
-          content.appendChild(hr);
-          content.appendChild(div);
-          content.scrollTop = content.scrollHeight;
+      // 在 hr 之前插入 newHr 和 div
+      // 结果：[...] newHr div hr [...]
+      hr.parentNode.insertBefore(newHr, hr);
+      hr.parentNode.insertBefore(div, hr);
 
-          // 点击占位框 → 选择图片
-          var placeholder = div.querySelector('figure');
-          if (placeholder) {
-            placeholder.onclick = function() {
-              // 创建隐藏的 file input
-              var input = document.createElement('input');
-              input.type = 'file';
-              input.accept = 'image/*';
-              input.onchange = function() {
-                var file = input.files[0];
-                if (!file) return;
-                // 对于 Electron，用 kbAPI 复制文件到 knowledge/
-                if (window.kbAPI && window.kbAPI.readFile) {
-                  // 暂时用 file:// 路径显示预览
-                  var reader = new FileReader();
-                  reader.onload = function(e) {
-                    var img = document.createElement('img');
-                    img.src = e.target.result;
-                    img.alt = file.name;
-                    var figcaption = document.createElement('figcaption');
-                    figcaption.textContent = file.name + ' · 待补充设计师信息';
-                    placeholder.innerHTML = '';
-                    placeholder.style.border = 'none';
-                    placeholder.style.padding = '0';
-                    placeholder.style.background = 'transparent';
-                    placeholder.style.cursor = 'default';
-                    placeholder.style.textAlign = '';
-                    placeholder.appendChild(img);
-                    placeholder.appendChild(figcaption);
-                  };
-                  reader.readAsDataURL(file);
-                }
-              };
-              input.click();
-            };
-          }
+      if (blockType === 'image') {
+        setTimeout(function() {
+          var ph = div.querySelector('.figure-placeholder');
+          if (ph) setupPlaceholder(ph);
+        }, 50);
+      }
+      content.scrollTop = div.offsetTop - 100;
+    }
+
+    /* ── 在末尾追加 ── */
+    function insertBlockAtEnd(blockType) {
+      var div = document.createElement('div');
+      div.className = 'pt-block';
+      if (blockType === 'image') {
+        div.innerHTML = figurePlaceholderHTML();
+      } else {
+        div.innerHTML = '<p>新段落...</p>';
+      }
+      var newHr = document.createElement('hr');
+      newHr.className = 'pt-divider';
+
+      content.appendChild(newHr);
+      content.appendChild(div);
+
+      if (blockType === 'image') {
+        setTimeout(function() {
+          var ph = div.querySelector('.figure-placeholder');
+          if (ph) setupPlaceholder(ph);
+        }, 50);
+      }
+      content.scrollTop = content.scrollHeight;
+    }
+
+    /* ── 占位框 HTML + 交互 ── */
+    function figurePlaceholderHTML() {
+      return '<figure class="figure-single figure-placeholder">' +
+        '<div class="ph-inner">' +
+        '<div class="ph-icon">+</div>' +
+        '<p class="ph-text">点击选择图片</p>' +
+        '</div></figure>';
+    }
+
+    function setupPlaceholder(placeholder) {
+      placeholder.onclick = function(e) {
+        e.stopPropagation();
+        // 缩放动画：缩小 → 放大
+        placeholder.style.transition = 'transform .15s ease';
+        placeholder.style.transform = 'scale(0.96)';
+        setTimeout(function() {
+          placeholder.style.transform = 'scale(1)';
+          setTimeout(function() {
+            placeholder.style.transition = '';
+            placeholder.style.transform = '';
+          }, 150);
+        }, 150);
+
+        // 弹出文件选择器
+        var input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = function() {
+          var file = input.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function(e) {
+            var img = document.createElement('img');
+            img.src = e.target.result;
+            img.alt = file.name;
+            var figcaption = document.createElement('figcaption');
+            figcaption.textContent = file.name + ' · 待补充设计师信息';
+            placeholder.classList.remove('figure-placeholder');
+            placeholder.innerHTML = '';
+            placeholder.appendChild(img);
+            placeholder.appendChild(figcaption);
+          };
+          reader.readAsDataURL(file);
         };
-      }
+        input.click();
+      };
+    }
+
+    // 给页面上已有的占位框绑定事件（编译产物中可能存在）
+    content.querySelectorAll('.figure-placeholder').forEach(function(ph) {
+      setupPlaceholder(ph);
+    });
+
+    /* ── 删除模式 ── */
+    function showDeleteOverlays() {
+      var blocks = content.querySelectorAll('.pt-block');
+      blocks.forEach(function(block) {
+        var overlay = document.createElement('div');
+        overlay.className = 'delete-overlay';
+        overlay.innerHTML = '<div class="delete-icon">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+          '</div>';
+        overlay.onclick = function(e) {
+          e.stopPropagation();
+          // 删除前一个 hr（或后一个 hr）
+          var prev = block.previousElementSibling;
+          var next = block.nextElementSibling;
+          if (prev && prev.tagName === 'HR') prev.remove();
+          else if (next && next.tagName === 'HR') next.remove();
+          block.remove();
+          exitMode();
+        };
+        block.style.position = 'relative';
+        block.appendChild(overlay);
+      });
+    }
+
+    function hideDeleteOverlays() {
+      content.querySelectorAll('.delete-overlay').forEach(function(el) { el.remove(); });
     }
   }
 

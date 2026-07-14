@@ -20,16 +20,16 @@
         { id:'火星人范式八步', title:'火星人范式八步', href:'knowledge/火星人范式八步.html' },
         { id:'AI协作三原则', title:'AI协作三原则', href:'knowledge/AI协作三原则.html' },
         { id:'React动画状态机', title:'React动画状态机', href:'knowledge/React动画状态机.html' },
-        { id:'知识库插件架构设计', title:'知识库插件架构设计', suffix:'纯文本', href:'knowledge/知识库插件架构设计-纯文本.html' },
-        { id:'AI-First架构与知识存储分层', title:'AI-First架构与知识存储分层', suffix:'纯文本', href:'knowledge/AI-First架构与知识存储分层-纯文本.html' },
-        { id:'文本创作工具的深层连接', title:'文本创作工具的深层连接', suffix:'纯文本', href:'knowledge/文本创作工具的深层连接-纯文本.html' },
-        { id:'技术选择的隐藏逻辑', title:'技术选择的隐藏逻辑', suffix:'纯文本', href:'knowledge/技术选择的隐藏逻辑-纯文本.html' },
-        { id:'Shader弥散渐变背景探索', title:'Shader弥散渐变背景探索', suffix:'纯文本', href:'knowledge/Shader弥散渐变背景探索-纯文本.html' }
+        { id:'知识库插件架构设计', title:'知识库插件架构设计', href:'knowledge/知识库插件架构设计.html' },
+        { id:'AI-First架构与知识存储分层', title:'AI-First架构与知识存储分层', href:'knowledge/AI-First架构与知识存储分层.html' },
+        { id:'文本创作工具的深层连接', title:'文本创作工具的深层连接', href:'knowledge/文本创作工具的深层连接.html' },
+        { id:'技术选择的隐藏逻辑', title:'技术选择的隐藏逻辑', href:'knowledge/技术选择的隐藏逻辑.html' },
+        { id:'Shader弥散渐变背景探索', title:'Shader弥散渐变背景探索', href:'knowledge/Shader弥散渐变背景探索.html' }
       ]},
       { id:'生命教育', items:[
         { id:'习惯的力量', title:'习惯的力量', badge:'8章', href:'knowledge/习惯的力量.html' },
         { id:'AI写作助手设计', title:'AI写作助手设计', href:'knowledge/AI写作助手设计.html' },
-        { id:'生命体验与认知错配', title:'生命体验与认知错配', suffix:'纯文本', href:'knowledge/生命体验与认知错配-纯文本.html' }
+        { id:'生命体验与认知错配', title:'生命体验与认知错配', href:'knowledge/生命体验与认知错配.html' }
       ]},
       { id:'社会', items:[
         { id:'制胜联盟-独裁者手册', title:'制胜联盟-独裁者手册', href:'knowledge/制胜联盟-独裁者手册.html' }
@@ -41,7 +41,7 @@
         { id:'源架肤-底层原理', title:'源·架·肤：底层原理', href:'knowledge/源架肤-底层原理.html' }
       ]},
       { id:'其他', items:[
-        { id:'深夜散步与灵感的非科学观察', title:'深夜散步与灵感的非科学观察', suffix:'纯文本', href:'knowledge/深夜散步与灵感的非科学观察-纯文本.html' }
+        { id:'深夜散步与灵感的非科学观察', title:'深夜散步与灵感的非科学观察', href:'knowledge/深夜散步与灵感的非科学观察.html' }
       ]}
     ],
     projects: [
@@ -112,7 +112,7 @@
         return meta;
       } catch (e) {}
     }
-    var name = htmlFileName.replace('.html', '').replace(/-纯文本$/, '');
+    var name = htmlFileName.replace('.html', '');
     return {
       title: name,
       category: '其他',
