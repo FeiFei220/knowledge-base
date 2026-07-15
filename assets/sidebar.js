@@ -92,6 +92,12 @@
     html += '<a href="' + base + 'index.html" class="sb-brand">Ketter<span class="sb-dot">.</span></a>';
     html += '</div>';
 
+    /* ── 主页链接 ── */
+    var isHome = (!currentFolder && currentHref === 'index.html');
+    var homeCls = isHome ? 'sb-folder-link active' : 'sb-folder-link';
+    html += '<a href="' + base + 'index.html" class="' + homeCls + '">' +
+      '<span class="sb-icon">' + ico(ICONS.home) + '</span>主页</a>';
+
     /* ── 最近打开区 ── */
     html += '<div class="sb-zone sb-zone-recent" id="recent-section" style="display:none;">';
     html += '<div class="sb-label"><span class="sb-icon">' + ico(ICONS.history, 12, 12) + '</span> 最近打开</div>';
@@ -111,15 +117,21 @@
     }
     html += '</div></div>';
 
-    /* ── 项目区：只显示文件夹链接 ── */
+    /* ── 项目区：每个项目是独立文件夹链接 ── */
     html += '<div class="sb-zone sb-zone-projects">';
-    html += '<div class="sb-label"><span class="sb-icon">' + ico(ICONS['folder-git'], 12, 12) + '</span> 项目</div>';
+    html += '<div class="sb-label"><span class="sb-icon">' + ico(ICONS.folder, 12, 12) + '</span> 项目</div>';
     html += '<div class="sb-zone-body" id="sb-projects">';
-    // 项目文件夹链接 — 点击跳转 ?folder=projects
-    var isProjActive = (currentFolder === 'projects');
-    var pCls = isProjActive ? 'sb-folder-link active' : 'sb-folder-link';
-    html += '<a href="' + base + 'index.html?folder=projects" class="' + pCls + '">' +
-      '<span class="sb-icon">' + ico(ICONS['folder-git']) + '</span>项目</a>';
+    for (var p = 0; p < projects.length; p++) {
+      var proj = projects[p];
+      var meta = proj._meta || {};
+      // 跳过子目录文件（只显示顶层项目）
+      if (meta._subdir) continue;
+      var projTitle = meta.title || proj.title;
+      var isProjActive = (currentFolder === 'projects' && urlParams.get('project') === projTitle);
+      var pCls = isProjActive ? 'sb-folder-link active' : 'sb-folder-link';
+      html += '<a href="' + base + 'index.html?folder=projects&project=' + encodeURIComponent(projTitle) + '" class="' + pCls + '">' +
+        '<span class="sb-icon">' + ico(ICONS.folder) + '</span>' + projTitle + '</a>';
+    }
     html += '</div></div>';
 
     /* ── 标签入口 ── */

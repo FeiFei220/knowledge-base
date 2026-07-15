@@ -140,6 +140,8 @@
       // 优先扫描 .md 文件，没有 .md 的回退到 .html
       var kMdFiles = kFiles.filter(function(f) { return f.endsWith('.md'); });
       var pHtmlFiles = pFiles.filter(function(f) { return f.endsWith('.html') && !f.endsWith('-纯文本.html'); });
+      // 扫描 projects 下的子目录
+      var pSubdirs = pFiles.filter(function(f) { return !f.includes('.'); });
 
       var allReads = [];
 
@@ -180,6 +182,49 @@
             return meta;
           }).catch(function() { return null; })
         );
+      });
+
+      // 扫描 projects 子目录中的 .md/.html
+      var subReads = [];
+      pSubdirs.forEach(function(sub) {
+        subReads.push(
+          window.kbAPI.listDir('projects/' + sub).then(function(subFiles) {
+            var subMdFiles = subFiles.filter(function(f) { return f.endsWith('.md'); });
+            var subHtmlFiles = subFiles.filter(function(f) { return f.endsWith('.html'); });
+            return { sub: sub, mdFiles: subMdFiles, htmlFiles: subHtmlFiles };
+          }).catch(function() { return null; })
+        );
+      });
+
+      var subResults = (await Promise.all(subReads)).filter(Boolean);
+      subResults.forEach(function(sr) {
+        var sub = sr.sub;
+        sr.mdFiles.forEach(function(f) {
+          allReads.push(
+            window.kbAPI.readFile('projects/' + sub + '/' + f).then(function(content) {
+              var meta = extractMeta(content, f);
+              meta._dir = 'projects';
+              meta._subdir = sub;
+              return meta;
+            }).catch(function() { return null; })
+          );
+        });
+        // 回退到 .html
+        var mdNames = {};
+        sr.mdFiles.forEach(function(f) { mdNames[f.replace(/\.md$/, '')] = true; });
+        sr.htmlFiles.forEach(function(f) {
+          var baseName = f.replace('.html', '').replace(/-纯文本$/, '');
+          if (!mdNames[baseName] && !mdNames[baseName + '-纯文本']) {
+            allReads.push(
+              window.kbAPI.readFile('projects/' + sub + '/' + f).then(function(content) {
+                var meta = extractMetaFromHtml(content, f);
+                meta._dir = 'projects';
+                meta._subdir = sub;
+                return meta;
+              }).catch(function() { return null; })
+            );
+          }
+        });
       });
 
       var allMeta = (await Promise.all(allReads)).filter(Boolean);
@@ -239,10 +284,11 @@
   function metaToItems(metaList, dir) {
     return metaList.map(function(m) {
       var hrefFile = m._htmlFile || m._mdFile.replace(/\.md$/, '') + '.html';
+      var prefix = m._subdir ? dir + '/' + m._subdir + '/' : dir + '/';
       var item = {
         id: m.title,
         title: m.title,
-        href: dir + '/' + hrefFile,
+        href: prefix + hrefFile,
         _meta: m
       };
       return item;

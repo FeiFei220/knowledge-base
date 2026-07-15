@@ -57,6 +57,7 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
   var CAT_EMOJI = { '编程':'💻', '生命教育':'🌱', '社会':'🏛️', '设计':'🎨', '其他':'📦' };
   var urlParams = new URLSearchParams(window.location.search);
   var currentFolder = urlParams.get('folder') || '';
+  var currentProject = urlParams.get('project') || '';
 
   /* ── DOM 弹窗 ── */
   var modalOverlay = document.getElementById('modal-overlay');
@@ -235,35 +236,85 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
       }
       html += '</div>';
 
+    } else if (currentFolder === 'projects' && currentProject) {
+      /* ── 模式 C：项目内页 ── */
+      var backHref = 'index.html?folder=projects';
+      html += '<div class="capsule-row">';
+      html += '<a href="' + backHref + '" class="back-capsule reveal">' +
+        '<span class="back-arrow">←</span>' +
+        '<span class="back-label">🎯 ' + currentProject + '</span></a>';
+      html += newCapsuleHTML(false);
+      html += '</div>';
+      var projItems = (data.projects || []).filter(function(item) {
+        var meta = item._meta || {};
+        // 属于该项目的：_subdir 匹配，或 标题匹配（主页面）
+        if (meta._subdir === currentProject) return true;
+        var t = meta.title || item.title || '';
+        return t === currentProject || t.indexOf(currentProject) === 0;
+      });
+      html += '<div class="card-grid">';
+      if (projItems.length > 0) {
+        projItems.forEach(function(item) {
+          var meta = item._meta || {};
+          var desc = meta.description || '';
+          html += '<a href="' + item.href + '" class="card reveal">';
+          html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
+          html += '<h4>' + (meta.title || item.title) + '</h4>';
+          if (desc) html += '<p>' + desc + '</p>';
+          html += '<div class="c-meta"><span>项目</span></div>';
+          html += '</a>';
+        });
+      } else {
+        html += '<div class="empty-hint reveal">此项目暂无内容。<br>点击右上角 + 新建页面。</div>';
+      }
+      html += '</div>';
+
     } else {
       html += '<div class="capsule-row">';
       html += backCapsuleHTML(currentFolder);
       html += newCapsuleHTML(false);
       html += '</div>';
-      var folderItems = [];
       if (currentFolder === 'projects') {
-        folderItems = data.projects || [];
-      } else {
-        var found = data.groups.filter(function(g) { return g.id === currentFolder; });
-        if (found.length > 0) folderItems = found[0].items || [];
-      }
-      html += '<div class="card-grid">';
-      if (folderItems.length > 0) {
-        folderItems.forEach(function(item) {
+        // 项目列表：每个项目显示为文件夹卡片，点击进入项目内页
+        var projList = (data.projects || []).filter(function(p) {
+          return !(p._meta && p._meta._subdir);
+        });
+        html += '<div class="card-grid">';
+        projList.forEach(function(item) {
           var meta = item._meta || {};
-          var emoji = meta.emoji || '📄';
+          var projTitle = meta.title || item.title;
           var desc = meta.description || '';
-          html += '<a href="' + item.href + '" class="card reveal">';
-          html += '<div class="c-emoji">' + emoji + '</div>';
-          html += '<h4>' + (meta.title || item.title) + '</h4>';
+          html += '<a href="index.html?folder=projects&project=' + encodeURIComponent(projTitle) + '" class="card folder-card reveal">';
+          html += '<div class="c-emoji">🎯</div>';
+          html += '<h4>' + projTitle + '</h4>';
           if (desc) html += '<p>' + desc + '</p>';
-          html += '<div class="c-meta"><span>' + currentFolder + '</span></div>';
+          html += '<div class="c-meta"><span>项目</span></div>';
           html += '</a>';
         });
+        html += newCapsuleHTML(true);  // 新建项目
+        html += '</div>';
       } else {
-        html += '<div class="empty-hint reveal">此文件夹暂无内容。<br>点击右上角 + 新建页面。</div>';
+        var found = data.groups.filter(function(g) { return g.id === currentFolder; });
+        var folderItems = found.length > 0 ? found[0].items : [];
+        html += '<div class="card-grid">';
+        if (folderItems.length > 0) {
+          folderItems.forEach(function(item) {
+            var meta = item._meta || {};
+            var emoji = meta.emoji || '📄';
+            var desc = meta.description || '';
+            html += '<a href="' + item.href + '" class="card reveal">';
+            html += '<div class="c-emoji">' + emoji + '</div>';
+            html += '<h4>' + (meta.title || item.title) + '</h4>';
+            if (desc) html += '<p>' + desc + '</p>';
+            html += '<div class="c-meta"><span>' + currentFolder + '</span></div>';
+            html += '</a>';
+          });
+        } else {
+          html += '<div class="empty-hint reveal">此文件夹暂无内容。<br>点击右上角 + 新建页面。</div>';
+        }
+        html += newCapsuleHTML(false);
+        html += '</div>';
       }
-      html += '</div>';
     }
     return html;
   }
@@ -296,27 +347,57 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
         html += '</a>';
       });
       if (F.projects && F.projects.length > 0) {
-        html += '<a href="index.html?folder=projects" class="card folder-card reveal">';
-        html += '<div class="c-emoji">🎯</div>';
-        html += '<h4>项目</h4>';
-        html += '<p>' + F.projects.length + ' 个项目</p>';
-        html += '<div class="c-meta"><span>项目</span></div>';
-        html += '</a>';
+        // 每个项目作为文件夹卡片
+        F.projects.forEach(function(item) {
+          var meta = item._meta || {};
+          var projTitle = meta.title || item.title;
+          html += '<a href="index.html?folder=projects&project=' + encodeURIComponent(projTitle) + '" class="card folder-card reveal">';
+          html += '<div class="c-emoji">🎯</div>';
+          html += '<h4>' + projTitle + '</h4>';
+          if (meta.description) html += '<p>' + meta.description + '</p>';
+          html += '<div class="c-meta"><span>项目</span></div>';
+          html += '</a>';
+        });
       }
+      html += newCapsuleHTML(true);
+      html += '</div>';
+    } else if (currentFolder === 'projects' && currentProject) {
+      html += '<div class="capsule-row">';
+      html += '<a href="index.html?folder=projects" class="back-capsule reveal">' +
+        '<span class="back-arrow">←</span><span class="back-label">🎯 ' + currentProject + '</span></a>';
+      html += newCapsuleHTML(false);
+      html += '</div>';
+      html += '<div class="card-grid">';
+      var projItems = (F.projects || []).filter(function(item) {
+        var meta = item._meta || {};
+        if (meta._subdir === currentProject) return true;
+        var t = meta.title || item.title || '';
+        return t === currentProject || t.indexOf(currentProject) === 0;
+      });
+      if (projItems.length > 0) {
+        projItems.forEach(function(item) {
+          var meta = item._meta || {};
+          html += '<a href="' + item.href + '" class="card reveal">';
+          html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
+          html += '<h4>' + (meta.title || item.title) + '</h4>';
+          if (meta.description) html += '<p>' + meta.description + '</p>';
+          html += '<div class="c-meta"><span>项目</span></div>';
+          html += '</a>';
+        });
+      } else {
+        html += '<div class="empty-hint reveal">此项目暂无内容。</div>';
+      }
+      html += newCapsuleHTML(false);
       html += '</div>';
     } else {
+      // 普通分类文件夹
       html += '<div class="capsule-row">';
       html += backCapsuleHTML(currentFolder);
       html += newCapsuleHTML(false);
       html += '</div>';
       html += '<div class="card-grid">';
-      var items = [];
-      if (currentFolder === 'projects') {
-        items = F.projects || [];
-      } else {
-        var found = F.groups.filter(function(g) { return g.id === currentFolder; });
-        if (found.length > 0) items = found[0].items || [];
-      }
+      var found = F.groups.filter(function(g) { return g.id === currentFolder; });
+      var items = found.length > 0 ? found[0].items : [];
       if (items.length > 0) {
         items.forEach(function(item) {
           var meta = item._meta || {};
@@ -330,6 +411,7 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
       } else {
         html += '<div class="empty-hint reveal">此文件夹暂无内容。</div>';
       }
+      html += newCapsuleHTML(false);
       html += '</div>';
     }
     dashboard.innerHTML = html;
@@ -350,11 +432,18 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
     e.preventDefault();
     var type = btn.getAttribute('data-add-type');
     if (type === 'folder') {
-      showModal('新建文件夹', '输入文件夹名称...', function(name) {
-        createNewFolder(name);
-      });
+      if (currentFolder === 'projects' && !currentProject) {
+        // 在项目列表页新建项目
+        showModal('新建项目', '输入项目名称...', function(name) {
+          createNewFolder(name);
+        });
+      } else {
+        showModal('新建文件夹', '输入文件夹名称...', function(name) {
+          createNewFolder(name);
+        });
+      }
     } else {
-      var fn = currentFolder === 'projects' ? '项目' : currentFolder;
+      var fn = currentProject || (currentFolder === 'projects' ? '项目' : currentFolder);
       showModal('新建页面', '输入标题...', function(title) {
         createNewPage(fn, title);
       });
