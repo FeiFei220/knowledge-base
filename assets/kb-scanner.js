@@ -24,10 +24,12 @@
         { id:'AI-First架构与知识存储分层', title:'AI-First架构与知识存储分层', href:'knowledge/AI-First架构与知识存储分层.html' },
         { id:'文本创作工具的深层连接', title:'文本创作工具的深层连接', href:'knowledge/文本创作工具的深层连接.html' },
         { id:'技术选择的隐藏逻辑', title:'技术选择的隐藏逻辑', href:'knowledge/技术选择的隐藏逻辑.html' },
-        { id:'Shader弥散渐变背景探索', title:'Shader弥散渐变背景探索', href:'knowledge/Shader弥散渐变背景探索.html' }
+        { id:'Shader弥散渐变背景探索', title:'Shader弥散渐变背景探索', href:'knowledge/Shader弥散渐变背景探索.html' },
+        { id:'命名约定的单一真相源', title:'命名约定的单一真相源', href:'knowledge/命名约定的单一真相源.html' }
       ]},
       { id:'生命教育', items:[
-        { id:'习惯的力量', title:'习惯的力量', badge:'8章', href:'knowledge/习惯的力量.html' },
+        { id:'习惯的力量', title:'习惯的力量', href:'knowledge/习惯的力量.html' },
+        { id:'抚仙湖新生命模型', title:'抚仙湖新生命模型', href:'knowledge/抚仙湖新生命模型.html' },
         { id:'AI写作助手设计', title:'AI写作助手设计', href:'knowledge/AI写作助手设计.html' },
         { id:'生命体验与认知错配', title:'生命体验与认知错配', href:'knowledge/生命体验与认知错配.html' }
       ]},
@@ -139,7 +141,7 @@
 
       // 优先扫描 .md 文件，没有 .md 的回退到 .html
       var kMdFiles = kFiles.filter(function(f) { return f.endsWith('.md'); });
-      var pHtmlFiles = pFiles.filter(function(f) { return f.endsWith('.html') && !f.endsWith('-纯文本.html'); });
+      var pHtmlFiles = pFiles.filter(function(f) { return f.endsWith('.html'); });
       // 扫描 projects 下的子目录
       var pSubdirs = pFiles.filter(function(f) { return !f.includes('.'); });
 
@@ -161,8 +163,8 @@
       var mdNameSet = {};
       kMdFiles.forEach(function(f) { mdNameSet[f.replace(/\.md$/, '')] = true; });
       kHtmlFiles.forEach(function(f) {
-        var baseName = f.replace('.html', '').replace(/-纯文本$/, '');
-        if (!mdNameSet[baseName] && !mdNameSet[baseName + '-纯文本']) {
+        var baseName = f.replace('.html', '');
+        if (!mdNameSet[baseName]) {
           allReads.push(
             window.kbAPI.readFile('knowledge/' + f).then(function(content) {
               var meta = extractMetaFromHtml(content, f);
@@ -213,8 +215,8 @@
         var mdNames = {};
         sr.mdFiles.forEach(function(f) { mdNames[f.replace(/\.md$/, '')] = true; });
         sr.htmlFiles.forEach(function(f) {
-          var baseName = f.replace('.html', '').replace(/-纯文本$/, '');
-          if (!mdNames[baseName] && !mdNames[baseName + '-纯文本']) {
+          var baseName = f.replace('.html', '');
+          if (!mdNames[baseName]) {
             allReads.push(
               window.kbAPI.readFile('projects/' + sub + '/' + f).then(function(content) {
                 var meta = extractMetaFromHtml(content, f);

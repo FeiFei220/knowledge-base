@@ -44,6 +44,7 @@
 <script>
 var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.06});
 document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+// (initial page load — sidebar.js renders after this, card reveal handled by renderCards)
 </script>
 
 <script>
@@ -197,6 +198,14 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
       '<span class="new-capsule-label">' + label + '</span></button>';
   }
 
+  /* ── reveal 动画辅助 ── */
+  function animateReveal() {
+    var obs = new IntersectionObserver(function(e) {
+      e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
+    }, { threshold: .06 });
+    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+  }
+
   /* ── 胶囊返回按钮 ── */
   function backCapsuleHTML(folderName) {
     var emoji = CAT_EMOJI[folderName] || '📁';
@@ -321,104 +330,14 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
 
   function renderCards(data) {
     dashboard.innerHTML = buildCards(data);
-    var obs = new IntersectionObserver(function(e) {
-      e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
-    }, { threshold: .06 });
-    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+    animateReveal();
   }
 
-  /* ── 静态降级 ── */
+  /* ── 静态降级（复用 buildCards 渲染逻辑）── */
   function staticFallback() {
     var F = window.__KB_FALLBACK__;
     if (!F) return;
-    var html = '';
-    if (!currentFolder) {
-      html += '<div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>';
-      html += newCapsuleHTML(true);
-      html += '<div class="card-grid">';
-      F.groups.forEach(function(group) {
-        if (!group.items || group.items.length === 0) return;
-        var emoji = CAT_EMOJI[group.id] || '📁';
-        html += '<a href="index.html?folder=' + encodeURIComponent(group.id) + '" class="card folder-card reveal">';
-        html += '<div class="c-emoji">' + emoji + '</div>';
-        html += '<h4>' + group.id + '</h4>';
-        html += '<p>' + group.items.length + ' 篇内容</p>';
-        html += '<div class="c-meta"><span>' + group.id + '</span></div>';
-        html += '</a>';
-      });
-      if (F.projects && F.projects.length > 0) {
-        // 每个项目作为文件夹卡片
-        F.projects.forEach(function(item) {
-          var meta = item._meta || {};
-          var projTitle = meta.title || item.title;
-          html += '<a href="index.html?folder=projects&project=' + encodeURIComponent(projTitle) + '" class="card folder-card reveal">';
-          html += '<div class="c-emoji">🎯</div>';
-          html += '<h4>' + projTitle + '</h4>';
-          if (meta.description) html += '<p>' + meta.description + '</p>';
-          html += '<div class="c-meta"><span>项目</span></div>';
-          html += '</a>';
-        });
-      }
-      html += newCapsuleHTML(true);
-      html += '</div>';
-    } else if (currentFolder === 'projects' && currentProject) {
-      html += '<div class="capsule-row">';
-      html += '<a href="index.html?folder=projects" class="back-capsule reveal">' +
-        '<span class="back-arrow">←</span><span class="back-label">🎯 ' + currentProject + '</span></a>';
-      html += newCapsuleHTML(false);
-      html += '</div>';
-      html += '<div class="card-grid">';
-      var projItems = (F.projects || []).filter(function(item) {
-        var meta = item._meta || {};
-        if (meta._subdir === currentProject) return true;
-        var t = meta.title || item.title || '';
-        return t === currentProject || t.indexOf(currentProject) === 0;
-      });
-      if (projItems.length > 0) {
-        projItems.forEach(function(item) {
-          var meta = item._meta || {};
-          html += '<a href="' + item.href + '" class="card reveal">';
-          html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
-          html += '<h4>' + (meta.title || item.title) + '</h4>';
-          if (meta.description) html += '<p>' + meta.description + '</p>';
-          html += '<div class="c-meta"><span>项目</span></div>';
-          html += '</a>';
-        });
-      } else {
-        html += '<div class="empty-hint reveal">此项目暂无内容。</div>';
-      }
-      html += newCapsuleHTML(false);
-      html += '</div>';
-    } else {
-      // 普通分类文件夹
-      html += '<div class="capsule-row">';
-      html += backCapsuleHTML(currentFolder);
-      html += newCapsuleHTML(false);
-      html += '</div>';
-      html += '<div class="card-grid">';
-      var found = F.groups.filter(function(g) { return g.id === currentFolder; });
-      var items = found.length > 0 ? found[0].items : [];
-      if (items.length > 0) {
-        items.forEach(function(item) {
-          var meta = item._meta || {};
-          html += '<a href="' + item.href + '" class="card reveal">';
-          html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
-          html += '<h4>' + (meta.title || item.title) + '</h4>';
-          if (meta.description) html += '<p>' + meta.description + '</p>';
-          html += '<div class="c-meta"><span>' + currentFolder + '</span></div>';
-          html += '</a>';
-        });
-      } else {
-        html += '<div class="empty-hint reveal">此文件夹暂无内容。</div>';
-      }
-      html += newCapsuleHTML(false);
-      html += '</div>';
-    }
-    dashboard.innerHTML = html;
-    var obs = new IntersectionObserver(function(e) {
-      e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
-    }, { threshold: .06 });
-    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+    renderCards(F);
   }
 
   /* ══════════════════════════════════════════
