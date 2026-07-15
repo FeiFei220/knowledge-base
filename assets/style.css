@@ -679,3 +679,157 @@ blockquote strong { color:var(--ink); }
 /* ═══════════ REVEAL ANIMATION ═══════════ */
 .reveal { opacity:0; transform:translateY(18px); transition:opacity .5s ease, transform .5s ease; }
 .reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ═══════════ V6 文件夹导航新增 ═══════════ */
+
+/* ── 侧边栏文件夹链接 ── */
+.sidebar .sb-folder-link {
+  display:flex; align-items:center; gap:8px;
+  height:36px; padding:0 4px;
+  font-size:14px; color:var(--muted);
+  text-decoration:none; cursor:pointer; user-select:none;
+  transition:none;
+  -webkit-app-region:no-drag;
+  border-radius:var(--radius-sm);
+}
+.sidebar .sb-folder-link:hover { color:var(--ink); }
+.sidebar .sb-folder-link:hover .sb-icon { color:var(--ink); }
+.sidebar .sb-folder-link .sb-icon {
+  display:inline-flex; align-items:center; flex-shrink:0;
+  color:var(--muted);
+}
+.sidebar .sb-folder-link .sb-icon svg { width:15px; height:15px; }
+.sidebar .sb-folder-link.active {
+  color:var(--accent); font-weight:600;
+  background:var(--accent-dim);
+}
+.sidebar .sb-folder-link.active .sb-icon { color:var(--accent); }
+
+/* ── 胶囊返回按钮 ── */
+.back-capsule {
+  display:inline-flex; align-items:center; gap:8px;
+  height:34px; padding:0 16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:14px; color:var(--muted);
+  text-decoration:none; cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:all .2s;
+  font-family:var(--font-body);
+}
+.back-capsule:hover {
+  color:var(--ink);
+  border-color:var(--accent);
+  box-shadow:var(--shadow);
+}
+.back-capsule .back-arrow {
+  font-size:16px; font-weight:600; color:var(--accent);
+}
+.back-capsule .back-label {
+  font-weight:500;
+}
+
+/* ── 文件夹卡片 ── */
+.folder-card {
+  border-style:solid;
+}
+.folder-card .c-emoji { font-size:40px; }
+
+/* ── 胶囊行（返回 + 新建配对）── */
+.capsule-row {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:28px;
+}
+
+/* ── 浮动新建胶囊 ── */
+.new-capsule {
+  display:inline-flex; align-items:center; gap:6px;
+  height:34px; padding:0 16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:14px; color:var(--muted);
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:all .2s;
+  font-family:var(--font-body);
+  -webkit-app-region:no-drag;
+}
+.new-capsule:hover {
+  color:var(--accent);
+  border-color:var(--accent);
+  box-shadow:var(--shadow);
+}
+.new-capsule .new-capsule-icon {
+  font-size:16px; font-weight:600; color:var(--accent);
+}
+.new-capsule .new-capsule-label {
+  font-weight:500;
+}
+
+/* ═══════════ MODAL + TOAST ═══════════ */
+
+/* ── 弹窗遮罩 ── */
+.modal-overlay {
+  position:fixed; inset:0; z-index:300;
+  background:rgba(0,0,0,.15);
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* ── 弹窗卡片 ── */
+.modal-dialog {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  width:360px; max-width:90vw;
+  box-shadow:var(--shadow-lg);
+}
+.modal-title {
+  font-size:16px; font-weight:600; color:var(--ink);
+  margin-bottom:16px;
+}
+.modal-input {
+  width:100%; padding:10px 14px;
+  border:1px solid var(--border); border-radius:var(--radius-sm);
+  font-size:14px; font-family:var(--font-body); color:var(--ink);
+  background:var(--bg); outline:none;
+  transition:border-color .2s;
+}
+.modal-input:focus { border-color:var(--accent); }
+.modal-input::placeholder { color:var(--light-muted); }
+
+.modal-btns {
+  display:flex; justify-content:flex-end; gap:8px;
+  margin-top:16px;
+}
+.modal-btn {
+  padding:8px 20px; border-radius:var(--radius-sm);
+  font-size:14px; font-weight:500; cursor:pointer;
+  font-family:var(--font-body); border:none;
+}
+.modal-btn-cancel {
+  background:var(--bg); color:var(--muted);
+}
+.modal-btn-cancel:hover { color:var(--ink); }
+.modal-btn-confirm {
+  background:var(--accent); color:#fff;
+}
+.modal-btn-confirm:hover { background:#d4952a; }
+
+/* ── 提示条 ── */
+.toast {
+  position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
+  z-index:400;
+  background:var(--ink); color:#fff;
+  padding:10px 24px; border-radius:20px;
+  font-size:13px; font-family:var(--font-body);
+  box-shadow:var(--shadow-lg);
+  animation:toastIn .3s ease;
+}
+@keyframes toastIn {
+  from { opacity:0; transform:translateX(-50%) translateY(10px); }
+  to { opacity:1; transform:translateX(-50%) translateY(0); }
+}

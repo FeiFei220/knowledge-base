@@ -11,8 +11,7 @@
   "title": "知识库",
   "category": "系统",
   "tags": [],
-  "emoji": "🏠",
-  "date": "2026-07-14",
+  "date": "2026-07-15",
   "description": "内容只有一个家。项目引用，不复制。"
 }
 </script>
@@ -20,96 +19,319 @@
 <body>
 
 <div class="main">
-  <div class="dashboard">
-    <div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>
+  <div class="dashboard" id="dashboard">
+    <div class="dash-header reveal"><h1>知识库</h1><p>加载中...</p></div>
+  </div>
+</div>
 
-    <div class="dash-group reveal"><div class="dash-group-title">💻 编程</div>
-      <div class="card-grid">
-        <a href="knowledge/火星人范式八步.html" class="card"><div class="c-emoji">🪐</div><h4>火星人范式八步</h4><p>AI 协作八步标准流程。前五步协同超级智慧，后三步驾驭超级能力。</p><div class="c-meta"><span>AI协作方法</span><span class="c-badge badge-done">已整理</span></div></a>
-        <a href="knowledge/AI协作三原则.html" class="card"><div class="c-emoji">🤝</div><h4>AI 协作三原则</h4><p>如实·具体·谦卑。Anthropic 协同哲学——人在交互中增长智慧。</p><div class="c-meta"><span>AI协作方法</span><span class="c-badge badge-done">已整理</span></div></a>
-        <a href="knowledge/React动画状态机.html" class="card"><div class="c-emoji">⚛️</div><h4>React 动画状态机冲突</h4><p>嵌套动画在同一个 DOM 上冲突的解决方案：instantBack + 状态机隔离。</p><div class="c-meta"><span>前端工程</span><span class="c-badge badge-done">已整理</span></div></a>
-      </div>
-    </div>
-
-    <div class="dash-group reveal"><div class="dash-group-title">🌱 生命教育</div>
-      <div class="card-grid">
-        <a href="knowledge/习惯的力量.html" class="card"><div class="c-emoji">🌻</div><h4>习惯的力量</h4><p>微习惯、福格行为模型 B=MAP、葵花宝典三层——从微观到宏观的习惯养成方法论。</p><div class="c-meta"><span>8 章节</span><span class="c-badge badge-done">已整理</span></div></a>
-        <a href="knowledge/AI写作助手设计.html" class="card"><div class="c-emoji">🎭</div><h4>AI 写作助手设计</h4><p>对话架构师的六个介入时机、修改确认流程、工具协议——不只适用于 Otopia。</p><div class="c-meta"><span>对话架构师</span><span class="c-badge badge-done">已整理</span></div></a>
-      </div>
-    </div>
-
-    <div class="dash-group reveal"><div class="dash-group-title">🏛️ 社会</div>
-      <div class="card-grid">
-        <a href="knowledge/制胜联盟-独裁者手册.html" class="card"><div class="c-emoji">👑</div><h4>制胜联盟 · 独裁者手册</h4><p>三层结构模型、内圈×外圈权力矩阵、贝尔市案例。决定体制性质的是制胜联盟的实际规模。</p><div class="c-meta"><span>政治学</span><span class="c-badge badge-done">已整理</span></div></a>
-      </div>
-    </div>
-
-    <div class="dash-group reveal"><div class="dash-group-title">🎨 设计</div>
-      <div class="card-grid">
-        <a href="knowledge/零跳转配置原则.html" class="card"><div class="c-emoji">⚡</div><h4>零跳转配置原则</h4><p>配置在需要的地方出现，不在设置页里等人发现。首次使用当场搞定。</p><div class="c-meta"><span>UX设计</span><span class="c-badge badge-done">已整理</span></div></a>
-        <a href="knowledge/Emoji盖章感理论.html" class="card"><div class="c-emoji">🏷️</div><h4>Emoji 盖章感理论</h4><p>什么时候 emoji 比矢量图标更高级？当它像一枚印章的时候。</p><div class="c-meta"><span>图标美学</span><span class="c-badge badge-done">已整理</span></div></a>
-        <a href="knowledge/笔记工具光谱.html" class="card"><div class="c-emoji">🌈</div><h4>笔记工具光谱</h4><p>从 txt 到 Figma——工具的选择反映了你到底"知不知道要写什么"。</p><div class="c-meta"><span>产品定位</span><span class="c-badge badge-done">已整理</span></div></a>
-      </div>
-    </div>
-
-    <div class="dash-group reveal"><div class="dash-group-title">🎯 项目</div>
-      <div class="card-grid">
-        <a href="projects/二级生命教练考核.html" class="card"><div class="c-emoji">📋</div><h4>二级生命教练考核</h4><p>23 项任务，7 大类。引用知识库中的通用方法论。</p><div class="c-meta"><span>9/23 · 39%</span><span class="c-badge badge-progress">进行中</span></div></a>
-        <a href="projects/Otopia产品开发.html" class="card"><div class="c-emoji">🛠️</div><h4>Otopia 产品开发</h4><p>设计档案：7篇设计笔记、6个HTML原型、三版实现对比。</p><div class="c-meta"><span>设计档案</span><span class="c-badge badge-progress">进行中</span></div></a>
-      </div>
+<!-- 新建弹窗（隐藏，点击新建胶囊时显示） -->
+<div class="modal-overlay" id="modal-overlay" style="display:none;">
+  <div class="modal-dialog">
+    <h4 class="modal-title" id="modal-title">新建页面</h4>
+    <input type="text" class="modal-input" id="modal-input" placeholder="输入标题..." autofocus>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" id="modal-cancel">取消</button>
+      <button class="modal-btn modal-btn-confirm" id="modal-confirm">创建</button>
     </div>
   </div>
 </div>
+
+<!-- 提示条（隐藏） -->
+<div class="toast" id="toast" style="display:none;"></div>
+
+<script src="assets/sidebar.js" data-base="" data-active="主页" data-emoji="🏠"></script>
 
 <script>
 var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:.06});
 document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
 </script>
-<script src="assets/sidebar.js" data-base="" data-active="主页" data-emoji="🏠"></script>
 
 <script>
-/* ── 动态卡片：从元数据生成首页卡片网格 ── */
+/* ═══════════════════════════════════════════════════════
+   index.html · 卡片生成 v2
+   ═══════════════════════════════════════════════════════ */
 (function() {
   var dashboard = document.querySelector('.dashboard');
   if (!dashboard) return;
 
   var CAT_EMOJI = { '编程':'💻', '生命教育':'🌱', '社会':'🏛️', '设计':'🎨', '其他':'📦' };
+  var urlParams = new URLSearchParams(window.location.search);
+  var currentFolder = urlParams.get('folder') || '';
 
-  function buildCards(data) {
-    if (!data || !data.groups) return;
-    var html = '<div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>';
-    data.groups.forEach(function(group) {
-      if (!group.items || group.items.length === 0) return;
-      var emoji = CAT_EMOJI[group.id] || '📁';
-      html += '<div class="dash-group reveal"><div class="dash-group-title">' + emoji + ' ' + group.id + '</div>';
-      html += '<div class="card-grid">';
-      group.items.forEach(function(item) {
-        var meta = item._meta || {};
-        var badge = meta.description ? '<span class="c-badge badge-done">已整理</span>' : '';
-        html += '<a href="' + item.href + '" class="card">';
-        html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
-        html += '<h4>' + (meta.title || item.title) + '</h4>';
-        if (meta.description) html += '<p>' + meta.description + '</p>';
-        html += '<div class="c-meta"><span>' + group.id + '</span>' + badge + '</div>';
-        html += '</a>';
-      });
-      html += '</div></div>';
-    });
+  /* ── DOM 弹窗 ── */
+  var modalOverlay = document.getElementById('modal-overlay');
+  var modalInput = document.getElementById('modal-input');
+  var modalTitle = document.getElementById('modal-title');
+  var modalConfirm = document.getElementById('modal-confirm');
+  var modalCancel = document.getElementById('modal-cancel');
+  var modalCallback = null;
 
-    if (data.projects && data.projects.length > 0) {
-      html += '<div class="dash-group reveal"><div class="dash-group-title">🎯 项目</div><div class="card-grid">';
-      data.projects.forEach(function(item) {
-        var meta = item._meta || {};
-        html += '<a href="' + item.href + '" class="card">';
-        html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
-        html += '<h4>' + (meta.title || item.title) + '</h4>';
-        if (meta.description) html += '<p>' + meta.description + '</p>';
-        html += '<div class="c-meta"><span>项目</span><span class="c-badge badge-progress">进行中</span></div>';
-        html += '</a>';
+  function showModal(title, placeholder, cb) {
+    modalTitle.textContent = title;
+    modalInput.placeholder = placeholder;
+    modalInput.value = '';
+    modalOverlay.style.display = 'flex';
+    modalCallback = cb;
+    setTimeout(function() { modalInput.focus(); }, 100);
+  }
+
+  function hideModal() {
+    modalOverlay.style.display = 'none';
+    modalCallback = null;
+  }
+
+  modalConfirm.onclick = function() {
+    var val = modalInput.value.trim();
+    if (!val) return;
+    var cb = modalCallback;
+    hideModal();
+    if (cb) cb(val);
+  };
+
+  modalCancel.onclick = hideModal;
+  modalOverlay.addEventListener('click', function(e) {
+    if (e.target === modalOverlay) hideModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modalOverlay.style.display !== 'none') hideModal();
+    if (e.key === 'Enter' && modalOverlay.style.display !== 'none') modalConfirm.click();
+  });
+
+  /* ── 提示条 ── */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toast.style.display = 'none'; }, 3000);
+  }
+
+  /* ── 新建文件夹 ── */
+  function createNewFolder(name) {
+    var today = new Date().toISOString().slice(0, 10);
+    var slug = name.replace(/[\s　]+/g, '');
+    var mdContent = '---\n' +
+      'title: ' + name + '\n' +
+      'category: ' + name + '\n' +
+      'tags: []\n' +
+      'date: ' + today + '\n' +
+      'description: ' + name + ' 文件夹\n' +
+      '---\n\n' +
+      '# ' + name + '\n\n' +
+      '待填写...\n';
+
+    var mdRelPath = 'knowledge/' + slug + '/_index.md';
+
+    if (window.kbAPI && window.kbAPI.writeFile) {
+      window.kbAPI.writeFile(mdRelPath, mdContent).then(function() {
+        if (window.__KB_SCANNER__) window.__KB_SCANNER__.clearCache();
+        // 刷新页面，新文件夹出现在侧边栏
+        window.location.href = 'index.html';
+      }).catch(function(err) {
+        showToast('创建失败：' + err.message);
       });
-      html += '</div></div>';
+    } else {
+      showToast('请在 Ketter 应用中创建文件夹。浏览器无法直接写入文件。');
     }
+  }
 
+  /* ── 新建页面（不跳转，直接插入 DOM）── */
+  function createNewPage(folderName, title) {
+    var today = new Date().toISOString().slice(0, 10);
+    var slug = title.replace(/[\s　]+/g, '');
+    var emoji = '📄';
+
+    var mdContent = '---\n' +
+      'title: ' + title + '\n' +
+      'category: ' + (folderName || '其他') + '\n' +
+      'tags: []\n' +
+      'date: ' + today + '\n' +
+      'description: 待填写...\n' +
+      '---\n\n' +
+      '# ' + title + '\n\n' +
+      '待填写...\n';
+
+    var mdRelPath = 'knowledge/' + slug + '.md';
+    var htmlRelPath = 'knowledge/' + slug + '.html';
+    var href = htmlRelPath;
+
+    if (window.kbAPI && window.kbAPI.writeFile && window.kbAPI.mdToHtml) {
+      window.kbAPI.writeFile(mdRelPath, mdContent).then(function() {
+        return window.kbAPI.mdToHtml(mdContent, { relPath: htmlRelPath });
+      }).then(function(htmlContent) {
+        return window.kbAPI.writeFile(htmlRelPath, htmlContent);
+      }).then(function() {
+        if (window.__KB_SCANNER__) window.__KB_SCANNER__.clearCache();
+
+        // 直接往 card-grid 第一个位置插入卡片（不跳转）
+        var grid = dashboard.querySelector('.card-grid');
+        if (grid) {
+          var card = document.createElement('a');
+          card.href = href;
+          card.className = 'card reveal';
+          card.innerHTML = '<div class="c-emoji">' + emoji + '</div>' +
+            '<h4>' + title + '</h4>' +
+            '<p>待填写...</p>' +
+            '<div class="c-meta"><span>' + folderName + '</span></div>';
+          grid.insertBefore(card, grid.firstChild);
+
+          // 触发 reveal 动画
+          setTimeout(function() { card.classList.add('visible'); }, 50);
+        }
+      }).catch(function(err) {
+        showToast('创建失败：' + err.message);
+      });
+    } else {
+      showToast('请在 Ketter 应用中创建新页面。浏览器无法直接写入文件。');
+    }
+  }
+
+  /* ── 浮动新建胶囊 ── */
+  function newCapsuleHTML(isFolder) {
+    var label = isFolder ? '新建文件夹' : '新建页面';
+    var type = isFolder ? 'folder' : 'page';
+    return '<button class="new-capsule reveal" data-add-type="' + type + '" type="button">' +
+      '<span class="new-capsule-icon">+</span>' +
+      '<span class="new-capsule-label">' + label + '</span></button>';
+  }
+
+  /* ── 胶囊返回按钮 ── */
+  function backCapsuleHTML(folderName) {
+    var emoji = CAT_EMOJI[folderName] || '📁';
+    return '<a href="index.html" class="back-capsule reveal">' +
+      '<span class="back-arrow">←</span>' +
+      '<span class="back-label">' + emoji + ' ' + folderName + '</span></a>';
+  }
+
+  /* ══════════════════════════════════════════
+     buildCards — 纯函数，根据数据生成 HTML
+     ══════════════════════════════════════════ */
+  function buildCards(data) {
+    if (!data || !data.groups) return '';
+    var html = '';
+
+    if (!currentFolder) {
+      html += '<div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>';
+      html += newCapsuleHTML(true);
+      html += '<div class="card-grid">';
+      data.groups.forEach(function(group) {
+        if (!group.items || group.items.length === 0) return;
+        var emoji = CAT_EMOJI[group.id] || '📁';
+        html += '<a href="index.html?folder=' + encodeURIComponent(group.id) + '" class="card folder-card reveal">';
+        html += '<div class="c-emoji">' + emoji + '</div>';
+        html += '<h4>' + group.id + '</h4>';
+        html += '<p>' + group.items.length + ' 篇内容</p>';
+        html += '<div class="c-meta"><span>' + group.id + '</span></div>';
+        html += '</a>';
+      });
+      if (data.projects && data.projects.length > 0) {
+        html += '<a href="index.html?folder=projects" class="card folder-card reveal">';
+        html += '<div class="c-emoji">🎯</div>';
+        html += '<h4>项目</h4>';
+        html += '<p>' + data.projects.length + ' 个项目</p>';
+        html += '<div class="c-meta"><span>项目</span></div>';
+        html += '</a>';
+      }
+      html += '</div>';
+
+    } else {
+      html += '<div class="capsule-row">';
+      html += backCapsuleHTML(currentFolder);
+      html += newCapsuleHTML(false);
+      html += '</div>';
+      var folderItems = [];
+      if (currentFolder === 'projects') {
+        folderItems = data.projects || [];
+      } else {
+        var found = data.groups.filter(function(g) { return g.id === currentFolder; });
+        if (found.length > 0) folderItems = found[0].items || [];
+      }
+      html += '<div class="card-grid">';
+      if (folderItems.length > 0) {
+        folderItems.forEach(function(item) {
+          var meta = item._meta || {};
+          var emoji = meta.emoji || '📄';
+          var desc = meta.description || '';
+          html += '<a href="' + item.href + '" class="card reveal">';
+          html += '<div class="c-emoji">' + emoji + '</div>';
+          html += '<h4>' + (meta.title || item.title) + '</h4>';
+          if (desc) html += '<p>' + desc + '</p>';
+          html += '<div class="c-meta"><span>' + currentFolder + '</span></div>';
+          html += '</a>';
+        });
+      } else {
+        html += '<div class="empty-hint reveal">此文件夹暂无内容。<br>点击右上角 + 新建页面。</div>';
+      }
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function renderCards(data) {
+    dashboard.innerHTML = buildCards(data);
+    var obs = new IntersectionObserver(function(e) {
+      e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
+    }, { threshold: .06 });
+    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+  }
+
+  /* ── 静态降级 ── */
+  function staticFallback() {
+    var F = window.__KB_FALLBACK__;
+    if (!F) return;
+    var html = '';
+    if (!currentFolder) {
+      html += '<div class="dash-header reveal"><h1>知识库</h1><p>内容只有一个家。项目引用，不复制。</p></div>';
+      html += newCapsuleHTML(true);
+      html += '<div class="card-grid">';
+      F.groups.forEach(function(group) {
+        if (!group.items || group.items.length === 0) return;
+        var emoji = CAT_EMOJI[group.id] || '📁';
+        html += '<a href="index.html?folder=' + encodeURIComponent(group.id) + '" class="card folder-card reveal">';
+        html += '<div class="c-emoji">' + emoji + '</div>';
+        html += '<h4>' + group.id + '</h4>';
+        html += '<p>' + group.items.length + ' 篇内容</p>';
+        html += '<div class="c-meta"><span>' + group.id + '</span></div>';
+        html += '</a>';
+      });
+      if (F.projects && F.projects.length > 0) {
+        html += '<a href="index.html?folder=projects" class="card folder-card reveal">';
+        html += '<div class="c-emoji">🎯</div>';
+        html += '<h4>项目</h4>';
+        html += '<p>' + F.projects.length + ' 个项目</p>';
+        html += '<div class="c-meta"><span>项目</span></div>';
+        html += '</a>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div class="capsule-row">';
+      html += backCapsuleHTML(currentFolder);
+      html += newCapsuleHTML(false);
+      html += '</div>';
+      html += '<div class="card-grid">';
+      var items = [];
+      if (currentFolder === 'projects') {
+        items = F.projects || [];
+      } else {
+        var found = F.groups.filter(function(g) { return g.id === currentFolder; });
+        if (found.length > 0) items = found[0].items || [];
+      }
+      if (items.length > 0) {
+        items.forEach(function(item) {
+          var meta = item._meta || {};
+          html += '<a href="' + item.href + '" class="card reveal">';
+          html += '<div class="c-emoji">' + (meta.emoji || '📄') + '</div>';
+          html += '<h4>' + (meta.title || item.title) + '</h4>';
+          if (meta.description) html += '<p>' + meta.description + '</p>';
+          html += '<div class="c-meta"><span>' + currentFolder + '</span></div>';
+          html += '</a>';
+        });
+      } else {
+        html += '<div class="empty-hint reveal">此文件夹暂无内容。</div>';
+      }
+      html += '</div>';
+    }
     dashboard.innerHTML = html;
     var obs = new IntersectionObserver(function(e) {
       e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
@@ -117,17 +339,42 @@ document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
     document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
   }
 
+  /* ══════════════════════════════════════════
+     主流程
+     ══════════════════════════════════════════ */
+
+  // 新建胶囊点击 → 弹出 DOM 弹窗
+  dashboard.addEventListener('click', function(e) {
+    var btn = e.target.closest('.new-capsule');
+    if (!btn) return;
+    e.preventDefault();
+    var type = btn.getAttribute('data-add-type');
+    if (type === 'folder') {
+      showModal('新建文件夹', '输入文件夹名称...', function(name) {
+        createNewFolder(name);
+      });
+    } else {
+      var fn = currentFolder === 'projects' ? '项目' : currentFolder;
+      showModal('新建页面', '输入标题...', function(title) {
+        createNewPage(fn, title);
+      });
+    }
+  });
+
   var cached = window.__KB_SCANNER__ ? window.__KB_SCANNER__.getCache() : null;
-  if (cached && cached.groups && cached.groups.length > 0) {
-    buildCards(cached);
+  var hadCache = cached && cached.groups && cached.groups.length > 0;
+  if (hadCache) {
+    renderCards(cached);
+  } else {
+    staticFallback();
   }
 
-  if (window.kbAPI && window.__KB_SCANNER__) {
+  if (window.kbAPI && window.__KB_SCANNER__ && !hadCache) {
     setTimeout(function() {
       window.__KB_SCANNER__.scanAll().then(function(result) {
         if (result && result.groups) {
           window.__KB_SCANNER__.saveCache(result);
-          buildCards(result);
+          renderCards(result);
         }
       }).catch(function(e) { console.warn('[index] 扫描失败:', e); });
     }, 200);
