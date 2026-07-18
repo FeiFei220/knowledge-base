@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box vs Card vs List Section · Apple HIG 对比</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:visible; }
+body {
+  background:#e8e8ea;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  color:#1d1d1f;
+  padding:40px;
+}
+
+.page {
+  max-width:1000px;
+  margin:0 auto;
+}
+
+h1 {
+  font-size:24px; font-weight:700; letter-spacing:-0.03em;
+  text-align:center; margin-bottom:40px;
+}
+
+/* ── 三栏对比 ─────────────────────────────── */
+.comparison {
+  display:flex; gap:24px; margin-bottom:48px;
+}
+
+.col {
+  flex:1;
+  background:#f5f5f7;
+  border-radius:16px;
+  padding:24px;
+}
+.col h2 {
+  font-size:17px; font-weight:620; margin-bottom:4px; letter-spacing:-0.02em;
+}
+.col .eng {
+  font-size:12px; font-weight:500; color:#8e8e93; margin-bottom:16px;
+}
+.col .desc {
+  font-size:12px; color:#636366; line-height:1.6; margin-bottom:20px;
+}
+
+/* ── 1. List Section ──────────────────────── */
+.list-section {
+  background:#ffffff;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.list-row {
+  display:flex; align-items:center; padding:12px 16px;
+  height:44px; font-size:15px;
+}
+.list-row + .list-row {
+  border-top:1px solid rgba(0,0,0,0.06);
+}
+.list-row .left  { flex:1; }
+.list-row .right { color:#8e8e93; font-size:14px; }
+
+.toggle {
+  width:44px; height:26px; border-radius:13px; background:#34c759;
+  position:relative; flex-shrink:0;
+}
+.toggle::after {
+  content:''; position:absolute; top:2px; right:2px;
+  width:22px; height:22px; border-radius:50%; background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,0.15);
+}
+
+.chevron {
+  width:16px; height:16px;
+  border-right:1.5px solid #c7c7cc;
+  border-top:1.5px solid #c7c7cc;
+  transform:rotate(45deg);
+  flex-shrink:0; margin-left:6px;
+}
+
+/* ── 2. Box ────────────────────────────────── */
+.box {
+  background:rgba(0,0,0,0.025);
+  border-radius:10px;
+  padding:0 14px;
+  position:relative;
+}
+.box-title {
+  font-size:11px; font-weight:600; color:#636366;
+  text-transform:uppercase; letter-spacing:0.02em;
+  padding:10px 0 6px 0;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  margin-bottom:8px;
+}
+.box-row {
+  display:flex; align-items:center; padding:6px 0; font-size:13px; gap:8px;
+}
+.box-row:last-child { padding-bottom:14px; }
+.box-row input[type="text"] {
+  flex:1; padding:4px 8px; border-radius:5px;
+  border:1px solid rgba(0,0,0,0.15); font-size:12px;
+  font-family:inherit; outline:none;
+}
+.box-row input[type="text"]:focus { border-color:#007aff; }
+.box-btn {
+  background:#007aff; color:#fff; border:none; border-radius:5px;
+  padding:5px 16px; font-size:12px; font-weight:520; cursor:default;
+  font-family:inherit;
+}
+
+/* ── 3. Cards ─────────────────────────────── */
+.cards {
+  display:flex; flex-direction:column; gap:10px;
+}
+
+.card {
+  background:#ffffff; border-radius:16px; padding:18px;
+  box-shadow:0 0.5px 1px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+  cursor:default; transition:transform 0.15s;
+}
+.card:hover { transform:scale(1.015); }
+.card .title { font-size:17px; font-weight:600; }
+.card .sub   { font-size:13px; color:#8e8e93; margin-top:3px; }
+
+/* ── 底部总结 ─────────────────────────────── */
+.summary {
+  background:#f5f5f7; border-radius:14px; padding:20px 24px;
+}
+.summary h3 { font-size:14px; font-weight:620; margin-bottom:12px; }
+.summary table {
+  width:100%; font-size:12px; border-collapse:collapse;
+}
+.summary td, .summary th {
+  padding:6px 10px; text-align:left; line-height:1.4;
+}
+.summary th { font-weight:600; color:#636366; border-bottom:1px solid rgba(0,0,0,0.08); }
+.summary td { color:#3a3a3c; border-bottom:1px solid rgba(0,0,0,0.04); }
+.summary tr:last-child td { border-bottom:none; }
+.summary td:first-child { font-weight:520; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <h1>Box · Card · List Section — 三样东西对比</h1>
+
+  <div class="comparison">
+
+    <!-- List Section -->
+    <div class="col">
+      <h2>List Section（设置列表）</h2>
+      <p class="eng">List with insetGrouped style</p>
+      <p class="desc">
+        一整排重复的条目，每条结构固定（左边文字，右边控件或箭头）。
+        系统自动给这组条目画一个圆角框。你不需要写 Box。<br><br>
+        <b>常见于</b>：iOS 设置的主页。
+      </p>
+
+      <div class="list-section">
+        <div class="list-row">
+          <span class="left">飞行模式</span>
+          <span class="toggle"></span>
+        </div>
+        <div class="list-row">
+          <span class="left">WiFi</span>
+          <span class="right">已连接</span>
+          <span class="chevron"></span>
+        </div>
+        <div class="list-row">
+          <span class="left">蓝牙</span>
+          <span class="right">开启</span>
+          <span class="chevron"></span>
+        </div>
+        <div class="list-row">
+          <span class="left">蜂窝网络</span>
+          <span class="chevron"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box -->
+    <div class="col">
+      <h2>Box（分组框）</h2>
+      <p class="eng">GroupBox</p>
+      <p class="desc">
+        单独出现的一个围栏，里面放几个内容上相关、但结构不一定一致的控件。
+        不重复。点到为止。有标题说明这一组是干什么的。<br><br>
+        <b>常见于</b>：macOS 系统设置的"登录项"区域。
+      </p>
+
+      <div class="box">
+        <div class="box-title">自动启动</div>
+        <div class="box-row">
+          <input type="checkbox" checked style="width:14px;height:14px;flex-shrink:0;">
+          <span>登录时自动打开以下应用</span>
+        </div>
+        <div class="box-row">
+          <input type="text" value="Notion.app" readonly>
+          <span style="font-size:16px;cursor:default;color:#636366;">−</span>
+        </div>
+        <div class="box-row">
+          <span class="box-btn">+</span>
+          <span style="font-size:11px;color:#8e8e93;">添加程序</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="col">
+      <h2>Card（卡片）</h2>
+      <p class="eng">Card-style Cell / Custom View</p>
+      <p class="desc">
+        一条独立完整的内容。整张卡可以点、可以拖。
+        靠投影和圆角"浮"在背景上面。每张结构一样，构成一个可滚动的列表。<br><br>
+        <b>常见于</b>：App Store 应用列表、播客节目列表、你的动效库。
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="title">01 · 个人资料</div>
+          <div class="sub">姓名、头像、账户信息</div>
+        </div>
+        <div class="card">
+          <div class="title">02 · 账户安全</div>
+          <div class="sub">密码、双重认证、登录记录</div>
+        </div>
+        <div class="card">
+          <div class="title">03 · 通知设置</div>
+          <div class="sub">推送偏好、提醒频率</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 总结 -->
+  <div class="summary">
+    <h3>三个概念一句话区分</h3>
+    <table>
+      <thead>
+        <tr><th>看什么</th><th>List Section</th><th>Box</th><th>Card</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>结构</td>
+          <td>重复的等宽行，有分隔线</td>
+          <td>单次出现的围栏，内部布局自由</td>
+          <td>独立浮层，投影+圆角</td>
+        </tr>
+        <tr>
+          <td>数量</td>
+          <td>一个页面可以有多个 Section</td>
+          <td>一页通常就 1-2 个</td>
+          <td>一个列表里有 N 张</td>
+        </tr>
+        <tr>
+          <td>能点吗</td>
+          <td>整行可点（push下一页）</td>
+          <td>框本身不可点，里面的控件可点</td>
+          <td>整张卡可点</td>
+        </tr>
+        <tr>
+          <td>画框的人</td>
+          <td><b>系统</b>（List 样式自带）</td>
+          <td><b>你</b>（手动 GroupBox 或自定义）</td>
+          <td><b>你</b>（自定义视图）</td>
+        </tr>
+        <tr>
+          <td>典型用途</td>
+          <td>设置、通讯录、音乐列表</td>
+          <td>表单里的一组相关控件</td>
+          <td>浏览页、信息流、商品列表</td>
+        </tr>
+        <tr>
+          <td>你的动效库里有吗</td>
+          <td>没有</td>
+          <td>没有</td>
+          <td>✅ 你的卡片就是这个</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

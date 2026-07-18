@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple HIG · 布局章节参考</title>
+<style>
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  -webkit-font-smoothing:antialiased;color:#1d1d1f;
+  display:flex;
+  background:#e8e8ea;
+}
+
+/* ── Sidebar ─────────────────────────────── */
+.sidebar{
+  width:280px;min-width:280px;height:100vh;
+  background:rgba(242,242,247,0.92);
+  border-right:1px solid rgba(0,0,0,0.08);
+  overflow-y:auto;padding:12px 0 24px;
+  -webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none;
+}
+
+/* Disclosure section header */
+.sidebar-section{margin-bottom:4px}
+.sidebar-section-header{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 16px;cursor:pointer;transition:background .1s;
+}
+.sidebar-section-header:hover{background:rgba(0,0,0,0.03)}
+.sidebar-section-header .arr{
+  font-size:9px;color:#8e8e93;width:14px;text-align:center;
+  transition:transform .18s;flex-shrink:0;
+}
+.sidebar-section-header .arr.open{transform:rotate(90deg)}
+.sidebar-section-header .label{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:#636366;flex:1;
+}
+.sidebar-section-header .count{
+  font-size:10px;font-weight:520;color:#aeaeb2;
+}
+
+/* Items inside a section — hidden when section collapsed */
+.sidebar-section-body{overflow:hidden;transition:max-height .25s ease}
+.sidebar-section-body.collapsed{max-height:0 !important}
+
+.sidebar-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 16px 6px 28px;font-size:13px;cursor:pointer;
+  color:#1d1d1f;transition:background .12s;
+}
+.sidebar-item:hover{background:rgba(0,0,0,0.04)}
+.sidebar-item.active{background:rgba(0,122,255,.12);color:#007aff;font-weight:520}
+.sidebar-item .num{
+  width:20px;height:20px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;
+  background:rgba(0,0,0,0.06);color:#636366;
+}
+.sidebar-item.active .num{background:#007aff;color:#fff}
+.sidebar-item .num-dot{
+  background:transparent;color:#8e8e93;font-size:5px;
+}
+.sidebar-item .cw-tag{
+  margin-left:auto;font-size:9px;font-weight:600;padding:1px 5px;border-radius:3px;
+  background:rgba(52,199,89,.12);color:#248a3d;white-space:nowrap;
+}
+
+/* ── Detail Panel ─────────────────────────── */
+.detail{
+  flex:1;height:100vh;overflow-y:auto;padding:40px 52px 80px;
+  -webkit-overflow-scrolling:touch;background:#fff;
+}
+.detail h1{font-size:28px;font-weight:700;letter-spacing:-.03em;margin-bottom:2px}
+.detail .en{font-size:13px;color:#8e8e93;margin-bottom:16px}
+.detail .en code{font-size:12px}
+.detail .one-liner{
+  font-size:17px;font-weight:520;color:#1d1d1f;line-height:1.5;
+  padding:14px 18px;background:#f5f5f7;border-radius:10px;margin-bottom:22px;
+}
+.detail h2{
+  font-size:13px;font-weight:620;color:#636366;text-transform:uppercase;
+  letter-spacing:.03em;margin:24px 0 8px;
+}
+.detail p,.detail li{font-size:13px;line-height:1.7;color:#3a3a3c}
+.detail ul{margin:6px 0 14px 18px}
+.detail li{margin-bottom:2px}
+
+.detail .card-box{
+  background:#f5f5f7;border-radius:10px;padding:14px 18px;margin:10px 0 18px;
+}
+.detail .card-box h4{font-size:12px;font-weight:620;margin-bottom:4px}
+.detail .card-box p{font-size:12px;color:#636366;line-height:1.6}
+
+.pill{
+  display:inline-block;padding:1px 7px;border-radius:4px;
+  font-size:10px;font-weight:600;letter-spacing:.02em;margin-right:3px;
+}
+.pill-platform{background:rgba(0,122,255,.1);color:#007aff}
+.pill-clover{background:rgba(52,199,89,.1);color:#248a3d}
+.pill-warn{background:rgba(255,149,0,.1);color:#c93400}
+.pill-outline{background:rgba(142,142,147,.12);color:#636366}
+
+/* ── Inline demo components ──────────────── */
+.inline-demo{
+  background:#f5f5f7;border-radius:12px;padding:20px;margin:12px 0 20px;
+  display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;
+}
+.inline-demo .demo-label{
+  font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.03em;color:#8e8e93;margin-bottom:8px;
+}
+
+/* tiny insetGrouped */
+.tiny-list{
+  width:170px;background:#f2f2f7;border-radius:8px;padding:6px 0;
+}
+.tiny-sec{
+  background:#fff;border-radius:7px;margin:0 6px 6px;overflow:hidden;
+}
+.tiny-row{
+  display:flex;align-items:center;padding:7px 10px;font-size:10px;
+}
+.tiny-row+.tiny-row{border-top:1px solid rgba(0,0,0,.05)}
+.tiny-row .tl{flex:1}
+.tiny-row .tr{color:#8e8e93;font-size:9px}
+.tiny-chev{
+  width:8px;height:8px;border-right:1px solid #c7c7cc;
+  border-top:1px solid #c7c7cc;transform:rotate(45deg);flex-shrink:0
+}
+
+/* tiny disclosure */
+.tiny-disc{
+  width:150px;background:#fff;border-radius:8px;padding:8px 10px;
+  font-size:10px;box-shadow:0 .5px 1px rgba(0,0,0,.04);
+}
+.tiny-disc .hd{display:flex;gap:4px;align-items:center;font-weight:520}
+.tiny-disc .hd .tri{font-size:8px;color:#8e8e93}
+.tiny-disc .bd{margin-top:6px;font-size:9px;color:#636366;line-height:1.4;padding-top:6px;border-top:1px solid rgba(0,0,0,.05)}
+
+/* tiny outline */
+.tiny-outline{
+  width:180px;background:#fff;border-radius:8px;overflow:hidden;
+  box-shadow:0 .5px 1px rgba(0,0,0,.04);font-size:10px;
+}
+.tiny-outline .orow{display:flex;align-items:center;padding:5px 8px;gap:4px}
+.tiny-outline .orow+.orow{border-top:1px solid rgba(0,0,0,.04)}
+.tiny-outline .orow.i1{padding-left:20px}
+.tiny-outline .orow .ot{font-size:8px;color:#8e8e93;width:10px}
+.tiny-outline .orow .on{flex:1}
+.tiny-outline .orow .od{font-size:9px;color:#8e8e93}
+
+/* tiny split */
+.tiny-split{
+  display:flex;width:280px;height:140px;border-radius:8px;overflow:hidden;
+  box-shadow:0 .5px 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+}
+.tiny-split .ts-l{
+  width:80px;background:rgba(242,242,247,.9);
+  border-right:1px solid rgba(0,0,0,.08);padding:8px;
+  font-size:9px;display:flex;flex-direction:column;gap:4px;
+}
+.tiny-split .ts-l .ts-item{padding:3px 6px;border-radius:4px}
+.tiny-split .ts-l .ts-item.sel{background:rgba(0,122,255,.12);color:#007aff}
+.tiny-split .ts-m{
+  flex:1;background:#fff;padding:8px;font-size:9px;
+}
+.tiny-split .ts-r{
+  width:70px;background:rgba(242,242,247,.6);
+  border-left:1px solid rgba(0,0,0,.06);padding:6px;
+  font-size:9px;color:#8e8e93;
+}
+
+/* tiny column view */
+.tiny-col{
+  display:flex;width:260px;height:110px;border-radius:8px;overflow:hidden;
+  box-shadow:0 .5px 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+  background:#fff;
+}
+.tiny-col .tc-col{
+  width:85px;border-right:1px solid rgba(0,0,0,.06);padding:6px;
+  font-size:9px;display:flex;flex-direction:column;gap:3px;
+}
+.tiny-col .tc-col:last-child{border-right:none}
+.tiny-col .tc-col .tci{padding:2px 4px;border-radius:3px}
+.tiny-col .tc-col .tci.sel{background:rgba(0,122,255,.12);color:#007aff}
+
+/* tiny tab */
+.tiny-tab-bar{
+  display:flex;flex-direction:column;width:180px;background:#f2f2f7;
+  border-radius:10px;overflow:hidden;box-shadow:0 .5px 1px rgba(0,0,0,.04);
+}
+.tiny-tab-bar .tt-tabs{
+  display:flex;border-bottom:1px solid rgba(0,0,0,.06);background:#fff;
+}
+.tiny-tab-bar .tt-tab{
+  padding:6px 10px;font-size:10px;font-weight:520;cursor:default;
+  border-bottom:2px solid transparent;
+}
+.tiny-tab-bar .tt-tab.sel{border-bottom-color:#007aff;color:#007aff}
+.tiny-tab-bar .tt-body{padding:12px 10px;font-size:10px;color:#636366}
+
+/* Four-way comparison card */
+.compare-4{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 22px;
+}
+.compare-4 .c4-item{
+  background:#f5f5f7;border-radius:10px;padding:14px;
+}
+.compare-4 .c4-item h4{font-size:12px;font-weight:620;margin-bottom:6px}
+.compare-4 .c4-item .c4-body{font-size:11px;color:#636366;line-height:1.6}
+
+/* Tag showcase */
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.capsule{
+  display:inline-block;padding:3px 10px;border-radius:6px;
+  font-size:11px;font-weight:520;
+}
+.capsule.blue{background:rgba(0,122,255,.12);color:#007aff}
+.capsule.red{background:rgba(255,59,48,.12);color:#ff3b30}
+.capsule.green{background:rgba(52,199,89,.12);color:#248a3d}
+.capsule.orange{background:rgba(255,149,0,.12);color:#c93400}
+
+/* mini insetGrouped for embedded demo */
+.fake-list{
+  width:200px;background:#f2f2f7;border-radius:8px;padding:6px 0;
+}
+.fake-sec{
+  background:#fff;border-radius:7px;margin:0 6px 6px;overflow:hidden;
+}
+.fake-row{
+  display:flex;align-items:center;padding:7px 10px;font-size:10px;
+}
+.fake-row+.fake-row{border-top:1px solid rgba(0,0,0,.05)}
+.fake-row .fl{flex:1}
+.fake-row .fr{color:#8e8e93;font-size:9px}
+
+/* color swatch grid */
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.swatch{
+  flex:1;min-width:100px;background:#f5f5f7;border-radius:8px;
+  padding:12px;text-align:center;font-size:12px;
+}
+.swatch .sw-text{font-size:15px;font-weight:520;margin-bottom:2px}
+.swatch .sw-name{font-size:10px;color:#8e8e93}
+
+/* list-style mini iphones in grid */
+.iphone-grid{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.iphone-mini{
+  width:160px;background:#fff;border-radius:16px;overflow:hidden;
+  border:2px solid #1d1d1f;font-size:9px;
+}
+.iphone-mini .im-top{height:12px;background:#1d1d1f}
+.iphone-mini .im-row{
+  display:flex;align-items:center;padding:5px 8px;
+}
+.iphone-mini .im-row+.im-row{border-top:1px solid rgba(0,0,0,.05)}
+.iphone-mini .im-row .im-l{flex:1}
+.iphone-mini .im-row .im-r{color:#8e8e93}
+
+.iphone-mini.grouped{background:#f2f2f7;border-color:#636366}
+.iphone-mini.inset{background:#f2f2f7;border-color:#636366}
+.iphone-mini.inset .im-sec{
+  background:#fff;border-radius:6px;margin:4px 6px;overflow:hidden;
+}
+.iphone-mini.sidebar-style{background:rgba(242,242,247,.6);border-color:#636366}
+.iphone-mini.sidebar-style .im-row.sel{background:rgba(0,122,255,.1);color:#007aff;border-radius:4px;margin:2px 4px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  Sidebar with Disclosure Controls                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<nav class="sidebar" id="sidebar">
+
+  <!-- Section: 布局与组织 -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-header" data-section="layout">
+      <span class="arr open">▶</span>
+      <span class="label">布局与组织</span>
+      <span class="count">14</span>
+    </div>
+    <div class="sidebar-section-body" id="section-layout" style="max-height:900px">
+      <!-- 1-10: core concepts -->
+      <div class="sidebar-item active" data-idx="1"><span class="num">1</span>方框 Box</div>
+      <div class="sidebar-item" data-idx="2"><span class="num">2</span>集合 Collection</div>
+      <div class="sidebar-item" data-idx="3"><span class="num">3</span>披露控件 Disclosure</div>
+      <div class="sidebar-item" data-idx="4"><span class="num">4</span>标签 Label<span class="cw-tag">→ Text</span></div>
+      <div class="sidebar-item" data-idx="5"><span class="num">5</span>列表和表格 List & Table</div>
+      <div class="sidebar-item" data-idx="6"><span class="num">6</span>联锁 Lockup</div>
+      <div class="sidebar-item" data-idx="7"><span class="num">7</span>列视图 Column View</div>
+      <div class="sidebar-item" data-idx="8"><span class="num">8</span>大纲视图 Outline View</div>
+      <div class="sidebar-item" data-idx="9"><span class="num">9</span>拆分视图 Split View</div>
+      <div class="sidebar-item" data-idx="10"><span class="num">10</span>标签页视图 Tab View</div>
+
+      <!-- Demo items: dot instead of number -->
+      <div class="sidebar-item sidebar-demo-item" data-idx="boxcard"><span class="num num-dot">●</span>Box / Card / List 对比</div>
+      <div class="sidebar-item sidebar-demo-item" data-idx="multipanel"><span class="num num-dot">●</span>四种多面板导航</div>
+      <div class="sidebar-item sidebar-demo-item" data-idx="label"><span class="num num-dot">●</span>Label 五种形态</div>
+      <div class="sidebar-item sidebar-demo-item" data-idx="liststyles"><span class="num num-dot">●</span>List 六种样式</div>
+    </div>
+  </div>
+
+  <!-- Future sections placeholder -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-header" data-section="menus">
+      <span class="arr">▶</span>
+      <span class="label">菜单与操作</span>
+      <span class="count">12</span>
+    </div>
+    <div class="sidebar-section-body collapsed" id="section-menus" style="max-height:800px">
+      <div class="sidebar-item" data-idx="m1"><span class="num">1</span>活动视图 Activity View</div>
+      <div class="sidebar-item" data-idx="m2"><span class="num">2</span>按钮 Button</div>
+      <div class="sidebar-item" data-idx="m3"><span class="num">3</span>上下文菜单 Context Menu</div>
+      <div class="sidebar-item" data-idx="m4"><span class="num">4</span>程序坞菜单 Dock Menu</div>
+      <div class="sidebar-item" data-idx="m5"><span class="num">5</span>编辑菜单 Edit Menu</div>
+      <div class="sidebar-item" data-idx="m6"><span class="num">6</span>主屏幕快速操作 Quick Actions</div>
+      <div class="sidebar-item" data-idx="m7"><span class="num">7</span>菜单 Menu <span class="cw-tag">元章</span></div>
+      <div class="sidebar-item" data-idx="m8"><span class="num">8</span>弹出式按钮 Pop-up Button</div>
+      <div class="sidebar-item" data-idx="m9"><span class="num">9</span>下拉式按钮 Pull-down Button</div>
+      <div class="sidebar-item" data-idx="m10"><span class="num">10</span>菜单栏 Menu Bar</div>
+      <div class="sidebar-item" data-idx="m11"><span class="num">11</span>工具栏 Toolbar</div>
+      <div class="sidebar-item sidebar-demo-item" data-idx="menuplay"><span class="num num-dot">●</span>五种菜单交互演示</div>
+    </div>
+  </div>
+
+  <!-- visionOS placeholder — 有空再学 -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-header" data-section="vision" style="opacity:0.35">
+      <span class="arr">▶</span>
+      <span class="label">visionOS 挂饰</span>
+      <span class="count">待学</span>
+    </div>
+  </div>
+
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  Detail Panel                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<main class="detail" id="detail"></main>
+
+<script>
+/* ================================================================
+   Layout Reference — Sidebar Disclosure + Inline Demos
+   ================================================================ */
+
+// ── Sidebar Disclosure (accordion) ──────────────────────
+document.querySelectorAll('.sidebar-section-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const sectionId = header.getAttribute('data-section');
+    const body = document.getElementById('section-' + sectionId);
+
+    // Toggle this section
+    const isOpen = !body.classList.contains('collapsed');
+    if (isOpen) {
+      body.classList.add('collapsed');
+      header.querySelector('.arr').classList.remove('open');
+      // Store collapsed state
+      try { localStorage.setItem('hig-section-' + sectionId, 'collapsed'); } catch(e){}
+    } else {
+      body.classList.remove('collapsed');
+      header.querySelector('.arr').classList.add('open');
+      try { localStorage.setItem('hig-section-' + sectionId, 'open'); } catch(e){}
+    }
+  });
+});
+
+// Restore collapsed state
+document.querySelectorAll('.sidebar-section-header').forEach(header => {
+  const sectionId = header.getAttribute('data-section');
+  try {
+    if (localStorage.getItem('hig-section-' + sectionId) === 'collapsed') {
+      const body = document.getElementById('section-' + sectionId);
+      if (body) { body.classList.add('collapsed'); header.querySelector('.arr').classList.remove('open'); }
+    }
+  } catch(e){}
+});
+
+// ── Content Data ────────────────────────────────────────
+
+const DATA = {
+
+  // 1. Box
+  1: {
+    title:'方框', en:'Box', api:'GroupBox',
+    line:'单独出现的一个围栏，把几个相关的控件框在一起。不重复。点到为止。',
+    html:`
+      <h2>核心区分</h2>
+      <p><b>Box = 控件容器</b>（让用户操作）。<b>Card = 内容容器</b>（让用户浏览）。Box 的主体是控件，Card 的主体是内容。</p>
+      <h2>Apple 的建议</h2>
+      <p>尽量小（不要撑满窗口）、不要嵌套 Box（用间距表达子分组）、标题用句子式大小写。</p>
+      <h2>典型例子</h2>
+      <p>macOS 系统设置 → 登录项："启动时自动打开以下应用"——一个 checkbox + 应用列表 + +/- 按钮。</p>
+      <h2>和 List Section 的区别</h2>
+      <p><span class="pill pill-warn">容易搞混</span> iOS 设置主页的圆角分组框 <b>不是 Box</b>——它是 List 的 insetGrouped 样式。Box 单独出现、手动加框；List Section 重复排列、系统画框。</p>
+      <h2>SwiftUI</h2>
+      <p><code>GroupBox { /* 控件 */ }</code></p>
+    `
+  },
+
+  // 2. Collection
+  2: {
+    title:'集合', en:'Collection', api:'LazyVGrid / UICollectionView',
+    line:'网格状布局的平级项目集合，图像主导、用户来浏览挑选。',
+    html:`
+      <h2>核心区分</h2>
+      <p><b>Collection = 浏览挑选</b>（网格，扫一眼挑一个）。<b>List = 逐条阅读</b>（纵向行，逐条操作）。决定因素是 <b>用户的行为模式</b>，不是内容有没有图片。</p>
+      <h2>Apple 说"集合适合图像"</h2>
+      <p><span class="pill pill-warn">这句已经过时</span> 飞书、Notion 用文字卡片网格做得很好。底层逻辑是"浏览 vs 阅读"——内容形式是二级问题。</p>
+      <h2>什么时候不用</h2>
+      <p>内容以文字为主、用户要逐条阅读 → 用 List / Table。邮件收件箱、设置页面 = 不用 Collection。</p>
+      <h2>SwiftUI</h2>
+      <p><code>LazyVGrid(columns: [GridItem(.adaptive(minimum: 160))]) { ... }</code></p>
+    `
+  },
+
+  // 3. Disclosure Control
+  3: {
+    title:'披露控件', en:'Disclosure Control', api:'DisclosureGroup',
+    line:'点了之后展开/收起更多内容的交互控件。核心是"切换显示和隐藏"，两个稳定状态。',
+    html:`
+      <h2>两种形态</h2>
+      <p><b>披露三角形</b>（Disclosure Triangle）：Finder 文件夹列表箭头，点了旋转。<br><b>披露按钮</b>（Disclosure Button）：保存对话框从小变大。单视图内不要超过一个披露按钮。</p>
+      <h2>Clover220 的例子</h2>
+      <p>纸张里的卡片，折叠时只显示标题（卡片矮），<b>点击展开 → 显示标题 + 正文</b>（卡片变高）。这就是标准 Disclosure Control。</p>
+      <h2>和 Context Menu 的区别</h2>
+      <p><span class="pill pill-warn">容易搞混</span> 卡片上"..."菜单（重命名/删除/置顶）→ <b>不是 Disclosure</b>。那是 Context Menu——弹出操作列表、选完就关、没有"展开"和"折叠"两个稳定状态。</p>
+      <h2>SwiftUI</h2>
+      <p><code>DisclosureGroup(isExpanded: $expanded, content: { Text(body) }, label: { Text(title) })</code></p>
+    `
+  },
+
+  // 4. Label
+  4: {
+    title:'标签', en:'Label → Clover220 定名: Text / Tag / IconLabel', api:'Text / Label',
+    line:'Apple HIG 的"标签"是一个宽泛概念——任何界面上的不可编辑静态文字都是 Label。但命名很混乱。',
+    html:`
+      <h2>⚠️ HIG 命名陷阱</h2>
+      <p><b>同一家公司、同一个词、两种定义</b>：HIG 说 "Label = 任何不可编辑文字" → SwiftUI <code>Text</code>。但 SwiftUI 里 <code>Label</code> 是 "图标+文字"。Apple 从不主动提醒这个矛盾。</p>
+      <h2>Clover220 的命名体系</h2>
+      <p><span class="pill pill-clover">自定名</span> <b>Text</b> = 不可编辑的静态文字（和 SwiftUI API 一一对应）。<br><span class="pill pill-clover">自定名</span> <b>Tag</b> = 彩色胶囊小标签（Figma/Sketch/Tailwind 全行业通用）。<br><span class="pill pill-clover">自定名</span> <b>IconLabel</b> = 图标+文字。</p>
+      <h2>四级标签颜色</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="sw-text" style="color:#1d1d1f">标题</div><div class="sw-name">.label</div></div>
+        <div class="swatch"><div class="sw-text" style="color:#6e6e73">副标题</div><div class="sw-name">.secondaryLabel</div></div>
+        <div class="swatch"><div class="sw-text" style="color:#aeaeb2">占位</div><div class="sw-name">.tertiaryLabel</div></div>
+        <div class="swatch"><div class="sw-text" style="color:#d1d1d6">水印</div><div class="sw-name">.quaternaryLabel</div></div>
+      </div>
+      <h2>实物对比</h2>
+      <div class="inline-demo">
+        <div>
+          <div class="demo-label">Text — 纯文字</div>
+          <div style="font-size:15px">发送 &nbsp; WiFi &nbsp; 飞行模式</div>
+        </div>
+        <div>
+          <div class="demo-label">IconLabel — 图标+文字</div>
+          <div style="font-size:13px;display:flex;flex-direction:column;gap:4px">
+            <span>✅ 完成 &nbsp; 🗑 删除 &nbsp; 🔖 书签</span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-label">Tag — 彩色胶囊</div>
+          <div class="tag-row">
+            <span class="capsule blue">设计</span>
+            <span class="capsule red">紧急</span>
+            <span class="capsule green">已完成</span>
+            <span class="capsule orange">进行中</span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-label">TextField — 可编辑</div>
+          <div style="padding:6px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.15);font-size:12px;width:140px">可以打字…</div>
+        </div>
+      </div>
+    `
+  },
+
+  // 5. List & Table
+  5: {
+    title:'列表和表格', en:'List & Table', api:'List / Table',
+    line:'纵向可滚动的行容器（List）或多列表格（Table）。HIG 把两个合在同一章，但它们是不同的东西。',
+    html:`
+      <h2>List vs Table 区别</h2>
+      <p><b>List</b> = 单列纵向行（iOS 设置）。<b>Table</b> = 多列，可点列头排序（Numbers 表格）。底层是同一个东西——行格式的数据展示。</p>
+      <h2>六种内置样式</h2>
+      <div class="iphone-grid">
+        <div class="iphone-mini"><div class="im-top"></div>
+          <div class="im-row"><span class="im-l">WiFi</span><span class="im-r">已连接</span></div>
+          <div class="im-row"><span class="im-l">蓝牙</span><span class="im-r">开启</span></div>
+          <div class="im-row"><span class="im-l">蜂窝网络</span></div>
+          <div style="font-size:8px;color:#8e8e93;text-align:center;padding:4px">.plain</div>
+        </div>
+        <div class="iphone-mini grouped"><div class="im-top"></div>
+          <div class="im-sec"><div class="im-row"><span class="im-l">WiFi</span><span class="im-r">已连接</span></div><div class="im-row"><span class="im-l">蓝牙</span><span class="im-r">开启</span></div></div>
+          <div class="im-sec"><div class="im-row"><span class="im-l">飞行模式</span></div></div>
+          <div style="font-size:8px;color:#8e8e93;text-align:center;padding:4px">.grouped</div>
+        </div>
+        <div class="iphone-mini inset"><div class="im-top"></div>
+          <div class="im-sec"><div class="im-row"><span class="im-l">WiFi</span><span class="im-r">已连接</span></div><div class="im-row"><span class="im-l">蓝牙</span><span class="im-r">开启</span></div></div>
+          <div class="im-sec"><div class="im-row"><span class="im-l">飞行模式</span></div></div>
+          <div style="font-size:8px;color:#8e8e93;text-align:center;padding:4px">.insetGrouped</div>
+        </div>
+      </div>
+      <p><code>.plain</code> · <code>.grouped</code> · <code>.insetGrouped</code> · <code>.inset</code> · <code>.sidebar</code> · <code>.automatic</code></p>
+      <h2>和 AI 怎么说</h2>
+      <p><b>"iOS Settings-style insetGrouped List"</b> → AI 自动映射到正确组件。</p>
+    `
+  },
+
+  // 6. Lockup
+  6: {
+    title:'联锁', en:'Lockup', api:'TVLockupView',
+    line:'tvOS 专属。把多个视图（图+标题+脚注）绑定成一个交互单元——遥控器焦点移到上面时一起高亮放大。',
+    html:`
+      <h2>为什么需要</h2>
+      <p>Apple TV 没有触屏、没有鼠标——用户用遥控器按上下左右。界面必须主动告诉用户"你现在在哪"。Lockup 解决了这个问题。</p>
+      <h2>四种类型</h2>
+      <p>Card（卡片）、Caption Button（标题按钮）、Monogram（字母图案/头像）、Poster（海报）。</p>
+      <p><span class="pill pill-platform">tvOS only</span></p>
+      <h2>Clover220 笔记</h2>
+      <p>底层思想值得带走——"把一组相关的视觉元素绑定成一个交互单元"。你动效库里的 Tab 胶囊+文字一起缩放，本质上就是 Lockup 精神。</p>
+    `
+  },
+
+  // 7. Column View
+  7: {
+    title:'列视图 / 分栏视图', en:'Column View (Browser View)', api:'NavigationSplitView',
+    line:'多栏逐级展开的导航。每一栏 = 一个层级，所有层级同时可见。不需要 push/跳转。',
+    html:`
+      <h2>四种多面板导航 · 对比</h2>
+      ${fourWayNav()}
+      <h2>和普通 Navigation 的区别</h2>
+      <p>普通 push：一次只看到当前层，返回一步一步退。<b>Column View：多个层级同时可见</b>，点击左侧任意一栏直接跳回。</p>
+      <h2>和 Outline View 的关系</h2>
+      <p><span class="pill pill-clover">Clover220 洞察</span> Column View（横向展开）和 Outline View（纵向展开）是<b>同一数据的两种视角、同一时刻只用一种</b>。Finder Cmd+3 = Column View，Cmd+2 = Outline View。它们互斥，不是共存关系。</p>
+      <h2>Apple 关键建议</h2>
+      <p>第一栏放根层级、没有子项时最后一栏显示预览信息、允许用户调整栏宽。</p>
+      <p><span class="pill pill-platform">macOS</span> <span class="pill pill-platform">iPadOS</span></p>
+    `
+  },
+
+  // 8. Outline View
+  8: {
+    title:'大纲视图', en:'Outline View', api:'Table + .children / NSOutlineView',
+    line:'Table + Disclosure Triangle。多列表格，第一列的每一行都有展开三角——点了在同行下方展开子行（带缩进）。',
+    html:`
+      <h2>四种多面板导航 · 对比</h2>
+      ${fourWayNav()}
+      <h2>适用场景</h2>
+      <p>文件夹里有子文件夹、子文件夹里还有文件 → Outline View 在同一列里全部展开。侧边栏的文件夹树 = Outline View。</p>
+      <h2>桌面端 vs 移动端</h2>
+      <p><span class="pill pill-clover">Clover220 洞察</span> 桌面端用 Outline View 同页展开层级。移动端屏幕小 → 用 Collection push，一级一级跳。同一个数据、两个平台、两种方式。</p>
+      <p><span class="pill pill-platform">macOS</span></p>
+    `
+  },
+
+  // 9. Split View
+  9: {
+    title:'拆分视图', en:'Split View', api:'NavigationSplitView / NSSplitView',
+    line:'把一个大窗口切成多块面板，每块独立滚动、独立内容。面板之间可拖分隔线调整大小。',
+    html:`
+      <h2>四种多面板导航 · 对比</h2>
+      ${fourWayNav()}
+      <h2>典型例子</h2>
+      <p>Figma（左图层+中画布+右属性）、AE（上预览+下时间轴+工具栏）、VS Code（左文件树+中编辑器+右聊天）。</p>
+      <h2>和 Column View 的区别</h2>
+      <p><b>Column View</b> = 每栏是同一类型的列表，列数随展开动态增加。<b>Split View</b> = 每块内容完全不同，面板数量固定。</p>
+      <p><span class="pill pill-platform">macOS</span> <span class="pill pill-platform">iPadOS</span></p>
+    `
+  },
+
+  // 10. Tab View
+  10: {
+    title:'标签页视图', en:'Tab View', api:'TabView',
+    line:'同一区域显示多个互斥的内容面板，用标签页切换。同一 API、两个平台、两种外观。',
+    html:`
+      <h2>四种多面板导航 · 对比</h2>
+      ${fourWayNav()}
+      <h2>平台差异</h2>
+      <p><b>macOS</b>：顶部一排标签页（像浏览器标签），≤ 6 个。<br><b>iOS</b>：底部 Tab Bar（图标+文字），3-5 个。<br>代码完全一样：<code>TabView { ... }</code>，系统自动适配平台外观。</p>
+      <h2>Apple 的建议</h2>
+      <p>标签页内容应密切相关、各面板完全独立、标签用名词。不要用弹出菜单替代标签页——标签页点一下就能切，菜单要两下。</p>
+      <p><span class="pill pill-platform">macOS</span> <span class="pill pill-platform">iOS</span> <span class="pill pill-platform">iPadOS</span></p>
+    `
+  },
+
+  // Demo pages
+  'boxcard': {
+    title:'三栏对比', en:'Box vs Card vs List Section', api:'',
+    line:'同一组信息的三种组织方式——控件围栏 vs 内容卡片 vs 系统列表分组。',
+    html:`
+      <h2>实物对比</h2>
+      <div class="inline-demo" style="gap:24px">
+        <div style="flex:1;min-width:160px">
+          <div class="demo-label">Box — 控件围栏</div>
+          <div style="background:rgba(0,0,0,0.025);border-radius:10px;padding:12px 14px">
+            <div style="font-size:10px;font-weight:600;color:#636366;margin-bottom:8px;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:6px">自动启动</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:6px">
+              <input type="checkbox" checked style="width:13px;height:13px">
+              <span>登录时自动打开以下应用</span>
+            </div>
+            <div style="font-size:12px;display:flex;gap:6px;align-items:center">
+              <input type="text" value="Notion.app" readonly style="flex:1;padding:3px 6px;border-radius:4px;border:1px solid rgba(0,0,0,.15);font-size:11px">
+              <span style="font-size:14px;color:#636366;cursor:default">−</span>
+            </div>
+          </div>
+          <p style="font-size:10px;color:#8e8e93;margin-top:6px">单独围栏，不重复。里面是控件。</p>
+        </div>
+        <div style="flex:1;min-width:160px">
+          <div class="demo-label">Card — 内容卡片</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:0 .5px 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);font-size:14px;font-weight:600">01 · 个人资料</div>
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:0 .5px 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);font-size:14px;font-weight:600">02 · 账户安全</div>
+          </div>
+          <p style="font-size:10px;color:#8e8e93;margin-top:6px">可滚动列表，整张可点。里面是内容。</p>
+        </div>
+        <div style="flex:1;min-width:160px">
+          <div class="demo-label">List Section — 系统分组</div>
+          <div class="fake-list">
+            <div class="fake-sec">
+              <div class="fake-row"><span class="fl">飞行模式</span><span class="fr" style="width:24px;height:14px;border-radius:7px;background:#34c759;position:relative;flex-shrink:0"><span style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff"></span></span></div>
+              <div class="fake-row"><span class="fl">WiFi</span><span class="fr">已连接</span></div>
+              <div class="fake-row"><span class="fl">蓝牙</span><span class="fr">开启</span></div>
+            </div>
+          </div>
+          <p style="font-size:10px;color:#8e8e93;margin-top:6px">系统画框，重复排列。行结构固定。</p>
+        </div>
+      </div>
+      <h2>一句话</h2>
+      <p>Box = 控件容器（手动围栏）。Card = 内容容器（独立浮层）。List Section = 系统分组（重复条目）。</p>
+    `
+  },
+
+  'multipanel': {
+    title:'四种多面板导航', en:'Column View / Outline View / Split View / Tab View', api:'',
+    line:'同一个数据（文件夹+文件），四种显示方式。两两互斥或组合使用。',
+    html:`
+      <h2>实物对比</h2>
+      <div class="compare-4">
+        <div class="c4-item">
+          <h4>Column View · 横向展开</h4>
+          <div class="tiny-col">
+            <div class="tc-col"><div class="tci sel">📁 项目</div><div class="tci">📁 资源</div><div class="tci">📁 文档</div></div>
+            <div class="tc-col"><div class="tci sel">📁 src</div><div class="tci">📁 assets</div></div>
+            <div class="tc-col"><div class="tci">📄 main.swift</div><div class="tci">📄 utils.swift</div></div>
+          </div>
+          <p class="c4-body" style="margin-top:6px">每栏 = 一个层级。选中→右边出现子层。Cmd+3。</p>
+        </div>
+        <div class="c4-item">
+          <h4>Outline View · 纵向展开</h4>
+          <div class="tiny-outline" style="width:100%">
+            <div class="orow"><span class="ot">▼</span><span class="on">📁 项目</span><span class="od">48 MB</span></div>
+            <div class="orow i1"><span class="ot">▶</span><span class="on">📁 src</span><span class="od">32 MB</span></div>
+            <div class="orow i2"><span class="on" style="padding-left:14px">📄 main.swift</span><span class="od">15 KB</span></div>
+            <div class="orow i1"><span class="on" style="padding-left:14px">📄 README.md</span><span class="od">3 KB</span></div>
+            <div class="orow"><span class="ot">▶</span><span class="on">📁 资源</span><span class="od">120 MB</span></div>
+          </div>
+          <p class="c4-body" style="margin-top:6px">展开向下。带缩进。Cmd+2。</p>
+        </div>
+        <div class="c4-item">
+          <h4>Split View · 固定多面板</h4>
+          <div class="tiny-split" style="width:100%">
+            <div class="ts-l">
+              <div class="ts-item sel">📁 文件夹</div>
+              <div class="ts-item">📁 收藏</div>
+              <div class="ts-item">📁 最近</div>
+            </div>
+            <div class="ts-m">
+              <div style="font-weight:520;margin-bottom:4px">📄 文档 1</div>
+              <div style="color:#8e8e93;font-size:8px">最后编辑：昨天</div>
+              <div style="margin-top:6px">📄 文档 2</div>
+            </div>
+            <div class="ts-r">属性<br>大小<br>日期</div>
+          </div>
+          <p class="c4-body" style="margin-top:6px">各面板内容完全不同。面板数量固定。</p>
+        </div>
+        <div class="c4-item">
+          <h4>Tab View · 标签页切换</h4>
+          <div class="tiny-tab-bar" style="width:100%">
+            <div class="tt-tabs">
+              <div class="tt-tab sel">全部</div><div class="tt-tab">图片</div><div class="tt-tab">文档</div>
+            </div>
+            <div class="tt-body">当前标签页的内容区域。三个互斥面板。</div>
+          </div>
+          <p class="c4-body" style="margin-top:6px">同一区域，互斥面板。点标签切换。</p>
+        </div>
+      </div>
+      <h2>组合关系</h2>
+      <p>Column View 和 Outline View <b>互斥</b>（同一时刻只用一种，Cmd+2 vs Cmd+3）。Split View 和 Tab View 是<b>容器</b>——它们内部可以放 Column View、Outline View、List、自定义 View……任何东西。</p>
+      <h2>一句话</h2>
+      <p>Column/Outline = 数据的展开方式（横向/纵向）。Split/Tab = 布局的划分方式（多面板/多标签）。不是替代关系，是协作关系。</p>
+    `
+  },
+
+  'label': {
+    title:'Label 五种形态', en:'Text / IconLabel / Tag / TextField / 四级色', api:'',
+    line:'同一个"文字"概念的五种不同表现——纯字、图标字、胶囊、输入框、颜色层级。',
+    html:`
+      <h2>实物对比</h2>
+      <div class="inline-demo">
+        <div><div class="demo-label">1. Text — 纯文字</div><div style="font-size:15px">发送 · WiFi · 个人资料</div></div>
+        <div><div class="demo-label">2. IconLabel — 图标+字</div><div style="font-size:13px">✈️ 发送 · 🗑 删除 · 🔖 书签</div></div>
+        <div><div class="demo-label">3. Tag — 彩色胶囊</div><div class="tag-row"><span class="capsule blue">设计</span><span class="capsule red">紧急</span><span class="capsule green">完成</span></div></div>
+        <div><div class="demo-label">4. TextField — 可编辑</div><div style="padding:5px 8px;border-radius:5px;border:1px solid rgba(0,0,0,.15);font-size:12px;width:120px">可以打字</div></div>
+      </div>
+      <h2>四级标签颜色</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="sw-text" style="color:#1d1d1f">标题文字</div><div class="sw-name">.label</div></div>
+        <div class="swatch"><div class="sw-text" style="color:#6e6e73">副标题说明</div><div class="sw-name">.secondaryLabel</div></div>
+        <div class="swatch"><div class="sw-text" style="color:#aeaeb2">占位 / 不可用</div><div class="sw-name">.tertiaryLabel</div></div>
+        <div class="swatch"><div class="sw-text" style="color:#d1d1d6">水印 / 背景字</div><div class="sw-name">.quaternaryLabel</div></div>
+      </div>
+      <h2>Clover220 命名 vs Apple 命名</h2>
+      <p>Apple HIG 把所有不可编辑文字统称 "Label"。Clover220 拆成三个名字：<b>Text</b>（纯字）、<b>IconLabel</b>（图标+字）、<b>Tag</b>（胶囊标签）。和 AI 说话时用自己的体系——精准、不歧义。</p>
+    `
+  },
+
+  'liststyles': {
+    title:'List 六种样式', en:'plain / grouped / insetGrouped / inset / sidebar / automatic', api:'.listStyle()',
+    line:'同一个 List、同一组数据。六种视觉呈现。决定因素是设计意图，不是能做什么。',
+    html:`
+      <h2>实物对比 — 六个 iPhone</h2>
+      <div class="iphone-grid" style="gap:16px;justify-content:flex-start">
+        <div style="text-align:center">
+          <div class="iphone-mini"><div class="im-top"></div><div class="im-row"><span class="im-l">WiFi</span><span class="im-r">已连接</span></div><div class="im-row"><span class="im-l">蓝牙</span><span class="im-r">开启</span></div><div class="im-row"><span class="im-l">蜂窝网络</span></div></div>
+          <div style="font-size:10px;color:#8e8e93;margin-top:4px"><code>.plain</code><br>全宽无框</div>
+        </div>
+        <div style="text-align:center">
+          <div class="iphone-mini grouped"><div class="im-top"></div><div class="im-sec"><div class="im-row"><span class="im-l">WiFi</span><span class="im-r">已连接</span></div><div class="im-row"><span class="im-l">蓝牙</span><span class="im-r">开启</span></div></div><div class="im-sec"><div class="im-row"><span class="im-l">飞行模式</span></div></div></div>
+          <div style="font-size:10px;color:#8e8e93;margin-top:4px"><code>.grouped</code><br>老 iOS 风格</div>
+        </div>
+        <div style="text-align:center">
+          <div class="iphone-mini inset"><div class="im-top"></div><div class="im-sec"><div class="im-row"><span class="im-l">WiFi</span><span class="im-r">已连接</span></div><div class="im-row"><span class="im-l">蓝牙</span><span class="im-r">开启</span></div></div><div class="im-sec"><div class="im-row"><span class="im-l">飞行模式</span></div></div></div>
+          <div style="font-size:10px;color:#8e8e93;margin-top:4px"><code>.insetGrouped</code><br>iOS 设置主页</div>
+        </div>
+      </div>
+      <p style="margin-top:8px">另外三种：<code>.inset</code>（缩进无框）、<code>.sidebar</code>（半透明侧边栏）、<code>.automatic</code>（系统默认 = .insetGrouped on iOS）。</p>
+      <h2>你该怎么用</h2>
+      <p>设置页 → <code>.insetGrouped</code>。备忘录列表 → <code>.plain</code>。iPad 侧边栏 → <code>.sidebar</code>。不指定 → <code>.automatic</code> 系统帮你选。</p>
+    `
+  },
+
+  // ── Chapter 2: 菜单与操作 ──────────────────────────────
+  'm1': {
+    title:'活动视图', en:'Activity View (Share Sheet)', api:'UIActivityViewController',
+    line:'用户点"分享"按钮后弹出的系统面板。同一面板里有两类东西：Share（送出去）和 Action（做动作）。',
+    html:`
+      <h2>同一个面板，两排内容</h2>
+      <div class="compare-4" style="grid-template-columns:1fr 1fr">
+        <div class="c4-item">
+          <h4>📤 共享 Share</h4>
+          <div class="c4-body">把内容<b>送到别处</b>。AirDrop、信息、邮件、存到文件。<br>标题用<b>公司名/服务名</b>。自动显示 App 图标。</div>
+        </div>
+        <div class="c4-item">
+          <h4>⚡ 操作 Action</h4>
+          <div class="c4-body">对当前内容<b>执行一个动作</b>。拷贝、打印、翻译、添加书签。<br>标题用<b>动词/动词短语</b>。优先用 SF Symbol。</div>
+        </div>
+      </div>
+      <h2>平台差异</h2>
+      <p><b>iPhone</b>：底部 sheet。<b>iPad</b>：popover。<b>macOS</b>：工具栏下拉菜单。同一 API、系统自动选择。</p>
+      <h2>你可以做什么</h2>
+      <ul><li>把 App 注册为 <b>Share Extension</b></li><li>创建<b>自定义 Action</b></li><li><b>排除</b>不相关的系统操作</li></ul>
+      <p><span class="pill pill-outline">系统集成</span></p>
+    `
+  },
+
+  'm2': {
+    title:'按钮', en:'Button', api:'Button / UIButton / NSButton',
+    line:'按钮 = 样式 × 内容 × 角色。三个属性组合出所有变体。',
+    html:`
+      <h2>三个属性决定一个按钮</h2>
+      <div class="compare-4" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="c4-item">
+          <h4>🎨 样式 Style</h4>
+          <div class="c4-body">大小、颜色、形状。<br>实心强调色 vs 灰色边框 vs 纯文字。</div>
+        </div>
+        <div class="c4-item">
+          <h4>📝 内容 Content</h4>
+          <div class="c4-body">图标 / 文字 / 两者。<br>"发送"、"✈️ 发送"。</div>
+        </div>
+        <div class="c4-item">
+          <h4>🏷 角色 Role</h4>
+          <div class="c4-body">普通 / 主要 / 取消 / 破坏性。<br>主要 = 蓝色强调。破坏性 = 红色。</div>
+        </div>
+      </div>
+
+      <h2>最重要的设计规则</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap"><span class="pill pill-warn">关键</span> 破坏性≠主要</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">即使"删除"是最可能的选项，也不给它 Primary 角色。用户有时不看字就点</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">用样式区分层级</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">同样大小，不同样式。不要放两个不同大小的按钮。每屏 1-2 个突出按钮</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">触摸区域 ≥ 44pt</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">手指/鼠标/遥控器通用。visionOS ≥ 60pt</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">必须有按压态</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">你动效库的 scale 1.0→1.1 恰好是 Apple 推荐的做法</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">省略号规则</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">打开新窗口/视图 → 标题加 "…"。原地执行 → 不加</td></tr>
+      </table>
+
+      <h2>macOS 四种特殊按钮</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Push Button</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">标准按钮。文字/图标/两者。可着色</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Square Button</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">视图旁小按钮。纯图标（+/-/…）。不放工具栏</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Help Button</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">圆形?。点它打开帮助文档。每个窗口最多 1 个</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Image Button</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">纯图标。图标与边框间距 ~10px。不放工具栏</td></tr>
+      </table>
+
+      <h2>visionOS</h2>
+      <p>三种形状：<b>圆形</b>（纯图标）、<b>胶囊形</b>（图标+文字）、<b>圆角矩形</b>（纵向堆叠文字）。<br>背景材质：浮窗 = thin，悬浮 = glass。<br><span class="pill pill-warn">禁止</span> 自定义白色背景+黑色文字——系统保留给切换态。</p>
+    `
+  },
+
+  'm3': {
+    title:'上下文菜单', en:'Context Menu', api:'UIContextMenuConfiguration',
+    line:'长按/右键弹出的临时命令菜单。和 Disclosure 的区别：临时弹窗 vs 稳定状态。',
+    html:`
+      <h2>多平台触发</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">iPhone/iPad</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">长按</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Mac</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">右键 / Control+点击</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">visionOS</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">捏住手势</td></tr>
+      </table>
+      <h2>Clover220 的例子</h2>
+      <p>卡片上"…"菜单（重命名/删除/置顶）= Context Menu。</p>
+      <h2><span class="pill pill-clover">Plan B 原则</span></h2>
+      <p>上下文菜单里的每个命令，必须在界面上有<b>第二条到达路径</b>。不是一直显示——是给不知道长按/右键的用户留另一扇门。<br>macOS → 顶部菜单栏。iPad → 工具栏/导航栏。iPhone → swipe action。</p>
+      <h2>Apple 的关键建议</h2>
+      <ul><li>菜单项<b>宁少勿多</b></li><li>子菜单最多<b>一级</b></li><li><b>隐藏</b>不可用项（Mac 拷贝/剪切/粘贴除外）</li><li>破坏性操作放<b>菜单末尾</b>，红色</li></ul>
+    `
+  },
+
+  'm4': {
+    title:'程序坞菜单', en:'Dock Menu', api:'NSMenu / UIApplicationShortcutItem',
+    line:'macOS Dock 栏右键菜单。iPhone/iPad 对应 Home Screen Quick Actions。同一功能、两个平台名字不同。',
+    html:`
+      <h2>macOS vs iPhone/iPad</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Mac</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)"><b>Dock Menu</b> — 右键 Dock 栏 App 图标。App 运行中显示窗口列表；未运行显示最近文档</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">iPhone/iPad</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)"><b>Home Screen Quick Actions</b> — 长按主屏幕 App 图标。最多 4 个</td></tr>
+      </table>
+      <h2>Apple 的关键建议</h2>
+      <p>加<b>高价值</b>自定义条目（如"写新邮件"），别加低频操作（如"偏好设置"）。<br>在菜单栏或界面中<b>也提供同一命令</b>——不是所有人用 Dock Menu。</p>
+      <p><span class="pill pill-platform">macOS</span> <span class="pill pill-platform">iOS</span></p>
+    `
+  },
+
+  'm5': {
+    title:'编辑菜单', en:'Edit Menu', api:'UIResponderStandardEditActions',
+    line:'选中文字/内容时弹出的横向胶囊栏。拷贝、粘贴、翻译…全是系统自带的。你也可以往里加自定义命令。',
+    html:`
+      <h2>系统自带 vs 自定义</h2>
+      <p>拷贝/剪切/粘贴/删除/全选/撤销/重做 — 不用写代码，系统自动给。你可以<b>在系统命令后面</b>加自定义命令：加粗、斜体、替换 emoji、上移一行、翻译…但不要塞太多。</p>
+      <h2>和 Context Menu 的区别</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Edit Menu</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">操作<b>选中的内容</b>（一段文字、一张图）</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">Context Menu</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">操作<b>被按住的整项</b>（整张卡片、整个文件）</td></tr>
+      </table>
+      <p><span class="pill pill-platform">iOS</span> <span class="pill pill-platform">iPadOS</span> <span class="pill pill-platform">macOS</span> <span class="pill pill-platform">visionOS</span></p>
+    `
+  },
+
+  'm6': {
+    title:'主屏幕快速操作', en:'Home Screen Quick Actions', api:'UIApplicationShortcutItem',
+    line:'iPhone/iPad 长按主屏幕 App 图标 → 弹出快捷菜单。最多 4 个。可用 SF Symbol、可动态更新。',
+    html:`
+      <h2>对应 Mac 端的 Dock Menu</h2>
+      <p>同一功能、两个平台名字不同。Dock Menu（Mac 右键）↔ Quick Actions（iPhone/iPad 长按）。</p>
+      <h2>规则</h2>
+      <ul><li>最多 <b>4 个</b>快速操作</li><li>标题简洁（"回家路线"、"新建联系人"）— 不包含 App 名</li><li>优先 <b>SF Symbol</b>，<b>禁止 emoji</b></li><li>可<b>动态更新</b> — "信息"根据最近对话自动变</li><li>变化要<b>可预测</b> — 用户不希望操作突然变成另一个</li></ul>
+      <p><span class="pill pill-platform">iOS</span> <span class="pill pill-platform">iPadOS</span></p>
+    `
+  },
+
+  'm7': {
+    title:'菜单（元章）', en:'Menu — General Design Rules', api:'—',
+    line:'不是一种新菜单。是前面所有菜单类型的通用设计法则汇总——标签/图标/整理/子菜单/切换项。',
+    html:`
+      <h2><span class="pill pill-clover">Clover220 梳理</span> 三个核心面板 — 从小到大</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">小 · Edit Menu</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">选中文字后的横向胶囊栏。拷贝、粘贴、翻译。可加自定义。操作对象=选中的内容</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">中 · Context Menu</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">长按/右键弹出的命令列表。重命名、删除、置顶。Plan B 原则。操作对象=被按住的整项</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">大 · Activity View</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">分享面板。半屏。里面分两类：Share（送出去）+ Action（做操作）</td></tr>
+      </table>
+      <h2>通用法则（四条核心）</h2>
+      <table style="width:100%;font-size:12px;margin:8px 0 16px;border-collapse:collapse">
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">标签</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">用动词/动词短语。标题式大写。去冠词。需跳转→加<code>…</code>。不可用项灰显不隐藏</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">图标</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">同组统一（全有或全无）。找不到合适图标就不显示</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">整理</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">重要的放上面。相关命令用分隔线分组。同组不因频率不同而拆散。太长→子菜单</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04);font-weight:520;white-space:nowrap">子菜单 & 切换</td><td style="padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.04)">子菜单最多1层、≤5项。切换用可更改标签（"显示地图"↔"隐藏地图"），替代两个独立项</td></tr>
+      </table>
+      <h2>平台别名 — 同一个东西两个名字</h2>
+      <p>Mac 的 <b>Dock Menu</b>（右键 Dock 图标）= iPhone/iPad 的 <b>Home Screen Quick Actions</b>（长按主屏幕图标）。</p>
+      <h2>iPhone/iPad 三种布局</h2>
+      <p><b>小</b>：顶部 4 纯图标 · <b>中</b>：顶部 3 图标+标签（备忘录）· <b>大（默认）</b>：全列表。</p>
+    `
+  },
+
+  'menuplay': {
+    title:'五种菜单 · 交互演示', en:'Menu Playground', api:'',
+    line:'点击 / 右键 / 选中文字 — 体验每种菜单的触发方式和交互差异。',
+    html:`
+      <iframe src="menu-playground.html" style="width:100%;height:85vh;border:none;border-radius:12px"></iframe>
+    `
+  },
+
+};
+
+// ── Four-way navigation comparison (shared by topics 3,8,9,10) ──
+function fourWayNav() {
+  return `
+    <div class="compare-4">
+      <div class="c4-item">
+        <h4>Column View · 横向展开</h4>
+        <div class="tiny-col" style="width:100%">
+          <div class="tc-col"><div class="tci sel">📁 项目</div><div class="tci">📁 资源</div></div>
+          <div class="tc-col"><div class="tci sel">📁 src</div><div class="tci">📁 assets</div></div>
+          <div class="tc-col"><div class="tci">📄 main.swift</div><div class="tci">📄 utils.swift</div></div>
+        </div>
+        <p class="c4-body" style="margin-top:6px">每栏=一个层级。选→右栏出现子层。Cmd+3。层级间穿梭。</p>
+      </div>
+      <div class="c4-item">
+        <h4>Outline View · 纵向展开</h4>
+        <div class="tiny-outline" style="width:100%">
+          <div class="orow"><span class="ot">▼</span><span class="on">📁 项目</span><span class="od">48MB</span></div>
+          <div class="orow i1"><span class="ot">▶</span><span class="on">📁 src</span><span class="od">32MB</span></div>
+          <div class="orow i2"><span class="on" style="padding-left:14px">📄 main.swift</span><span class="od">15KB</span></div>
+        </div>
+        <p class="c4-body" style="margin-top:6px">展开向下。带缩进。Cmd+2。看全貌。</p>
+      </div>
+      <div class="c4-item">
+        <h4>Split View · 固定多面板</h4>
+        <div class="tiny-split" style="width:100%">
+          <div class="ts-l"><div class="ts-item sel">📁 文件夹</div><div class="ts-item">📁 收藏</div></div>
+          <div class="ts-m"><div style="font-weight:520">📄 文档 1</div><div style="color:#8e8e93;font-size:8px">昨天</div></div>
+          <div class="ts-r">属性<br>大小</div>
+        </div>
+        <p class="c4-body" style="margin-top:6px">各面板内容完全不同。可拖分隔线。</p>
+      </div>
+      <div class="c4-item">
+        <h4>Tab View · 标签页切换</h4>
+        <div class="tiny-tab-bar" style="width:100%">
+          <div class="tt-tabs"><div class="tt-tab sel">全部</div><div class="tt-tab">图片</div><div class="tt-tab">文档</div></div>
+          <div class="tt-body">三个互斥面板。点标签切换。</div>
+        </div>
+        <p class="c4-body" style="margin-top:6px">同一区域，互斥面板。macOS 顶部/iOS 底部。</p>
+      </div>
+    </div>
+    <p style="margin-top:4px"><span class="pill pill-clover">关键</span> Column/Outline = 数据的展开方式（互斥，同一时刻用一种）。Split/Tab = 布局的划分方式（容器，内可放任何东西）。不是替代关系，是协作关系。</p>
+  `;
+}
+
+// ── Render ────────────────────────────────────────────────
+const detail = document.getElementById('detail');
+const items = document.querySelectorAll('.sidebar-item[data-idx]');
+
+function render(id) {
+  const d = DATA[id];
+  if (!d) return;
+  detail.innerHTML = `
+    <h1>${d.title}</h1>
+    <div class="en">${d.en}${d.api ? ' &nbsp;·&nbsp; <code>'+d.api+'</code>' : ''}</div>
+    <div class="one-liner">${d.line}</div>
+    ${d.html}`;
+  detail.scrollTop = 0;
+}
+
+// ── Click handlers ───────────────────────────────────────
+items.forEach(item => {
+  item.addEventListener('click', () => {
+    const id = parseInt(item.getAttribute('data-idx')) || item.getAttribute('data-idx');
+    // Highlight
+    document.querySelectorAll('.sidebar-item.active').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    render(id);
+  });
+});
+
+// ── Init ─────────────────────────────────────────────────
+render(1);
+</script>
+</body>
+</html>

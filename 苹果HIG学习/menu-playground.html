@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>菜单与操作 · 交互 Playground</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow-x:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  -webkit-font-smoothing:antialiased;color:#1d1d1f;
+  background:#e8e8ea;
+}
+
+/* ── Layout ─────────────────────────────── */
+.page{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.03em;text-align:center;margin-bottom:4px}
+.page>p{text-align:center;font-size:13px;color:#8e8e93;margin-bottom:36px}
+
+/* ── Zone card ──────────────────────────── */
+.zone{
+  background:#fff;border-radius:18px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:0 .5px 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03);
+  position:relative;
+}
+.zone h2{font-size:16px;font-weight:620;margin-bottom:2px;letter-spacing:-.01em}
+.zone .en{font-size:11px;color:#8e8e93;margin-bottom:14px}
+.zone .desc{font-size:12px;color:#636366;line-height:1.6;margin-bottom:16px}
+.zone .desc b{color:#1d1d1f}
+
+/* ── Badge ──────────────────────────────── */
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:10px;font-weight:600;letter-spacing:.02em;margin-right:4px;
+}
+.b-pull{background:rgba(0,122,255,.1);color:#007aff}
+.b-pop{background:rgba(52,199,89,.1);color:#248a3d}
+.b-ctx{background:rgba(255,149,0,.1);color:#c93400}
+.b-act{background:rgba(175,82,222,.1);color:#8944ab}
+.b-edit{background:rgba(255,59,48,.1);color:#ff3b30}
+
+/* ── Label when activated ───────────────── */
+.trigger-label{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  background:#1d1d1f;color:#fff;padding:10px 20px;border-radius:10px;
+  font-size:13px;font-weight:520;z-index:999;
+  pointer-events:none;opacity:0;transition:opacity .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.trigger-label.show{opacity:1}
+.trigger-label .type{font-weight:700;color:#88ce02}
+
+/* ── Demo: Pull-down Button ─────────────── */
+.pull-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:7px 14px;border-radius:8px;border:1px solid rgba(0,0,0,.12);
+  font-size:13px;font-weight:520;cursor:pointer;background:#fff;
+  transition:background .12s;user-select:none;-webkit-user-select:none;
+}
+.pull-btn:hover{background:rgba(0,0,0,0.03)}
+.pull-menu{
+  display:none;position:absolute;z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 20px rgba(0,0,0,.15);
+  padding:4px 0;min-width:180px;overflow:hidden;
+}
+.pull-menu.open{display:block}
+.pull-menu-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;font-size:13px;cursor:pointer;white-space:nowrap;
+  transition:background .1s;
+}
+.pull-menu-item:hover{background:rgba(0,0,0,0.04)}
+.pull-menu-item .icon{width:18px;text-align:center;font-size:14px;flex-shrink:0}
+.pull-menu-item.destructive{color:#ff3b30}
+
+/* ── Demo: Pop-up Button ────────────────── */
+.pop-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:8px;border:1px solid rgba(0,0,0,.12);
+  font-size:13px;font-weight:520;cursor:pointer;background:#fff;
+  user-select:none;-webkit-user-select:none;min-width:100px;
+}
+.pop-btn:hover{background:rgba(0,0,0,0.03)}
+.pop-btn .val{color:#007aff}
+.pop-menu{
+  display:none;position:absolute;z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 20px rgba(0,0,0,.15);
+  padding:4px 0;min-width:160px;overflow:hidden;
+}
+.pop-menu.open{display:block}
+.pop-menu-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;font-size:13px;cursor:pointer;
+}
+.pop-menu-item:hover{background:rgba(0,0,0,0.04)}
+.pop-menu-item .check{width:16px;text-align:center;font-size:11px;color:#007aff;flex-shrink:0}
+
+/* ── Demo: Context Menu ──────────────────── */
+.ctx-target{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 18px;border-radius:12px;
+  background:#fff;cursor:context-menu;
+  box-shadow:0 .5px 1px rgba(0,0,0,.04),0 1px 4px rgba(0,0,0,.04);
+  font-size:14px;font-weight:520;user-select:none;-webkit-user-select:none;
+}
+.ctx-target:hover{background:#f5f5f7}
+.ctx-menu{
+  display:none;position:absolute;z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 20px rgba(0,0,0,.15);
+  padding:4px 0;min-width:160px;overflow:hidden;
+}
+.ctx-menu.open{display:block}
+.ctx-menu-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;font-size:13px;cursor:pointer;
+}
+.ctx-menu-item:hover{background:rgba(0,0,0,0.04)}
+.ctx-menu-item .icon{width:18px;text-align:center;font-size:14px;flex-shrink:0}
+
+/* ── Demo: Activity View ─────────────────── */
+.share-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:8px;
+  background:#007aff;color:#fff;border:none;
+  font-size:13px;font-weight:520;cursor:pointer;
+  font-family:inherit;
+}
+.share-btn:hover{background:#0066d6}
+.share-panel{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border-radius:20px 20px 0 0;padding:24px 20px 40px;
+  box-shadow:0 -2px 20px rgba(0,0,0,.1);
+}
+.share-panel.open{display:block}
+.share-panel .section-title{font-size:11px;font-weight:600;color:#8e8e93;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em}
+.share-panel .airdrop-row{display:flex;gap:12px;margin-bottom:20px}
+.share-panel .airdrop-item{
+  width:56px;height:56px;border-radius:50%;background:#f2f2f7;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.share-panel .app-row{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.share-panel .app-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;
+}
+.share-panel .app-item .app-icon{
+  width:56px;height:56px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+}
+.share-panel .action-list{margin-top:4px}
+.share-panel .action-row{
+  display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;
+  border-top:1px solid rgba(0,0,0,.05);cursor:pointer;
+}
+.share-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:199;
+}
+.share-overlay.open{display:block}
+
+/* ── Demo: Edit Menu ─────────────────────── */
+.edit-area{
+  padding:14px 16px;border-radius:10px;
+  background:#fff;border:1px solid rgba(0,0,0,.08);
+  font-size:14px;line-height:1.6;cursor:text;user-select:text;-webkit-user-select:text;
+}
+.edit-capsule{
+  display:none;position:absolute;z-index:100;
+  background:rgba(30,30,32,.95);
+  border-radius:10px;padding:4px 6px;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.edit-capsule.open{display:flex;gap:2px}
+.edit-capsule-btn{
+  padding:5px 12px;border-radius:7px;font-size:12px;font-weight:520;
+  color:#fff;cursor:pointer;white-space:nowrap;border:none;background:transparent;
+  font-family:inherit;
+}
+.edit-capsule-btn:hover{background:rgba(255,255,255,.12)}
+
+/* ── 总结表 ──────────────────────────────── */
+.summary-table{
+  width:100%;font-size:12px;border-collapse:collapse;margin:20px 0 0;
+}
+.summary-table td,.summary-table th{padding:8px 12px;text-align:left;line-height:1.5}
+.summary-table th{font-weight:600;color:#636366;border-bottom:1px solid rgba(0,0,0,.08);font-size:11px}
+.summary-table td{border-bottom:1px solid rgba(0,0,0,.04);color:#3a3a3c}
+.summary-table tr:last-child td{border-bottom:none}
+.summary-table td:first-child{font-weight:520;white-space:nowrap}
+
+/* ── Relative container for menus ────────── */
+.rel{position:relative;display:inline-block}
+
+/* ── Pulldown more btn ───────────────────── */
+.more-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,0,0,.12);
+  background:#fff;cursor:pointer;font-size:16px;font-weight:700;
+  color:#636366;letter-spacing:-.05em;
+}
+.more-btn:hover{background:rgba(0,0,0,0.03)}
+</style>
+</head>
+<body>
+
+<div class="trigger-label" id="triggerLabel"></div>
+
+<div class="page">
+
+<h1>菜单与操作 · 交互 Playground</h1>
+<p>每个区域都是一个可交互的菜单。点击 / 右键 / 选中文字试试看。</p>
+
+<!-- ── 1. Pull-down Button ──────────────────────── -->
+<div class="zone">
+  <h2><span class="badge b-pull">Pull-down</span> 下拉式按钮 — 执行一个命令</h2>
+  <div class="en">Pull-down Button &nbsp;·&nbsp; 按钮文字不变，里面的命令各做各的</div>
+  <div class="desc">点击 → 弹出命令菜单。<b>选一个，执行它。</b> 和 Pop-up 的区别：按钮文字<b>不会</b>更新。</div>
+
+  <div class="rel" id="pullZone">
+    <button class="pull-btn" id="pullBtn">添加 ▾</button>
+    <div class="pull-menu" id="pullMenu">
+      <div class="pull-menu-item" data-act="📄"><span class="icon">📄</span>新建文稿</div>
+      <div class="pull-menu-item" data-act="📁"><span class="icon">📁</span>新建文件夹</div>
+      <div class="pull-menu-item" data-act="📷"><span class="icon">📷</span>拍照导入</div>
+      <div class="pull-menu-item destructive" data-act="🗑"><span class="icon">🗑</span>清除所有草稿</div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;font-size:12px;color:#8e8e93">
+    你刚才点了：<b id="pullResult">—</b>
+  </div>
+</div>
+
+<!-- ── 2. Pop-up Button ─────────────────────────── -->
+<div class="zone">
+  <h2><span class="badge b-pop">Pop-up</span> 弹出式按钮 — 选一个互斥选项</h2>
+  <div class="en">Pop-up Button &nbsp;·&nbsp; 按钮文字<b>会</b>更新为当前选择</div>
+  <div class="desc">点击 → 选一个。<b>选中后按钮文字替换成你选的。</b> 一个笔记只能有一个分类 — 这就是 Pop-up。</div>
+
+  <div class="rel" id="popZone">
+    <button class="pop-btn" id="popBtn">分类 · <span class="val" id="popVal">未分类</span> ▾</button>
+    <div class="pop-menu" id="popMenu">
+      <div class="pop-menu-item" data-val="未分类"><span class="check">✓</span>未分类</div>
+      <div class="pop-menu-item" data-val="工作"><span class="check"></span>工作</div>
+      <div class="pop-menu-item" data-val="学习"><span class="check"></span>学习</div>
+      <div class="pop-menu-item" data-val="个人"><span class="check"></span>个人</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 3. Context Menu ──────────────────────────── -->
+<div class="zone">
+  <h2><span class="badge b-ctx">Context Menu</span> 上下文菜单 — 对这个项目做什么</h2>
+  <div class="en">Context Menu &nbsp;·&nbsp; 长按 / 右键项目 → 弹出命令列表</div>
+  <div class="desc"><b>右键</b> 下面这张卡片试试。Plan B 原则：这些命令也要在别处能访问。</div>
+
+  <div class="rel" id="ctxZone">
+    <div class="ctx-target" id="ctxTarget">
+      📝 学习笔记 · Swift 基础
+    </div>
+    <div class="ctx-menu" id="ctxMenu">
+      <div class="ctx-menu-item" data-act="rename"><span class="icon">✏️</span>重命名</div>
+      <div class="ctx-menu-item" data-act="pin"><span class="icon">📌</span>置顶</div>
+      <div class="ctx-menu-item" data-act="share"><span class="icon">📤</span>分享</div>
+      <div class="ctx-menu-item destructive" data-act="del"><span class="icon">🗑</span>删除</div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;font-size:12px;color:#8e8e93">
+    上一个操作：<b id="ctxResult">—</b>
+  </div>
+</div>
+
+<!-- ── 4. Activity View ─────────────────────────── -->
+<div class="zone">
+  <h2><span class="badge b-act">Activity View</span> 活动视图 — 把内容送出去</h2>
+  <div class="en">Activity View (Share Sheet) &nbsp;·&nbsp; Share + Action 两类</div>
+  <div class="desc">点击分享按钮 → 底部弹出大面板。<b>上面一排 Share（送出去），下面一排 Action（做操作）。</b></div>
+
+  <button class="share-btn" id="shareBtn">📤 分享</button>
+
+  <div class="share-overlay" id="shareOverlay"></div>
+  <div class="share-panel" id="sharePanel">
+    <div class="section-title">隔空投送</div>
+    <div class="airdrop-row">
+      <div class="airdrop-item">🧑</div><div class="airdrop-item">👩</div><div class="airdrop-item">👨</div>
+    </div>
+    <div class="section-title">共享（Share · 送出去）</div>
+    <div class="app-row">
+      <div class="app-item"><div class="app-icon" style="background:#e8f5e9">📨</div>信息</div>
+      <div class="app-item"><div class="app-icon" style="background:#e3f2fd">📧</div>邮件</div>
+      <div class="app-item"><div class="app-icon" style="background:#fff3e0">📋</div>备忘录</div>
+      <div class="app-item"><div class="app-icon" style="background:#f3e5f5">📂</div>存文件</div>
+    </div>
+    <div class="section-title">操作（Action · 做动作）</div>
+    <div class="action-list">
+      <div class="action-row">📋 拷贝</div>
+      <div class="action-row">🖨️ 打印</div>
+      <div class="action-row">📌 置顶</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 5. Edit Menu ─────────────────────────────── -->
+<div class="zone">
+  <h2><span class="badge b-edit">Edit Menu</span> 编辑菜单 — 选中文字后的小胶囊</h2>
+  <div class="en">Edit Menu &nbsp;·&nbsp; 选中一段文字 → 弹出横向胶囊栏</div>
+  <div class="desc"><b>选中</b>下面文字试试。这是最小的菜单 — 只和选中的内容有关。</div>
+
+  <div class="rel" id="editZone">
+    <div class="edit-area" id="editArea">
+      这是一段可以选中的文字。用鼠标选中一部分试试看，编辑菜单会出现在所选文字附近。
+    </div>
+    <div class="edit-capsule" id="editCapsule">
+      <button class="edit-capsule-btn">📋 拷贝</button>
+      <button class="edit-capsule-btn">✂️ 剪切</button>
+      <button class="edit-capsule-btn">📋 粘贴</button>
+      <button class="edit-capsule-btn">🔍 查询</button>
+      <button class="edit-capsule-btn">🌐 翻译</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 6. "更多" Pull-down ──────────────────────── -->
+<div class="zone">
+  <h2><span class="badge b-pull">Pull-down</span> "更多"按钮 — 空间不够时的收容所</h2>
+  <div class="en">More Pull-down Button &nbsp;·&nbsp; 那个 "…" 图标</div>
+  <div class="desc">导航栏上的 <b>"…"</b> 也是一个 Pull-down Button。空间不够放按钮时把命令收进去。<br>和 Context Menu 的区别：这个是<b>一直可见的按钮</b>，不是隐藏的长按手势。</div>
+
+  <div class="rel" id="moreZone">
+    <button class="more-btn" id="moreBtn">⋯</button>
+    <div class="pull-menu" id="moreMenu" style="right:0">
+      <div class="pull-menu-item" data-act="scan"><span class="icon">📷</span>扫描文稿</div>
+      <div class="pull-menu-item" data-act="pin2"><span class="icon">📌</span>置顶备忘录</div>
+      <div class="pull-menu-item" data-act="math"><span class="icon">🔢</span>数学备忘录</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 总结 ─────────────────────────────────────── -->
+<div class="zone" style="background:#f5f5f7">
+  <h2>五个菜单，从小到大</h2>
+  <table class="summary-table">
+    <tr><th>大小</th><th>叫什么</th><th>怎么触发</th><th>里面是什么</th></tr>
+    <tr>
+      <td><span class="badge b-edit">最小</span></td>
+      <td>Edit Menu<br><span style="font-size:10px;color:#8e8e93">编辑菜单</span></td>
+      <td>选中文字</td>
+      <td>拷贝、粘贴、翻译、查询</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-ctx">小</span></td>
+      <td>Context Menu<br><span style="font-size:10px;color:#8e8e93">上下文菜单</span></td>
+      <td>长按 / 右键</td>
+      <td>重命名、删除、置顶（Plan B 原则）</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-pop">中</span></td>
+      <td>Pop-up Button<br><span style="font-size:10px;color:#8e8e93">弹出式按钮</span></td>
+      <td>点击按钮</td>
+      <td>互斥选项 — 选一个，按钮文字更新</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-pull">中</span></td>
+      <td>Pull-down Button<br><span style="font-size:10px;color:#8e8e93">下拉式按钮</span></td>
+      <td>点击按钮</td>
+      <td>命令列表 — 做一个，按钮文字不变</td>
+    </tr>
+    <tr>
+      <td><span class="badge b-act">大</span></td>
+      <td>Activity View<br><span style="font-size:10px;color:#8e8e93">活动视图 · 分享面板</span></td>
+      <td>点击分享按钮</td>
+      <td>Share（送出去）+ Action（做操作）</td>
+    </tr>
+  </table>
+</div>
+
+</div>
+
+<script>
+/* ================================================================
+   Menu Playground — 五个菜单类型的交互演示
+   ================================================================ */
+
+const lbl = document.getElementById('triggerLabel');
+
+function showLabel(text) {
+  lbl.innerHTML = text;
+  lbl.classList.add('show');
+  clearTimeout(lbl._t);
+  lbl._t = setTimeout(() => lbl.classList.remove('show'), 1800);
+}
+
+function closeAllMenus() {
+  document.querySelectorAll('.pull-menu.open, .pop-menu.open, .ctx-menu.open, .edit-capsule.open').forEach(m => m.classList.remove('open'));
+  document.querySelector('.share-panel.open')?.classList.remove('open');
+  document.querySelector('.share-overlay.open')?.classList.remove('open');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.pull-btn, .pop-btn, .ctx-target, .edit-area, .share-btn, .more-btn, .pull-menu, .pop-menu, .ctx-menu, .edit-capsule, .share-panel, .share-overlay, .share-btn')) {
+    closeAllMenus();
+  }
+});
+
+// ── 1. Pull-down ──────────────────────────────────
+const pullBtn  = document.getElementById('pullBtn');
+const pullMenu = document.getElementById('pullMenu');
+const pullRes  = document.getElementById('pullResult');
+
+pullBtn.addEventListener('click', e => {
+  e.stopPropagation(); closeAllMenus();
+  pullMenu.classList.toggle('open');
+});
+pullMenu.querySelectorAll('.pull-menu-item').forEach(item => {
+  item.addEventListener('click', e => {
+    e.stopPropagation();
+    pullRes.textContent = item.getAttribute('data-act');
+    pullMenu.classList.remove('open');
+    showLabel('<span class="type">Pull-down Button</span> · 执行命令 · 按钮文字不变');
+  });
+});
+
+// ── 2. Pop-up ─────────────────────────────────────
+const popBtn  = document.getElementById('popBtn');
+const popMenu = document.getElementById('popMenu');
+const popVal  = document.getElementById('popVal');
+
+popBtn.addEventListener('click', e => {
+  e.stopPropagation(); closeAllMenus();
+  popMenu.classList.toggle('open');
+});
+popMenu.querySelectorAll('.pop-menu-item').forEach(item => {
+  item.addEventListener('click', e => {
+    e.stopPropagation();
+    const val = item.getAttribute('data-val');
+    popVal.textContent = val;
+    popMenu.querySelectorAll('.check').forEach(c => c.textContent = '');
+    item.querySelector('.check').textContent = '✓';
+    popMenu.classList.remove('open');
+    showLabel('<span class="type">Pop-up Button</span> · 互斥选项 · 按钮文字已更新为 "' + val + '"');
+  });
+});
+
+// ── 3. Context Menu ───────────────────────────────
+const ctxTarget = document.getElementById('ctxTarget');
+const ctxMenu   = document.getElementById('ctxMenu');
+const ctxRes    = document.getElementById('ctxResult');
+
+ctxTarget.addEventListener('contextmenu', e => {
+  e.preventDefault(); e.stopPropagation(); closeAllMenus();
+  const r = ctxTarget.getBoundingClientRect();
+  ctxMenu.style.left = Math.min(r.left, window.innerWidth - 200) + 'px';
+  ctxMenu.style.top  = Math.min(r.bottom + 4, window.innerHeight - 200) + 'px';
+  ctxMenu.classList.add('open');
+  showLabel('<span class="type">Context Menu</span> · 右键弹出 · Plan B 原则：这些命令也要在别处提供');
+});
+// Also support long press on touch
+let longTimer;
+ctxTarget.addEventListener('pointerdown', e => {
+  longTimer = setTimeout(() => {
+    e.preventDefault(); closeAllMenus();
+    const r = ctxTarget.getBoundingClientRect();
+    ctxMenu.style.left = Math.min(r.left, window.innerWidth - 200) + 'px';
+    ctxMenu.style.top  = Math.min(r.bottom + 4, window.innerHeight - 200) + 'px';
+    ctxMenu.classList.add('open');
+  }, 500);
+});
+ctxTarget.addEventListener('pointerup', () => clearTimeout(longTimer));
+ctxTarget.addEventListener('pointerleave', () => clearTimeout(longTimer));
+
+ctxMenu.querySelectorAll('.ctx-menu-item').forEach(item => {
+  item.addEventListener('click', e => {
+    e.stopPropagation();
+    ctxRes.textContent = item.getAttribute('data-act');
+    ctxMenu.classList.remove('open');
+    showLabel('<span class="type">Context Menu</span> · 命令已执行 · 菜单消失');
+  });
+});
+
+// ── 4. Activity View ──────────────────────────────
+const shareBtn    = document.getElementById('shareBtn');
+const sharePanel  = document.getElementById('sharePanel');
+const shareOverlay = document.getElementById('shareOverlay');
+
+shareBtn.addEventListener('click', e => {
+  e.stopPropagation(); closeAllMenus();
+  sharePanel.classList.add('open');
+  shareOverlay.classList.add('open');
+  showLabel('<span class="type">Activity View</span> · 分享面板 · 上部=Share 送出 · 下部=Action 做操作');
+});
+shareOverlay.addEventListener('click', () => {
+  sharePanel.classList.remove('open');
+  shareOverlay.classList.remove('open');
+});
+
+// ── 5. Edit Menu ──────────────────────────────────
+const editArea    = document.getElementById('editArea');
+const editCapsule = document.getElementById('editCapsule');
+
+document.addEventListener('selectionchange', () => {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !editArea.contains(sel.anchorNode)) {
+    editCapsule.classList.remove('open');
+    return;
+  }
+  const range = sel.getRangeAt(0);
+  const rect  = range.getBoundingClientRect();
+  editCapsule.style.left = Math.max(8, rect.left + rect.width/2 - 120) + 'px';
+  editCapsule.style.top  = Math.max(8, rect.top - 40) + 'px';
+  editCapsule.classList.add('open');
+});
+
+editCapsule.querySelectorAll('.edit-capsule-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    showLabel('<span class="type">Edit Menu</span> · 选中文字后的胶囊 · 操作对象=选中的内容');
+    editCapsule.classList.remove('open');
+  });
+});
+
+// ── 6. More Pull-down ──────────────────────────────
+const moreBtn  = document.getElementById('moreBtn');
+const moreMenu = document.getElementById('moreMenu');
+
+moreBtn.addEventListener('click', e => {
+  e.stopPropagation(); closeAllMenus();
+  moreMenu.classList.toggle('open');
+});
+moreMenu.querySelectorAll('.pull-menu-item').forEach(item => {
+  item.addEventListener('click', e => {
+    e.stopPropagation();
+    moreMenu.classList.remove('open');
+    showLabel('<span class="type">"更多" Pull-down Button</span> · 空间不够时收容命令 · 和 Context Menu 不同：这是可见按钮');
+  });
+});
+
+console.log('%c🍔 菜单 Playground %c| %c点击 / 右键 / 选中文字试试',
+  'font-weight:bold','','color:#8e8e93');
+</script>
+</body>
+</html>

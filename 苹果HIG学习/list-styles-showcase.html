@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftUI List 六种样式 · 实物对比</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:visible;background:#e8e8ea}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  -webkit-font-smoothing:antialiased;color:#1d1d1f;padding:32px 16px 60px;
+}
+.page{max-width:1200px;margin:0 auto}
+h1{text-align:center;font-size:26px;font-weight:700;margin-bottom:6px;letter-spacing:-.03em}
+.page>p{text-align:center;font-size:13px;color:#8e8e93;margin-bottom:36px}
+
+/* ─── 网格 ─────────────────────────── */
+.grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.card{flex:0 1 340px;background:#fff;border-radius:20px;padding:20px 20px 12px;
+  box-shadow:0 .5px 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03)}
+.card h2{font-size:15px;font-weight:620;margin-bottom:2px;letter-spacing:-.01em}
+.card .api{font-size:11px;color:#8e8e93;margin-bottom:14px}
+.card .note{font-size:11px;color:#636366;margin-top:10px;line-height:1.5;border-top:1px solid rgba(0,0,0,.05);padding-top:8px}
+
+/* ─── iPhone 设备框 ─────────────────── */
+.iphone{
+  width:280px;margin:0 auto;border-radius:36px;
+  border:3px solid #1d1d1f;background:#f2f2f7;
+  padding:22px 0 14px;position:relative;overflow:hidden
+}
+.iphone-top{
+  width:80px;height:22px;background:#1d1d1f;
+  border-radius:0 0 14px 14px;margin:0 auto 12px
+}
+.home-bar{
+  width:100px;height:4px;background:rgba(0,0,0,.15);border-radius:2px;
+  margin:10px auto 0
+}
+
+/* ─── 通用行样式 ────────────────────── */
+.row{
+  display:flex;align-items:center;padding:10px 16px;height:44px;
+  font-size:14px;position:relative
+}
+.row .icon{width:28px;height:28px;border-radius:7px;flex-shrink:0;margin-right:12px;
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.row .label{flex:1}
+.row .val{color:#8e8e93;font-size:14px;margin-right:4px}
+.chevron{
+  width:14px;height:14px;border-right:1.5px solid #c7c7cc;border-top:1.5px solid #c7c7cc;
+  transform:rotate(45deg);flex-shrink:0
+}
+.toggle{width:44px;height:26px;border-radius:13px;background:#34c759;position:relative;flex-shrink:0}
+.toggle::after{content:'';position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* ─── 每种样式的特定覆盖 ───────────── */
+
+/* --- .plain : 全宽，行间有细线 --- */
+.iphone.plain .row{border-radius:0}
+.iphone.plain .row+.row{border-top:1px solid rgba(0,0,0,.07)}
+
+/* --- .grouped : 浅灰底，行的分组间有间距 --- */
+.iphone.grouped{background:#f2f2f7}
+.iphone.grouped .section{background:#fff;border-radius:0;margin-bottom:16px;overflow:hidden}
+.iphone.grouped .section .row:last-child{border-bottom:none}
+.iphone.grouped .section-header,.iphone.grouped .section-footer{
+  font-size:12px;color:#636366;padding:6px 16px 2px;text-transform:uppercase;letter-spacing:.02em
+}
+
+/* --- .insetGrouped --- */
+.iphone.insetGrouped{background:#f2f2f7}
+.iphone.insetGrouped .section{
+  background:#fff;border-radius:10px;margin:0 14px 16px;overflow:hidden
+}
+.iphone.insetGrouped .section .row+.row{border-top:1px solid rgba(0,0,0,.06)}
+.iphone.insetGrouped .section-header{
+  font-size:12px;color:#636366;padding:6px 18px 2px;text-transform:uppercase;letter-spacing:.02em
+}
+
+/* --- .inset : 缩进但无分组框 --- */
+.iphone.inset .row{margin:0 12px;border-radius:8px}
+.iphone.inset .row+.row{border-top:1px solid rgba(0,0,0,.05)}
+
+/* --- .sidebar : 半透明背景 --- */
+.iphone.sidebar{background:rgba(242,242,247,.6)}
+.iphone.sidebar .row{background:transparent;border-radius:0}
+.iphone.sidebar .row .icon{width:22px;height:22px;font-size:14px;background:transparent}
+
+/* 选中行 */
+.iphone.sidebar .row.sel{background:rgba(0,122,255,.12);border-radius:6px;margin:0 8px}
+.iphone.sidebar .row.sel .label{color:#007aff;font-weight:520}
+
+/* --- .automatic --- (等同 .insetGrouped on iOS) */
+/* 复用 insetGrouped 样式，加标签说明 */
+.card .badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-left:6px;vertical-align:middle;position:relative;top:-1px}
+.badge-auto{background:rgba(0,122,255,.12);color:#007aff}
+.badge-ios{background:rgba(142,142,147,.12);color:#636366}
+
+/* 图标背景色 */
+.icon.blue{background:#e8f1ff;color:#007aff}
+.icon.green{background:#e5f7eb;color:#34c759}
+.icon.orange{background:#fff2e0;color:#ff9500}
+.icon.gray{background:#f2f2f7;color:#636366}
+
+.blank{padding-left:28px}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<h1>SwiftUI List · 六种内置样式</h1>
+<p>同一个内容、同一组数据 — 六种不同的视觉呈现</p>
+
+<div class="grid">
+
+  <!-- 1. .plain -->
+  <div class="card">
+    <h2>1. plain <span class="badge badge-ios">全宽无框</span></h2>
+    <p class="api"><code>.listStyle(.plain)</code></p>
+    <div class="iphone plain">
+      <div class="iphone-top"></div>
+
+      <div class="row"><div class="icon blue">W</div><span class="label">WiFi</span><span class="val">已连接</span><span class="chevron"></span></div>
+      <div class="row"><div class="icon blue">B</div><span class="label">蓝牙</span><span class="val">开启</span><span class="chevron"></span></div>
+      <div class="row"><div class="icon green">C</div><span class="label">蜂窝网络</span><span class="chevron"></span></div>
+      <div class="row"><div class="icon gray">A</div><span class="label">飞行模式</span><span class="toggle"></span></div>
+
+      <div class="home-bar"></div>
+    </div>
+    <p class="note"><b>最简</b>：全宽，行间细线分隔。无分组框、无缩进。<br>适用：备忘录列表、通讯录。</p>
+  </div>
+
+  <!-- 2. .grouped -->
+  <div class="card">
+    <h2>2. grouped <span class="badge badge-ios">历代遗存</span></h2>
+    <p class="api"><code>.listStyle(.grouped)</code></p>
+    <div class="iphone grouped">
+      <div class="iphone-top"></div>
+
+      <div class="section">
+        <div class="section-header">网络</div>
+        <div class="row"><div class="icon blue">W</div><span class="label">WiFi</span><span class="val">已连接</span><span class="chevron"></span></div>
+        <div class="row"><div class="icon blue">B</div><span class="label">蓝牙</span><span class="val">开启</span><span class="chevron"></span></div>
+        <div class="row"><div class="icon green">C</div><span class="label">蜂窝网络</span><span class="chevron"></span></div>
+      </div>
+      <div class="section">
+        <div class="section-header">模式</div>
+        <div class="row"><div class="icon gray">A</div><span class="label">飞行模式</span><span class="toggle"></span></div>
+      </div>
+
+      <div class="home-bar"></div>
+    </div>
+    <p class="note"><b>分组 + 浅灰底</b>：每个 Section 是白底全宽矩行，Section 之间有灰底间隙。iOS 6 时代的设置页风格。</p>
+  </div>
+
+  <!-- 3. .insetGrouped -->
+  <div class="card">
+    <h2>3. insetGrouped <span class="badge badge-ios">iOS 设置</span></h2>
+    <p class="api"><code>.listStyle(.insetGrouped)</code></p>
+    <div class="iphone insetGrouped">
+      <div class="iphone-top"></div>
+
+      <div class="section">
+        <div class="section-header">网络</div>
+        <div class="row"><div class="icon blue">W</div><span class="label">WiFi</span><span class="val">已连接</span><span class="chevron"></span></div>
+        <div class="row"><div class="icon blue">B</div><span class="label">蓝牙</span><span class="val">开启</span><span class="chevron"></span></div>
+        <div class="row"><div class="icon green">C</div><span class="label">蜂窝网络</span><span class="chevron"></span></div>
+      </div>
+      <div class="section">
+        <div class="section-header">模式</div>
+        <div class="row"><div class="icon gray">A</div><span class="label">飞行模式</span><span class="toggle"></span></div>
+      </div>
+
+      <div class="home-bar"></div>
+    </div>
+    <p class="note"><b>圆角 + 左右缩进</b>：每个 Section 是一个独立的白底圆角框，四周留有间距。iOS 13+ 设置主页就是这个。这是你最熟悉的那个。</p>
+  </div>
+
+  <!-- 4. .inset -->
+  <div class="card">
+    <h2>4. inset <span class="badge badge-ios">缩进无框</span></h2>
+    <p class="api"><code>.listStyle(.inset)</code></p>
+    <div class="iphone inset">
+      <div class="iphone-top"></div>
+
+      <div class="row"><div class="icon blue">W</div><span class="label">WiFi</span><span class="val">已连接</span><span class="chevron"></span></div>
+      <div class="row"><div class="icon blue">B</div><span class="label">蓝牙</span><span class="val">开启</span><span class="chevron"></span></div>
+      <div class="row"><div class="icon green">C</div><span class="label">蜂窝网络</span><span class="chevron"></span></div>
+      <div class="row"><div class="icon gray">A</div><span class="label">飞行模式</span><span class="toggle"></span></div>
+
+      <div class="home-bar"></div>
+    </div>
+    <p class="note"><b>左右缩进但无分组框</b>：行有间距但 Section 没有白底圆角。watchOS 上更常用。在 iOS 上用的场合比较少。</p>
+  </div>
+
+  <!-- 5. .sidebar -->
+  <div class="card">
+    <h2>5. sidebar <span class="badge badge-ios">侧边栏</span></h2>
+    <p class="api"><code>.listStyle(.sidebar)</code></p>
+    <div class="iphone sidebar">
+      <div class="iphone-top"></div>
+
+      <div class="row sel"><div class="icon blue">N</div><span class="label">所有笔记</span></div>
+      <div class="row"><div class="icon gray">F</div><span class="label">收藏</span></div>
+      <div class="row"><div class="icon orange">R</div><span class="label">最近删除</span></div>
+      <div style="padding:10px 16px 4px;font-size:11px;color:#8e8e93;font-weight:600;letter-spacing:.03em">文件夹</div>
+      <div class="row"><div class="icon gray">P</div><span class="label">项目笔记</span></div>
+      <div class="row"><div class="icon gray">S</div><span class="label">学习笔记</span></div>
+      <div class="row"><div class="icon green">W</div><span class="label">工作</span></div>
+
+      <div class="home-bar"></div>
+    </div>
+    <p class="note"><b>选中项高亮 + 半透明背景</b>。常用于 iPad / macOS 的侧边栏。选中的行蓝底蓝字。folder 标题是分组标签。</p>
+  </div>
+
+  <!-- 6. .automatic -->
+  <div class="card">
+    <h2>6. automatic <span class="badge badge-auto">默认</span></h2>
+    <p class="api"><code>.listStyle(.automatic)</code></p>
+    <div class="iphone insetGrouped">
+      <div class="iphone-top"></div>
+
+      <div class="section">
+        <div class="section-header">网络</div>
+        <div class="row"><div class="icon blue">W</div><span class="label">WiFi</span><span class="val">已连接</span><span class="chevron"></span></div>
+        <div class="row"><div class="icon blue">B</div><span class="label">蓝牙</span><span class="val">开启</span><span class="chevron"></span></div>
+        <div class="row"><div class="icon green">C</div><span class="label">蜂窝网络</span><span class="chevron"></span></div>
+      </div>
+      <div class="section">
+        <div class="section-header">模式</div>
+        <div class="row"><div class="icon gray">A</div><span class="label">飞行模式</span><span class="toggle"></span></div>
+      </div>
+
+      <div class="home-bar"></div>
+    </div>
+    <p class="note"><b>系统根据平台自动选择</b>。iOS 上 = <code>.insetGrouped</code>，macOS 上 = <code>.sidebar</code>（在侧边栏时）。不指定样式时的默认值。</p>
+  </div>
+
+</div>
+
+</div>
+
+</body>
+</html>
