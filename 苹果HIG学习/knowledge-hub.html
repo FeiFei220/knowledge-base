@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clover220 知识库</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  -webkit-font-smoothing:antialiased;color:#1d1d1f;
+  background:#e8e8ea;display:flex;flex-direction:column;
+}
+
+/* ═══════════════════════════════════════════════════ */
+/*  Top Bar (Toolbar-style)                           */
+/* ═══════════════════════════════════════════════════ */
+.top-bar{
+  display:flex;align-items:center;padding:10px 18px;gap:12px;
+  background:rgba(255,255,255,0.8);backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,0,0,0.06);flex-shrink:0;z-index:10;
+}
+.back-btn{
+  display:none;align-items:center;gap:4px;
+  padding:6px 12px;border-radius:8px;border:none;
+  background:rgba(0,0,0,0.04);cursor:pointer;font-size:13px;font-weight:520;
+  font-family:inherit;color:#007aff;
+}
+.back-btn:hover{background:rgba(0,0,0,0.08)}
+.back-btn.show{display:flex}
+.top-title{font-size:15px;font-weight:620;letter-spacing:-.02em}
+.top-sub{font-size:12px;color:#8e8e93;margin-left:4px}
+
+/* ═══════════════════════════════════════════════════ */
+/*  Grid Home (Collection-style)                      */
+/* ═══════════════════════════════════════════════════ */
+.grid-home{
+  flex:1;overflow-y:auto;padding:32px 24px 60px;
+  display:none;flex-wrap:wrap;gap:20px;align-content:flex-start;
+  justify-content:center;
+}
+.grid-home.show{display:flex}
+
+.grid-card{
+  width:260px;background:#fff;border-radius:18px;padding:22px;
+  box-shadow:0 .5px 1px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.03);
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+}
+.grid-card:hover{
+  transform:scale(1.02);
+  box-shadow:0 .5px 1px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+}
+.grid-card .icon{font-size:36px;margin-bottom:12px}
+.grid-card h3{font-size:16px;font-weight:620;margin-bottom:4px;letter-spacing:-.01em}
+.grid-card .en{font-size:11px;color:#8e8e93;margin-bottom:8px}
+.grid-card .desc{font-size:12px;color:#636366;line-height:1.5}
+.grid-card .count{
+  font-size:10px;font-weight:600;color:#8e8e93;margin-top:12px;
+  text-transform:uppercase;letter-spacing:.03em;
+}
+.grid-card .pill-row{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.grid-card .mini-pill{
+  display:inline-block;padding:1px 6px;border-radius:4px;
+  font-size:9px;font-weight:600;letter-spacing:.02em;
+}
+.mp-blue{background:rgba(0,122,255,.1);color:#007aff}
+.mp-green{background:rgba(52,199,89,.1);color:#248a3d}
+.mp-purple{background:rgba(175,82,222,.1);color:#8944ab}
+.mp-orange{background:rgba(255,149,0,.1);color:#c93400}
+
+/* ═══════════════════════════════════════════════════ */
+/*  Content Frame                                    */
+/* ═══════════════════════════════════════════════════ */
+.content-frame{
+  flex:1;overflow:hidden;display:none;
+}
+.content-frame.show{display:flex}
+.content-frame iframe{
+  width:100%;height:100%;border:none;
+}
+</style>
+</head>
+<body>
+
+<!-- ── Top Bar ──────────────────────────────────────── -->
+<div class="top-bar" id="topBar">
+  <button class="back-btn" id="backBtn" onclick="goHome()">← 返回</button>
+  <span class="top-title" id="topTitle">Clover220 知识库</span>
+  <span class="top-sub" id="topSub"></span>
+</div>
+
+<!-- ── Grid Home ────────────────────────────────────── -->
+<div class="grid-home show" id="gridHome">
+
+  <div class="grid-card" onclick="openSection('hug', 'Apple HIG 参考', '布局与组织 · 菜单与操作', '22 个概念 · 中英对照')">
+    <div class="icon">📐</div>
+    <h3>Apple 人机界面指南</h3>
+    <div class="en">Human Interface Guidelines</div>
+    <div class="desc">布局章节 10 个概念 + 菜单章节 12 个概念。中英对照、实物演示、Clover220 命名体系。</div>
+    <div class="pill-row">
+      <span class="mini-pill mp-blue">22 个概念</span>
+      <span class="mini-pill mp-green">交互演示</span>
+      <span class="mini-pill mp-purple">Clover220 命名</span>
+    </div>
+  </div>
+
+  <div class="grid-card" onclick="openSection('motion', '动效库', 'Clover220 的 动效库', '交互动效原型集合')">
+    <div class="icon">🃏</div>
+    <h3>动效库</h3>
+    <div class="en">Motion Lab</div>
+    <div class="desc">卡片交错出入动画 · Tab 胶囊切换器 · 虹彩全息卡片着色器。纯 Web 搭建，双击即跑。</div>
+    <div class="pill-row">
+      <span class="mini-pill mp-blue">GSAP</span>
+      <span class="mini-pill mp-green">Shader</span>
+      <span class="mini-pill mp-orange">3 个原型</span>
+    </div>
+  </div>
+
+  <div class="grid-card" onclick="openSection('disclosure', 'Disclosure 卡片', '折叠展开动画 · 无三角标', 'GSAP 驱动 · 高度+分隔线+正文')">
+    <div class="icon">📖</div>
+    <h3>Disclosure 卡片动画</h3>
+    <div class="en">Disclosure Card</div>
+    <div class="desc">折叠时显示标题，点击展开正文。分隔线从左滑出，正文淡入。无三角标 — 后缘小圆点提供微弱线索。</div>
+    <div class="pill-row">
+      <span class="mini-pill mp-blue">GSAP</span>
+      <span class="mini-pill mp-green">Height Tween</span>
+    </div>
+  </div>
+
+  <div class="grid-card" onclick="openSection('paper', '纸张视图', '英雄区卡片 · 折叠建筑卡', '游戏设计文档原型')">
+    <div class="icon">🏰</div>
+    <h3>纸张视图 · 防御建筑</h3>
+    <div class="en">Paper View</div>
+    <div class="desc">顶部英雄区卡片始终展开（纸的封面）。下方 6 张建筑卡片，点击展开数值表格。四难度对比 + 双模式切换。</div>
+    <div class="pill-row">
+      <span class="mini-pill mp-blue">GSAP</span>
+      <span class="mini-pill mp-green">Disclosure</span>
+      <span class="mini-pill mp-purple">Table</span>
+    </div>
+  </div>
+
+  <div class="grid-card" style="opacity:0.4;cursor:default">
+    <div class="icon">🧪</div>
+    <h3>动效测试库</h3>
+    <div class="en">Animation Lab</div>
+    <div class="desc">即将开放。单动效独立测试页面 — 交错入场、Tab 切换… 每个动画一个独立测试单元。</div>
+    <div class="count">即将</div>
+  </div>
+
+  <div class="grid-card" style="opacity:0.4;cursor:default">
+    <div class="icon">📝</div>
+    <h3>设计笔记</h3>
+    <div class="en">Design Notes</div>
+    <div class="desc">即将开放。日常设计观察、交互分析、灵感收集。非结构化笔记空间。</div>
+    <div class="count">即将</div>
+  </div>
+
+</div>
+
+<!-- ── Content Frame ────────────────────────────────── -->
+<div class="content-frame" id="contentFrame">
+  <iframe id="contentIframe" src=""></iframe>
+</div>
+
+<script>
+/* ================================================================
+   Knowledge Hub — Collection Grid + Section Navigation
+   ================================================================ */
+
+const gridHome      = document.getElementById('gridHome');
+const contentFrame  = document.getElementById('contentFrame');
+const contentIframe = document.getElementById('contentIframe');
+const backBtn       = document.getElementById('backBtn');
+const topTitle      = document.getElementById('topTitle');
+const topSub        = document.getElementById('topSub');
+
+// Section registry — add new sections here
+const SECTIONS = {
+  'hug': {
+    title: 'Apple HIG 参考',
+    sub: '布局与组织 · 菜单与操作',
+    url: 'layout-reference.html',
+  },
+  'motion': {
+    title: '动效库',
+    sub: 'Clover220 的 动效库',
+    url: '../../Clover220 的 动效库/showcase.html',
+  },
+  'disclosure': {
+    title: 'Disclosure 卡片动画',
+    sub: '折叠展开 · 无三角标',
+    url: '../../Clover220 的 动效库/disclosure-card.html',
+  },
+  'paper': {
+    title: '纸张视图 · 防御建筑',
+    sub: '英雄区卡片 · 折叠建筑卡',
+    url: '../../Clover220 的 动效库/paper-view.html',
+  },
+};
+
+function openSection(key, title, sub, desc) {
+  const s = SECTIONS[key];
+  if (!s) return;
+
+  gridHome.classList.remove('show');
+  contentFrame.classList.add('show');
+  backBtn.classList.add('show');
+  topTitle.textContent = s.title;
+  topSub.textContent = s.sub;
+  contentIframe.src = s.url;
+
+  // Save state
+  try { localStorage.setItem('kb-section', key); } catch(e){}
+}
+
+function goHome() {
+  contentFrame.classList.remove('show');
+  gridHome.classList.add('show');
+  backBtn.classList.remove('show');
+  topTitle.textContent = 'Clover220 知识库';
+  topSub.textContent = '';
+  contentIframe.src = '';
+
+  try { localStorage.removeItem('kb-section'); } catch(e){}
+}
+
+// Keyboard: Escape = go home
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && contentFrame.classList.contains('show')) {
+    goHome();
+  }
+});
+
+// Restore last section
+try {
+  const last = localStorage.getItem('kb-section');
+  if (last && SECTIONS[last]) {
+    openSection(last);
+  }
+} catch(e){}
+
+console.log('%c📚 Clover220 知识库 %c| %c点击卡片浏览 · Esc 返回首页',
+  'font-weight:bold','','color:#8e8e93');
+</script>
+</body>
+</html>
